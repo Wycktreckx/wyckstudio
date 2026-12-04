@@ -168,13 +168,14 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
     <a id="callBtn" href="#" class="pill btn-ghost" style="align-self:flex-start;display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i="call"></span></a>
     <p class="muted" style="font-size:14px" data-i="payments"></p>
   </div>
-  <form id="form" class="card" style="flex:1 1 420px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:18px">
-    <label><span data-i="fName"></span><input id="fName" type="text" data-ph="fNamePh"></label>
-    <label><span data-i="fEmail"></span><input id="fEmail" type="email" data-ph="fEmailPh"></label>
-    <label><span data-i="fType"></span><select id="fType"></select></label>
-    <label><span data-i="fMsg"></span><textarea id="fMsg" rows="4" data-ph="fMsgPh"></textarea></label>
-    <button type="submit" class="pill" style="background:var(--accent);color:var(--bg);border:none;font-size:16px;padding:16px;cursor:pointer;font-family:inherit" data-i="send"></button>
-    <p class="muted" style="font-size:13px;text-align:center" data-i="sendNote"></p>
+  <form id="form" action="https://formspree.io/f/moewazzk" method="POST" class="card" style="flex:1 1 420px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:18px">
+    <label><span data-i="fName"></span><input id="fName" name="name" type="text" required data-ph="fNamePh"></label>
+    <label><span data-i="fEmail"></span><input id="fEmail" name="email" type="email" required data-ph="fEmailPh"></label>
+    <label><span data-i="fType"></span><select id="fType" name="project_type"></select></label>
+    <label><span data-i="fMsg"></span><textarea id="fMsg" name="message" rows="4" required data-ph="fMsgPh"></textarea></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button id="sendBtn" type="submit" class="pill" style="background:var(--accent);color:var(--bg);border:none;font-size:16px;padding:16px;cursor:pointer;font-family:inherit" data-i="send"></button>
+    <p id="formStatus" role="status" aria-live="polite" style="font-size:14px;text-align:center;margin:0;min-height:20px"></p>
   </form>
 </section>
 </main>
@@ -227,7 +228,7 @@ const T = {
     fName:'Name', fNamePh:'Your name or channel', fEmail:'Email', fEmailPh:'you@email.com',
     fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
     fMsg:'Tell us about the project', fMsgPh:'Length, style, deadline…', send:'Send message',
-    sendNote:'Opens your email app with the message ready to send.', subj:'Project inquiry',
+    subj:'Project inquiry', sending:'Sending…', sent:'Thanks! Your message was sent. We will reply within 24 hours.', sendErr:'Something went wrong. Please email us at wycktreckx@gmail.com.',
     footer:'Video editing for creators'
   },
   es: {
@@ -269,7 +270,7 @@ const T = {
     fName:'Nombre', fNamePh:'Tu nombre o canal', fEmail:'Correo', fEmailPh:'tu@correo.com',
     fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
     fMsg:'Cuéntanos del proyecto', fMsgPh:'Duración, estilo, fecha de entrega…', send:'Enviar mensaje',
-    sendNote:'Abre tu app de correo con el mensaje listo para enviar.', subj:'Consulta de proyecto',
+    subj:'Consulta de proyecto', sending:'Enviando…', sent:'¡Gracias! Tu mensaje se envió. Te respondemos en menos de 24 horas.', sendErr:'Algo salió mal. Escríbenos a wycktreckx@gmail.com.',
     footer:'Edición de video para creadores'
   }
 };
@@ -375,12 +376,24 @@ $('langBtn').addEventListener('click', () => {
   render();
 });
 $('fType').addEventListener('change', (e) => { typeIdx = Number(e.target.value); });
-$('form').addEventListener('submit', (e) => {
+$('form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const t = T[lang];
-  const type = t.types[typeIdx];
-  const body = `${t.fName}: ${$('fName').value}\n${t.fEmail}: ${$('fEmail').value}\n${t.fType}: ${type}\n\n${$('fMsg').value}`;
-  window.location.href = 'mailto:wycktreckx@gmail.com?subject=' + encodeURIComponent(t.subj + ': ' + type) + '&body=' + encodeURIComponent(body);
+  const t = T[lang], form = $('form'), btn = $('sendBtn'), st = $('formStatus');
+  const data = new FormData(form);
+  data.set('project_type', t.types[typeIdx]);
+  data.set('_subject', 'Wyck Studio — ' + t.subj + ': ' + t.types[typeIdx]);
+  data.set('language', lang);
+  btn.disabled = true; btn.style.opacity = '.6'; st.style.color = 'var(--muted)'; st.textContent = t.sending;
+  try {
+    const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error('bad status');
+    form.reset(); typeIdx = 0; $('fType').value = '0';
+    st.style.color = 'var(--accent)'; st.textContent = t.sent;
+  } catch (err) {
+    st.style.color = '#FF8A8A'; st.textContent = t.sendErr;
+  } finally {
+    btn.disabled = false; btn.style.opacity = '';
+  }
 });
 $('year').textContent = new Date().getFullYear();
 render();
