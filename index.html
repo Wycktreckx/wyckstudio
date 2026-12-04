@@ -53,7 +53,7 @@ details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
   <nav class="row" style="gap:24px;align-items:center;font-size:15px">
     <a class="link" href="#work" data-i="navWork"></a>
     <a class="link" href="#services" data-i="navServices"></a>
-    <a class="link" href="#process" data-i="navProcess"></a>
+    <a class="link" href="#faq" data-i="navFaq"></a>
     <button id="langBtn" type="button" class="chip" style="display:flex;gap:8px;align-items:center;color:var(--text);font-weight:600">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
       <span data-i="langBtn"></span>
@@ -127,11 +127,6 @@ details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
   </div>
 </section>
 
-<section id="process" class="wrap" style="display:flex;flex-direction:column;gap:32px">
-  <h2 class="h2" data-i="procTitle"></h2>
-  <div id="steps" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
-</section>
-
 <section class="wrap" style="display:flex;flex-direction:column;gap:32px">
   <div class="card row" style="padding:28px 32px;gap:20px;justify-content:space-between;align-items:center">
     <img src="roughcut-logo.png" alt="Rough Cut logo" width="64" height="64" style="border-radius:16px;flex:0 0 auto">
@@ -179,11 +174,11 @@ details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
 <script>
 const T = {
   en: {
-    navWork:'Work', navServices:'Services', navProcess:'Process', hire:'Hire me', langBtn:'Español',
-    eyebrow:'Video editor · Mexico City',
+    navWork:'Work', navServices:'Services', navFaq:'FAQ', hire:'Hire us', langBtn:'Español',
+    eyebrow:'Video editing studio · Mexico City',
     h1:'Videos that keep viewers until the last second.',
-    lead:'I edit YouTube videos, Shorts and social content with pacing, captions and effects that keep your audience watching.',
-    cta1:'Get a quote', cta2:'See my work', 
+    lead:'We edit YouTube videos, Shorts and social content with pacing, captions and effects that keep your audience watching.',
+    cta1:'Get a quote', cta2:'See our work', 
     workTitle:'Recent work', workNote:'Swipe to see more. Videos in Spanish; the editing works in any language.', shortTag:'Short · Spanish',
     servTitle:'Services & packages', popular:'MOST POPULAR', from:'from', choose:'Choose this plan',
     plans:[
@@ -204,34 +199,27 @@ const T = {
     ],
     faqTitle:'FAQ',
     faqs:[
-      {q:'How long does delivery take?', a:'Shorts are usually delivered in 24–48 hours and long videos (up to 15 min) in 3–5 days after I receive all the footage. Monthly plans follow a fixed weekly schedule.'},
+      {q:'How long does delivery take?', a:'Shorts are usually delivered in 24–48 hours and long videos (up to 15 min) in 3–5 days after we receive all the footage. Monthly plans follow a fixed weekly schedule.'},
       {q:'What do I need to send?', a:'Your raw footage, any assets you want to use (logo, music, b-roll) and 1–2 reference videos of the style you like. A shared Google Drive or Dropbox folder works best.'},
       {q:'How many revisions are included?', a:'Every video includes 2 rounds of revisions. Extra rounds or big changes to the original brief are quoted separately.'},
       {q:'How does payment work?', a:'Work starts with a 50% deposit and the rest is paid on delivery. You can pay by bank transfer (Wise) or PayPal.'},
-      {q:'Do you edit in English and Spanish?', a:'Yes. I work with creators in both languages, including captions.'},
+      {q:'Do you edit in English and Spanish?', a:'Yes. We work with creators in both languages, including captions.'},
       {q:'Can I try one video before a monthly plan?', a:'Of course. Many clients start with a single video or a Shorts pack and move to a monthly plan afterwards.'}
     ],
-    procTitle:'How we work',
-    steps:[
-      {n:'01', t:'Tell me your idea', d:'We talk about style, length and deadline.'},
-      {n:'02', t:'Quote and deposit', d:'I send the price; work starts with a 50% deposit.'},
-      {n:'03', t:'Editing', d:'You get a first cut to review.'},
-      {n:'04', t:'Revisions and delivery', d:'We fine-tune it and I deliver the final video.'}
-    ],
-    fcTitle:'Founder of Rough Cut', fcText:'A Discord community of YouTube editors who learn and share their work.', fcBtn:'Join the community',
-    contTitle:'Have a video in mind?', contText:'Tell me about your project and I will reply within 24 hours with a quote.',
+    fcTitle:'Creators of Rough Cut', fcText:'A Discord community of YouTube editors who learn and share their work.', fcBtn:'Join the community',
+    contTitle:'Have a video in mind?', contText:'Tell us about your project and we will reply within 24 hours with a quote.',
     payments:'Payments: bank transfer (Wise) or PayPal.',
     fName:'Name', fNamePh:'Your name or channel', fEmail:'Email', fEmailPh:'you@email.com',
     fType:'Project type', types:['YouTube video','Shorts / Reels','Monthly plan','Other'],
-    fMsg:'Tell me about the project', fMsgPh:'Length, style, deadline…', send:'Send message',
+    fMsg:'Tell us about the project', fMsgPh:'Length, style, deadline…', send:'Send message',
     sendNote:'Opens your email app with the message ready to send.', subj:'Project inquiry',
     footer:'Video editing for creators'
   },
   es: {
-    navWork:'Trabajos', navServices:'Servicios', navProcess:'Proceso', hire:'Contrátame', langBtn:'English',
-    eyebrow:'Editor de video · CDMX',
+    navWork:'Trabajos', navServices:'Servicios', navFaq:'Preguntas', hire:'Contrátanos', langBtn:'English',
+    eyebrow:'Estudio de edición de video · CDMX',
     h1:'Videos que retienen hasta el último segundo.',
-    lead:'Edito videos de YouTube, shorts y contenido para redes con ritmo, subtítulos y efectos que mantienen a tu audiencia viendo.',
+    lead:'Editamos videos de YouTube, shorts y contenido para redes con ritmo, subtítulos y efectos que mantienen a tu audiencia viendo.',
     cta1:'Cotiza tu video', cta2:'Ver trabajos', 
     workTitle:'Trabajos recientes', workNote:'Desliza para ver más.', shortTag:'Short · Español',
     servTitle:'Servicios y paquetes', popular:'MÁS PEDIDO', from:'desde', choose:'Elegir este plan',
@@ -253,39 +241,34 @@ const T = {
     ],
     faqTitle:'Preguntas frecuentes',
     faqs:[
-      {q:'¿Cuánto tardas en entregar?', a:'Los shorts normalmente se entregan en 24–48 horas y los videos largos (hasta 15 min) en 3–5 días después de recibir todo el material. Los planes mensuales siguen un calendario semanal fijo.'},
-      {q:'¿Qué te tengo que mandar?', a:'Tu material grabado, los recursos que quieras usar (logo, música, b-roll) y 1–2 videos de referencia del estilo que te gusta. Lo mejor es una carpeta compartida de Google Drive o Dropbox.'},
+      {q:'¿Cuánto tardan en entregar?', a:'Los shorts normalmente se entregan en 24–48 horas y los videos largos (hasta 15 min) en 3–5 días después de recibir todo el material. Los planes mensuales siguen un calendario semanal fijo.'},
+      {q:'¿Qué les tengo que mandar?', a:'Tu material grabado, los recursos que quieras usar (logo, música, b-roll) y 1–2 videos de referencia del estilo que te gusta. Lo mejor es una carpeta compartida de Google Drive o Dropbox.'},
       {q:'¿Cuántos cambios incluye?', a:'Cada video incluye 2 rondas de cambios. Rondas extra o cambios grandes a lo acordado se cotizan aparte.'},
       {q:'¿Cómo se paga?', a:'Se empieza con un anticipo del 50% y el resto se paga al entregar. Puedes pagar por transferencia bancaria (Wise) o PayPal.'},
-      {q:'¿Editas en inglés y en español?', a:'Sí. Trabajo con creadores en ambos idiomas, incluidos los subtítulos.'},
+      {q:'¿Editan en inglés y en español?', a:'Sí. Trabajamos con creadores en ambos idiomas, incluidos los subtítulos.'},
       {q:'¿Puedo probar con un video antes del plan mensual?', a:'Claro. Muchos clientes empiezan con un solo video o un pack de shorts y después pasan al plan mensual.'}
     ],
-    procTitle:'Cómo trabajamos',
-    steps:[
-      {n:'01', t:'Me cuentas tu idea', d:'Hablamos del estilo, duración y fecha de entrega.'},
-      {n:'02', t:'Cotización y anticipo', d:'Te envío el precio; se arranca con el 50% por adelantado.'},
-      {n:'03', t:'Edición', d:'Recibes un primer corte para revisar.'},
-      {n:'04', t:'Cambios y entrega', d:'Ajustamos lo necesario y te entrego el video final.'}
-    ],
-    fcTitle:'Fundador de Rough Cut', fcText:'Una comunidad en Discord de editores de YouTube que aprenden y comparten su trabajo.', fcBtn:'Unirse a la comunidad',
-    contTitle:'¿Tienes un video en mente?', contText:'Cuéntame de tu proyecto y te respondo en menos de 24 horas con una cotización.',
+    fcTitle:'Creadores de Rough Cut', fcText:'Una comunidad en Discord de editores de YouTube que aprenden y comparten su trabajo.', fcBtn:'Unirse a la comunidad',
+    contTitle:'¿Tienes un video en mente?', contText:'Cuéntanos de tu proyecto y te respondemos en menos de 24 horas con una cotización.',
     payments:'Pagos: transferencia bancaria (Wise) o PayPal.',
     fName:'Nombre', fNamePh:'Tu nombre o canal', fEmail:'Correo', fEmailPh:'tu@correo.com',
     fType:'Tipo de proyecto', types:['Video de YouTube','Shorts / Reels','Plan mensual','Otro'],
-    fMsg:'Cuéntame del proyecto', fMsgPh:'Duración, estilo, fecha de entrega…', send:'Enviar mensaje',
+    fMsg:'Cuéntanos del proyecto', fMsgPh:'Duración, estilo, fecha de entrega…', send:'Enviar mensaje',
     sendNote:'Abre tu app de correo con el mensaje listo para enviar.', subj:'Consulta de proyecto',
     footer:'Edición de video para creadores'
   }
 };
 const SHORTS = [
+  {id:'ZGkUtupPINY', title:'¿Por qué la mosca siempre se escapa?', views:'6.8M'},
+  {id:'0OMX_lig4NU', title:'Las tarántulas hacen sus mascotas a las ranas', views:'5.4M'},
   {id:'WL6Fv1dFNpM', title:'No estoy diciendo que nadie lo haga ok??', views:'4.8M'},
+  {id:'be4M1H-fJyM', title:'Esta teoría es 100% real y da mucho miedo', views:'3.9M'},
+  {id:'mX2MYrHK35U', title:'¿Puedes ver a los 2 hombres escondidos en esta obra de arte?', views:'3.6M'},
   {id:'TdG68sKR2uQ', title:'¿Un año luz mide distancia en vez de tiempo?', views:'2.3M'},
   {id:'04cOnBVLOfM', title:'¡Si tienes una tortuga, corre a ver si es cierto!', views:'1M'},
   {id:'FAZC2s_TknI', title:'The Vaquita, el animal más estresado del mundo después de ti', views:'750K'},
-  {id:'G1mob18dtWA', title:'Diógenes, al no tener absolutamente nada, tenía algo que nadie más podía tener', views:'80K'},
   {id:'C4g7bJYN7Yg', title:''},
-  {id:'HHVvHuiNAtA', title:''},
-  {id:'EKasFjF2HB8', title:''}
+  {id:'HHVvHuiNAtA', title:''}
 ];
 let lang = 'en', typeIdx = 0;
 try { const saved = localStorage.getItem('lang'); if (saved === 'en' || saved === 'es') lang = saved; } catch (e) {}
@@ -322,12 +305,6 @@ function render() {
     </div>`;
   }).join('');
 
-  $('steps').innerHTML = t.steps.map((s) => `
-    <div style="border-top:2px solid var(--line2);padding-top:20px;display:flex;flex-direction:column;gap:10px">
-      <p style="font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--accent)">${s.n}</p>
-      <h3 style="font-size:20px">${esc(s.t)}</h3>
-      <p class="muted" style="font-size:15px;line-height:1.55">${esc(s.d)}</p>
-    </div>`).join('');
 
 
   $('stats').innerHTML = t.stats.map((x) => `
