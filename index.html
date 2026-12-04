@@ -36,6 +36,13 @@ textarea{resize:vertical}
 .carousel>article{flex:0 0 260px;scroll-snap-align:start}
 .arrow{width:48px;height:48px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .arrow:hover{border-color:var(--accent);color:var(--accent)}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+details.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:'+';color:var(--accent);font-size:22px;line-height:1}
+details.faq[open] summary::after{content:'–'}
+details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
+.views{position:absolute;top:10px;left:10px;background:rgba(14,14,16,.85);color:var(--text);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;pointer-events:none}
 @media (max-width:640px){h1{font-size:44px!important}.h2{font-size:34px}.wrap{padding:48px 20px}}
 </style>
 </head>
@@ -71,6 +78,10 @@ textarea{resize:vertical}
       <iframe src="https://www.youtube-nocookie.com/embed/_Qbn8c62CAw" title="Featured video" style="width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
+</section>
+
+<section class="wrap" style="padding-top:0;padding-bottom:24px">
+  <div id="stats" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
 </section>
 
 <section id="work" class="wrap" style="display:flex;flex-direction:column;gap:32px">
@@ -123,12 +134,18 @@ textarea{resize:vertical}
 
 <section class="wrap" style="display:flex;flex-direction:column;gap:32px">
   <div class="card row" style="padding:28px 32px;gap:20px;justify-content:space-between;align-items:center">
-    <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px;min-width:0">
+    <img src="roughcut-logo.png" alt="Rough Cut logo" width="64" height="64" style="border-radius:16px;flex:0 0 auto">
+    <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 280px;min-width:0">
       <h3 style="font-size:22px" data-i="fcTitle"></h3>
       <p class="muted" style="font-size:15px" data-i="fcText"></p>
     </div>
     <a href="https://discord.gg/bbAqnGcT62" target="_blank" rel="noopener" class="pill" style="border:1px solid var(--line2);padding:14px 24px;font-weight:500" data-i="fcBtn"></a>
   </div>
+</section>
+
+<section id="faq" class="wrap" style="display:flex;flex-direction:column;gap:24px">
+  <h2 class="h2" data-i="faqTitle"></h2>
+  <div id="faqs" style="display:flex;flex-direction:column;gap:12px"></div>
 </section>
 
 <section id="contact" class="wrap row" style="padding-bottom:96px;gap:48px">
@@ -167,7 +184,7 @@ const T = {
     h1:'Videos that keep viewers until the last second.',
     lead:'I edit YouTube videos, Shorts and social content with pacing, captions and effects that keep your audience watching.',
     cta1:'Get a quote', cta2:'See my work', 
-    workTitle:'Recent work', workNote:'Swipe to see more. Videos in Spanish; the editing style works in any language.', shortTag:'Short · Spanish',
+    workTitle:'Recent work', workNote:'Swipe to see more. Videos in Spanish; the editing works in any language.', shortTag:'Short · Spanish',
     servTitle:'Services & packages', popular:'MOST POPULAR', from:'from', choose:'Choose this plan',
     plans:[
       {name:'YouTube video', price:'$200 USD', items:['Up to 15 min final cut','Cuts, pacing and music','Captions and zooms','2 rounds of revisions']},
@@ -178,6 +195,22 @@ const T = {
     aboutP1:'Wyck Studio is a video editing studio based in Mexico City, founded by Santiago Ramírez (Wyck). We help YouTubers and creators turn raw footage into videos people actually finish watching.',
     aboutP2:'Every project gets the same care: tight pacing, clean captions, sound design and visuals built around the story. We keep communication simple and deliver on time.',
     toolsTitle:'We work with the Adobe suite',
+    viewsWord:'views',
+    stats:[
+      {n:'90M+', l:'views on Shorts we have edited'},
+      {n:'25+', l:'Shorts with over 1M views'},
+      {n:'11M', l:'views on our top Short'},
+      {n:'120+', l:'Shorts edited'}
+    ],
+    faqTitle:'FAQ',
+    faqs:[
+      {q:'How long does delivery take?', a:'Shorts are usually delivered in 24–48 hours and long videos (up to 15 min) in 3–5 days after I receive all the footage. Monthly plans follow a fixed weekly schedule.'},
+      {q:'What do I need to send?', a:'Your raw footage, any assets you want to use (logo, music, b-roll) and 1–2 reference videos of the style you like. A shared Google Drive or Dropbox folder works best.'},
+      {q:'How many revisions are included?', a:'Every video includes 2 rounds of revisions. Extra rounds or big changes to the original brief are quoted separately.'},
+      {q:'How does payment work?', a:'Work starts with a 50% deposit and the rest is paid on delivery. You can pay by bank transfer (Wise) or PayPal.'},
+      {q:'Do you edit in English and Spanish?', a:'Yes. I work with creators in both languages, including captions.'},
+      {q:'Can I try one video before a monthly plan?', a:'Of course. Many clients start with a single video or a Shorts pack and move to a monthly plan afterwards.'}
+    ],
     procTitle:'How we work',
     steps:[
       {n:'01', t:'Tell me your idea', d:'We talk about style, length and deadline.'},
@@ -211,6 +244,22 @@ const T = {
     aboutP1:'Wyck Studio es un estudio de edición de video en la Ciudad de México, fundado por Santiago Ramírez (Wyck). Ayudamos a youtubers y creadores a convertir su material en videos que la gente sí termina de ver.',
     aboutP2:'Cada proyecto recibe el mismo cuidado: ritmo ágil, subtítulos limpios, diseño sonoro y visuales pensados alrededor de la historia. Mantenemos la comunicación simple y entregamos a tiempo.',
     toolsTitle:'Trabajamos con la suite de Adobe',
+    viewsWord:'vistas',
+    stats:[
+      {n:'90M+', l:'vistas en shorts que hemos editado'},
+      {n:'25+', l:'shorts con más de 1M de vistas'},
+      {n:'11M', l:'vistas en nuestro short más visto'},
+      {n:'120+', l:'shorts editados'}
+    ],
+    faqTitle:'Preguntas frecuentes',
+    faqs:[
+      {q:'¿Cuánto tardas en entregar?', a:'Los shorts normalmente se entregan en 24–48 horas y los videos largos (hasta 15 min) en 3–5 días después de recibir todo el material. Los planes mensuales siguen un calendario semanal fijo.'},
+      {q:'¿Qué te tengo que mandar?', a:'Tu material grabado, los recursos que quieras usar (logo, música, b-roll) y 1–2 videos de referencia del estilo que te gusta. Lo mejor es una carpeta compartida de Google Drive o Dropbox.'},
+      {q:'¿Cuántos cambios incluye?', a:'Cada video incluye 2 rondas de cambios. Rondas extra o cambios grandes a lo acordado se cotizan aparte.'},
+      {q:'¿Cómo se paga?', a:'Se empieza con un anticipo del 50% y el resto se paga al entregar. Puedes pagar por transferencia bancaria (Wise) o PayPal.'},
+      {q:'¿Editas en inglés y en español?', a:'Sí. Trabajo con creadores en ambos idiomas, incluidos los subtítulos.'},
+      {q:'¿Puedo probar con un video antes del plan mensual?', a:'Claro. Muchos clientes empiezan con un solo video o un pack de shorts y después pasan al plan mensual.'}
+    ],
     procTitle:'Cómo trabajamos',
     steps:[
       {n:'01', t:'Me cuentas tu idea', d:'Hablamos del estilo, duración y fecha de entrega.'},
@@ -229,13 +278,13 @@ const T = {
   }
 };
 const SHORTS = [
-  {id:'G1mob18dtWA', title:'Diógenes, al no tener absolutamente nada, tenía algo que nadie más podía tener'},
-  {id:'FAZC2s_TknI', title:'The Vaquita, el animal más estresado del mundo después de ti'},
-  {id:'TdG68sKR2uQ', title:'¿Un año luz mide distancia en vez de tiempo?'},
-  {id:'04cOnBVLOfM', title:'¡Si tienes una tortuga, corre a ver si es cierto!'},
+  {id:'WL6Fv1dFNpM', title:'No estoy diciendo que nadie lo haga ok??', views:'4.8M'},
+  {id:'TdG68sKR2uQ', title:'¿Un año luz mide distancia en vez de tiempo?', views:'2.3M'},
+  {id:'04cOnBVLOfM', title:'¡Si tienes una tortuga, corre a ver si es cierto!', views:'1M'},
+  {id:'FAZC2s_TknI', title:'The Vaquita, el animal más estresado del mundo después de ti', views:'750K'},
+  {id:'G1mob18dtWA', title:'Diógenes, al no tener absolutamente nada, tenía algo que nadie más podía tener', views:'80K'},
   {id:'C4g7bJYN7Yg', title:''},
   {id:'HHVvHuiNAtA', title:''},
-  {id:'WL6Fv1dFNpM', title:'No estoy diciendo que nadie lo haga ok??'},
   {id:'EKasFjF2HB8', title:''}
 ];
 let lang = 'en', typeIdx = 0;
@@ -252,7 +301,8 @@ function render() {
 
   $('works').innerHTML = SHORTS.map((v) => `
     <article class="card" style="border-radius:16px;overflow:hidden">
-      <div style="aspect-ratio:9/16;background:#232327">
+      <div style="aspect-ratio:9/16;background:#232327;position:relative">
+        ${v.views ? `<span class="views">${v.views} ${esc(t.viewsWord)}</span>` : ''}
         <iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.title || 'YouTube Short')}" style="width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div style="padding:16px 18px;display:flex;flex-direction:column;gap:6px">
@@ -279,6 +329,15 @@ function render() {
       <p class="muted" style="font-size:15px;line-height:1.55">${esc(s.d)}</p>
     </div>`).join('');
 
+
+  $('stats').innerHTML = t.stats.map((x) => `
+    <div class="card" style="padding:24px 28px;display:flex;flex-direction:column;gap:6px">
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:var(--accent)">${esc(x.n)}</p>
+      <p class="muted" style="font-size:15px;line-height:1.45">${esc(x.l)}</p>
+    </div>`).join('');
+
+  $('faqs').innerHTML = t.faqs.map((f) => `
+    <details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
 
   $('fType').innerHTML = t.types.map((x, i) => `<option value="${i}"${i === typeIdx ? ' selected' : ''}>${esc(x)}</option>`).join('');
 }
