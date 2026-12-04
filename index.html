@@ -43,12 +43,20 @@ details.faq summary::after{content:'+';color:var(--accent);font-size:22px;line-h
 details.faq[open] summary::after{content:'–'}
 details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
 .views{position:absolute;top:10px;left:10px;background:rgba(14,14,16,.85);color:var(--text);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;pointer-events:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.pill,.chip,.arrow,.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease,color .2s ease}
+a.pill:hover,button.pill:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(198,244,50,.18)}
+.btn-ghost:hover{border-color:var(--accent)}
+#plans .card:hover,.carousel>article:hover,#stats .card:hover{transform:translateY(-4px);border-color:#52525B}
+header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 @media (max-width:640px){h1{font-size:44px!important}.h2{font-size:34px}.wrap{padding:48px 20px}}
 </style>
 </head>
 <body>
 
-<header class="row" style="max-width:1200px;margin:0 auto;padding:24px 32px;gap:16px;justify-content:space-between;align-items:center">
+<header><div class="row" style="max-width:1200px;margin:0 auto;padding:18px 32px;gap:16px;justify-content:space-between;align-items:center">
   <a href="#home" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;letter-spacing:.04em">WYCK <span style="font-weight:500;color:var(--muted)">STUDIO</span></a>
   <nav class="row" style="gap:24px;align-items:center;font-size:15px">
     <a class="link" href="#work" data-i="navWork"></a>
@@ -60,7 +68,7 @@ details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
     </button>
     <a href="#contact" class="pill" style="background:var(--accent);color:var(--bg);padding:12px 20px" data-i="hire"></a>
   </nav>
-</header>
+</div></header>
 
 <main>
 <section id="home" class="wrap row" style="padding-top:72px;padding-bottom:96px;gap:56px;align-items:center">
@@ -104,10 +112,9 @@ details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
 </section>
 
 <section id="about" class="wrap row" style="gap:48px;align-items:center">
-  <div style="flex:0 1 360px;min-width:0">
-    <div class="card" style="aspect-ratio:4/5;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;color:#8A8A93;font-size:14px">
-      <img id="aboutImg" src="team.jpg" alt="Santiago Ramírez, founder of Wyck Studio" style="width:100%;height:100%;object-fit:cover;display:none" onload="this.style.display='block';this.nextElementSibling.style.display='none'">
-      <span>Photo</span>
+  <div id="aboutPhoto" style="flex:0 1 360px;min-width:0;display:none">
+    <div class="card" style="aspect-ratio:4/5;overflow:hidden;padding:0">
+      <img src="team.jpg" alt="Santiago Ramírez, founder of Wyck Studio" style="width:100%;height:100%;object-fit:cover;display:block" onload="document.getElementById('aboutPhoto').style.display='block'">
     </div>
   </div>
   <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
@@ -340,6 +347,38 @@ $('form').addEventListener('submit', (e) => {
 });
 $('year').textContent = new Date().getFullYear();
 render();
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let counted = false;
+function countUp() {
+  if (counted || reduceMotion) return;
+  counted = true;
+  document.querySelectorAll('#stats .card p:first-child').forEach((el) => {
+    const m = el.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    const end = Number(m[1]), suffix = m[2], dur = 1400, t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * eased) + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0' + suffix;
+    requestAnimationFrame(step);
+  });
+}
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.contains($('stats'))) countUp();
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('main > section').forEach((sec) => { sec.classList.add('reveal'); io.observe(sec); });
+} else {
+  counted = true;
+}
 </script>
 </body>
 </html>
