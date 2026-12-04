@@ -118,7 +118,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
 
 <section id="services" class="wrap" style="display:flex;flex-direction:column;gap:32px">
   <h2 class="h2" data-i="servTitle"></h2>
-  <div id="plans" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+  <div id="plans" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
 </section>
 
 <section id="about" class="wrap row" style="gap:48px;align-items:center">
@@ -189,6 +189,7 @@ const T = {
     workTitle:'Recent work', workNote:'Swipe to see more. Videos in Spanish; the editing works in any language.', shortTag:'Short · Spanish',
     servTitle:'Services & packages', popular:'MOST POPULAR', from:'from', choose:'Choose this plan',
     plans:[
+      {name:'Single Short', price:'$30 USD', items:['Up to 1:30 long','Vertical 9:16 format','Animated captions','2 rounds of revisions']},
       {name:'YouTube video', price:'$200 USD', items:['Up to 15 min final cut','Cuts, pacing and music','Captions and zooms','2 rounds of revisions']},
       {name:'10 Shorts pack', price:'$350 USD', items:['Vertical 9:16 format','Animated captions','Hooks in the first 3 seconds','For TikTok, Reels and Shorts']},
       {name:'Monthly plan', price:'$1,400 USD/mo', items:['1 long video per week (4 per month)','1 Short per day (30 per month)','Weekly deliveries','Priority turnaround']}
@@ -216,7 +217,7 @@ const T = {
     contTitle:'Have a video in mind?', contText:'Tell us about your project and we will reply within 24 hours with a quote.',
     call:'Book a free call', callSubj:'Free call request', callBody:'Hi! I would like to book a free call to talk about my project.\n\nName / channel:\nBest days and times:\n', payments:'Payments: bank transfer (Wise) or PayPal.',
     fName:'Name', fNamePh:'Your name or channel', fEmail:'Email', fEmailPh:'you@email.com',
-    fType:'Project type', types:['YouTube video','Shorts / Reels','Monthly plan','Other'],
+    fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
     fMsg:'Tell us about the project', fMsgPh:'Length, style, deadline…', send:'Send message',
     sendNote:'Opens your email app with the message ready to send.', subj:'Project inquiry',
     footer:'Video editing for creators'
@@ -230,6 +231,7 @@ const T = {
     workTitle:'Trabajos recientes', workNote:'Desliza para ver más.', shortTag:'Short · Español',
     servTitle:'Servicios y paquetes', popular:'MÁS PEDIDO', from:'desde', choose:'Elegir este plan',
     plans:[
+      {name:'Short individual', price:'$30 USD', items:['Duración máxima de 1:30','Formato vertical 9:16','Subtítulos animados','2 rondas de cambios']},
       {name:'Video de YouTube', price:'$200 USD', items:['Hasta 15 min de video final','Cortes, ritmo y música','Subtítulos y zooms','2 rondas de cambios']},
       {name:'Pack de 10 shorts', price:'$350 USD', items:['Formato vertical 9:16','Subtítulos animados','Ganchos en los primeros 3 s','Para TikTok, Reels y Shorts']},
       {name:'Plan mensual', price:'$1,400 USD/mes', items:['1 video largo por semana (4 al mes)','1 short diario (30 al mes)','Entregas semanales','Prioridad en tiempos']}
@@ -257,7 +259,7 @@ const T = {
     contTitle:'¿Tienes un video en mente?', contText:'Cuéntanos de tu proyecto y te respondemos en menos de 24 horas con una cotización.',
     call:'Agenda una llamada gratis', callSubj:'Solicitud de llamada gratis', callBody:'¡Hola! Me gustaría agendar una llamada gratis para platicar de mi proyecto.\n\nNombre / canal:\nDías y horarios que me quedan:\n', payments:'Pagos: transferencia bancaria (Wise) o PayPal.',
     fName:'Nombre', fNamePh:'Tu nombre o canal', fEmail:'Correo', fEmailPh:'tu@correo.com',
-    fType:'Tipo de proyecto', types:['Video de YouTube','Shorts / Reels','Plan mensual','Otro'],
+    fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
     fMsg:'Cuéntanos del proyecto', fMsgPh:'Duración, estilo, fecha de entrega…', send:'Enviar mensaje',
     sendNote:'Abre tu app de correo con el mensaje listo para enviar.', subj:'Consulta de proyecto',
     footer:'Edición de video para creadores'
@@ -303,7 +305,7 @@ function render() {
     </article>`).join('');
 
   $('plans').innerHTML = t.plans.map((p, i) => {
-    const pop = i === 1;
+    const pop = i === 2;
     return `<div class="card" style="padding:32px;display:flex;flex-direction:column;gap:16px;${pop ? 'border:2px solid var(--accent)' : ''}">
       ${pop ? `<p class="pill" style="align-self:flex-start;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;padding:6px 12px;letter-spacing:.06em">${esc(t.popular)}</p>` : ''}
       <h3 style="font-size:24px">${esc(p.name)}</h3>
