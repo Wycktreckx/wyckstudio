@@ -43,7 +43,7 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:'+';color:var(--accent);font-size:22px;line-height:1}
 details.faq[open] summary::after{content:'–'}
 details.faq p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
-.views{position:absolute;top:10px;left:10px;background:rgba(14,14,16,.85);color:var(--text);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;pointer-events:none}
+.views{position:absolute;top:10px;left:10px;z-index:2;background:rgba(14,14,16,.85);color:var(--text);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;pointer-events:none}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .pill,.chip,.arrow,.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease,color .2s ease}
@@ -57,6 +57,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
 .lite .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.45);transition:transform .2s ease}
 .lite:hover .play,.lite:focus-visible .play{transform:scale(1.08)}
 .lite:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:760px){header nav a.link{display:none}header .row{padding:12px 16px!important;gap:10px!important}header nav{gap:8px!important}header nav a.pill{padding:10px 14px!important;font-size:14px}header #langBtn{padding:8px 12px}header a[href='#home']{font-size:20px!important}}
 @media (max-width:640px){h1{font-size:44px!important}.h2{font-size:34px}.wrap{padding:48px 20px}}
 </style>
 </head>
@@ -143,17 +144,6 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
   </div>
 </section>
 
-<section class="wrap" style="display:flex;flex-direction:column;gap:32px">
-  <div class="card row" style="padding:28px 32px;gap:20px;justify-content:space-between;align-items:center">
-    <img src="roughcut-logo.png" alt="Rough Cut logo" width="64" height="64" style="border-radius:16px;flex:0 0 auto">
-    <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 280px;min-width:0">
-      <h3 style="font-size:22px" data-i="fcTitle"></h3>
-      <p class="muted" style="font-size:15px" data-i="fcText"></p>
-    </div>
-    <a href="https://discord.gg/bbAqnGcT62" target="_blank" rel="noopener" class="pill" style="border:1px solid var(--line2);padding:14px 24px;font-weight:500" data-i="fcBtn"></a>
-  </div>
-</section>
-
 <section id="faq" class="wrap" style="display:flex;flex-direction:column;gap:24px">
   <h2 class="h2" data-i="faqTitle"></h2>
   <div id="faqs" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -167,6 +157,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
       <a href="mailto:wycktreckx@gmail.com" style="display:flex;gap:12px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>wycktreckx@gmail.com</a>
       <a href="https://www.youtube.com/@SSACSFILMS" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube: @SSACSFILMS</a>
     </div>
+    <a id="callBtn" href="#" class="pill btn-ghost" style="align-self:flex-start;display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i="call"></span></a>
     <p class="muted" style="font-size:14px" data-i="payments"></p>
   </div>
   <form id="form" class="card" style="flex:1 1 420px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:18px">
@@ -220,11 +211,10 @@ const T = {
       {q:'How many revisions are included?', a:'Every video includes 2 rounds of revisions. Extra rounds or big changes to the original brief are quoted separately.'},
       {q:'How does payment work?', a:'Work starts with a 50% deposit and the rest is paid on delivery. You can pay by bank transfer (Wise) or PayPal.'},
       {q:'Do you edit in English and Spanish?', a:'Yes. We work with creators in both languages, including captions.'},
-      {q:'Can I try one video before a monthly plan?', a:'Of course. Many clients start with a single video or a Shorts pack and move to a monthly plan afterwards.'}
+      {q:'Can I try one video before a monthly plan?', a:'Yes. You can start with a single paid project, either a Short or a long video, at our regular rates. If you like the result, you can move to a monthly plan afterwards.'}
     ],
-    fcTitle:'Creators of Rough Cut', fcText:'A Discord community of YouTube editors who learn and share their work.', fcBtn:'Join the community',
     contTitle:'Have a video in mind?', contText:'Tell us about your project and we will reply within 24 hours with a quote.',
-    payments:'Payments: bank transfer (Wise) or PayPal.',
+    call:'Book a free call', callSubj:'Free call request', callBody:'Hi! I would like to book a free call to talk about my project.\n\nName / channel:\nBest days and times:\n', payments:'Payments: bank transfer (Wise) or PayPal.',
     fName:'Name', fNamePh:'Your name or channel', fEmail:'Email', fEmailPh:'you@email.com',
     fType:'Project type', types:['YouTube video','Shorts / Reels','Monthly plan','Other'],
     fMsg:'Tell us about the project', fMsgPh:'Length, style, deadline…', send:'Send message',
@@ -262,11 +252,10 @@ const T = {
       {q:'¿Cuántos cambios incluye?', a:'Cada video incluye 2 rondas de cambios. Rondas extra o cambios grandes a lo acordado se cotizan aparte.'},
       {q:'¿Cómo se paga?', a:'Se empieza con un anticipo del 50% y el resto se paga al entregar. Puedes pagar por transferencia bancaria (Wise) o PayPal.'},
       {q:'¿Editan en inglés y en español?', a:'Sí. Trabajamos con creadores en ambos idiomas, incluidos los subtítulos.'},
-      {q:'¿Puedo probar con un video antes del plan mensual?', a:'Claro. Muchos clientes empiezan con un solo video o un pack de shorts y después pasan al plan mensual.'}
+      {q:'¿Puedo probar con un video antes del plan mensual?', a:'Sí. Puedes empezar con un solo proyecto pagado, ya sea un short o un video largo, con nuestras tarifas normales. Si te gusta el resultado, después puedes pasar al plan mensual.'}
     ],
-    fcTitle:'Creadores de Rough Cut', fcText:'Una comunidad en Discord de editores de YouTube que aprenden y comparten su trabajo.', fcBtn:'Unirse a la comunidad',
     contTitle:'¿Tienes un video en mente?', contText:'Cuéntanos de tu proyecto y te respondemos en menos de 24 horas con una cotización.',
-    payments:'Pagos: transferencia bancaria (Wise) o PayPal.',
+    call:'Agenda una llamada gratis', callSubj:'Solicitud de llamada gratis', callBody:'¡Hola! Me gustaría agendar una llamada gratis para platicar de mi proyecto.\n\nNombre / canal:\nDías y horarios que me quedan:\n', payments:'Pagos: transferencia bancaria (Wise) o PayPal.',
     fName:'Nombre', fNamePh:'Tu nombre o canal', fEmail:'Correo', fEmailPh:'tu@correo.com',
     fType:'Tipo de proyecto', types:['Video de YouTube','Shorts / Reels','Plan mensual','Otro'],
     fMsg:'Cuéntanos del proyecto', fMsgPh:'Duración, estilo, fecha de entrega…', send:'Enviar mensaje',
@@ -334,6 +323,8 @@ function render() {
 
   $('faqs').innerHTML = t.faqs.map((f) => `
     <details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+
+  $('callBtn').href = 'mailto:wycktreckx@gmail.com?subject=' + encodeURIComponent(t.callSubj) + '&body=' + encodeURIComponent(t.callBody);
 
   $('fType').innerHTML = t.types.map((x, i) => `<option value="${i}"${i === typeIdx ? ' selected' : ''}>${esc(x)}</option>`).join('');
 }
