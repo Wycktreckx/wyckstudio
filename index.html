@@ -7,6 +7,7 @@
 <meta name="description" content="Wyck Studio: YouTube video and Shorts editing with pacing, captions and effects that keep viewers watching.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0E0E10;--card:#18181B;--line:#27272A;--line2:#3F3F46;--text:#F4F4F5;--muted:#A1A1AA;--soft:#D4D4D8;--accent:#C6F432}
@@ -51,6 +52,11 @@ a.pill:hover,button.pill:hover{transform:translateY(-2px);box-shadow:0 8px 24px 
 #plans .card:hover,.carousel>article:hover,#stats .card:hover{transform:translateY(-4px);border-color:#52525B}
 header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+.lite{all:unset;position:relative;display:block;width:100%;height:100%;cursor:pointer;background:#000}
+.lite img{width:100%;height:100%;object-fit:cover;display:block}
+.lite .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.45);transition:transform .2s ease}
+.lite:hover .play,.lite:focus-visible .play{transform:scale(1.08)}
+.lite:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (max-width:640px){h1{font-size:44px!important}.h2{font-size:34px}.wrap{padding:48px 20px}}
 </style>
 </head>
@@ -83,7 +89,10 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
   </div>
   <div style="flex:1 1 480px;min-width:0">
     <div class="card" style="aspect-ratio:16/9;overflow:hidden;padding:0">
-      <iframe src="https://www.youtube-nocookie.com/embed/_Qbn8c62CAw" title="Featured video" style="width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <button type="button" class="lite" data-yt="_Qbn8c62CAw" data-title="Featured video" aria-label="Play featured video">
+        <img src="https://i.ytimg.com/vi/_Qbn8c62CAw/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_Qbn8c62CAw/hqdefault.jpg'" alt="" fetchpriority="high">
+        <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0E0E10"/></svg></span>
+      </button>
     </div>
   </div>
 </section>
@@ -181,7 +190,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
 <script>
 const T = {
   en: {
-    navWork:'Work', navServices:'Services', navFaq:'FAQ', hire:'Hire us', langBtn:'Español',
+    navWork:'Work', navServices:'Services', navFaq:'FAQ', hire:'Work with us', langBtn:'Español',
     eyebrow:'Video editing studio · Mexico City',
     h1:'Videos that keep viewers until the last second.',
     lead:'We edit YouTube videos, Shorts and social content with pacing, captions and effects that keep your audience watching.',
@@ -223,7 +232,7 @@ const T = {
     footer:'Video editing for creators'
   },
   es: {
-    navWork:'Trabajos', navServices:'Servicios', navFaq:'Preguntas', hire:'Contrátanos', langBtn:'English',
+    navWork:'Trabajos', navServices:'Servicios', navFaq:'Preguntas', hire:'Trabaja con nosotros', langBtn:'English',
     eyebrow:'Estudio de edición de video · CDMX',
     h1:'Videos que retienen hasta el último segundo.',
     lead:'Editamos videos de YouTube, shorts y contenido para redes con ritmo, subtítulos y efectos que mantienen a tu audiencia viendo.',
@@ -293,7 +302,10 @@ function render() {
     <article class="card" style="border-radius:16px;overflow:hidden">
       <div style="aspect-ratio:9/16;background:#232327;position:relative">
         ${v.views ? `<span class="views">${v.views} ${esc(t.viewsWord)}</span>` : ''}
-        <iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.title || 'YouTube Short')}" style="width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <button type="button" class="lite" data-yt="${v.id}" data-title="${esc(v.title || 'YouTube Short')}" aria-label="Play ${esc(v.title || 'Short')}">
+          <img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt="" loading="lazy">
+          <span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0E0E10"/></svg></span>
+        </button>
       </div>
       <div style="padding:16px 18px;display:flex;flex-direction:column;gap:6px">
         <p style="font-size:13px;font-weight:600;color:var(--accent)">${esc(t.shortTag)}</p>
@@ -327,6 +339,17 @@ function render() {
 }
 
 document.addEventListener('click', (e) => {
+  const v = e.target.closest('.lite');
+  if (v) {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0';
+    f.title = v.dataset.title;
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.style.cssText = 'width:100%;height:100%;border:0;display:block';
+    v.replaceWith(f);
+    return;
+  }
   const a = e.target.closest('[data-dir]');
   if (a) { const c = $('works'); c.scrollBy({ left: Number(a.dataset.dir) * (c.clientWidth * 0.8), behavior: 'smooth' }); return; }
   const p = e.target.closest('[data-plan]');
