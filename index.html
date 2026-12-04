@@ -58,11 +58,13 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
 .lite:hover .play,.lite:focus-visible .play{transform:scale(1.08)}
 .lite:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .stack{position:relative;padding-top:44px}
-.stack-back{all:unset;box-sizing:border-box;position:absolute;top:0;left:14px;right:14px;height:120px;background:#141417;border:1px solid var(--line2);border-radius:20px;transform:rotate(-2.5deg);transform-origin:center;padding:14px 20px;display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer;color:var(--muted);font-size:14px;font-weight:600;transition:transform .2s ease,border-color .2s ease,color .2s ease}
+.stack-back{all:unset;box-sizing:border-box;position:absolute;top:0;left:10px;right:10px;bottom:44px;background:#141417;border:1px solid var(--line);border-radius:20px;transform:rotate(-2.5deg);transform-origin:center bottom;padding:14px 22px;display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer;color:var(--muted);font-size:14px;font-weight:600;transition:transform .25s ease,color .2s ease;-webkit-tap-highlight-color:transparent}
 .stack-back strong{color:var(--text);font-family:'Space Grotesk',sans-serif}
-.stack-back:hover,.stack-back:focus-visible{transform:rotate(-4deg) translateY(-4px);border-color:var(--accent);color:var(--text)}
+.stack-back:hover,.stack-back:focus-visible{transform:rotate(-3.5deg) translateY(-6px);color:var(--text)}
+.stack-back:focus{outline:none}
 .stack-front{position:relative;height:100%}
-.stack-front .card{background:var(--card)}
+.stack-front .card{background:var(--card);box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+#plans .stack-front .card:hover{transform:none}
 @media (max-width:760px){header nav a.link{display:none}header .row{padding:12px 16px!important;gap:10px!important}header nav{gap:8px!important}header nav a.pill{padding:10px 14px!important;font-size:14px}header #langBtn{padding:8px 12px}header a[href='#home']{font-size:20px!important}}
 @media (max-width:640px){h1{font-size:44px!important}.h2{font-size:34px}.wrap{padding:48px 20px}}
 </style>
@@ -361,7 +363,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   const fr = e.target.closest('[data-front]');
-  if (fr) { const n = Number(fr.dataset.front); if (n !== front) { front = n; render(); const sf = document.querySelector('.stack-front'); if (sf && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { sf.animate([{transform:'translateY(10px) rotate(-1.5deg)',opacity:.6},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'}); } } return; }
+  if (fr) { const n = Number(fr.dataset.front); if (n !== front) { front = n; render(); const sf = document.querySelector('.stack-front'); if (sf && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { sf.animate([{transform:'translateY(-30px) rotate(-2.5deg)'},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.7,.2,1)'}); } } return; }
   const a = e.target.closest('[data-dir]');
   if (a) { const c = $('works'); c.scrollBy({ left: Number(a.dataset.dir) * (c.clientWidth * 0.8), behavior: 'smooth' }); return; }
   const p = e.target.closest('[data-plan]');
