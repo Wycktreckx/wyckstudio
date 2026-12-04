@@ -62,12 +62,9 @@ textarea{resize:vertical}
       <a href="#work" class="pill btn-ghost" data-i="cta2"></a>
     </div>
   </div>
-  <div style="flex:1 1 480px;min-width:0">
-    <div class="card" style="aspect-ratio:16/9;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center">
-      <div style="width:76px;height:76px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center">
-        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0E0E10"/></svg>
-      </div>
-      <p class="muted" style="font-size:15px" data-i="reel"></p>
+  <div style="flex:1 1 360px;min-width:0;display:flex;justify-content:center">
+    <div class="card" style="width:100%;max-width:340px;aspect-ratio:9/16;overflow:hidden;padding:0">
+      <iframe src="https://www.youtube-nocookie.com/embed/FAZC2s_TknI" title="Featured Short" style="width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 </section>
@@ -75,9 +72,9 @@ textarea{resize:vertical}
 <section id="work" class="wrap" style="display:flex;flex-direction:column;gap:32px">
   <div class="row" style="gap:16px;justify-content:space-between;align-items:flex-end">
     <h2 class="h2" data-i="workTitle"></h2>
-    <div id="filters" class="row" style="gap:8px"></div>
+    <p class="muted" style="font-size:15px" data-i="workNote"></p>
   </div>
-  <div id="works" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+  <div id="works" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"></div>
 </section>
 
 <section id="services" class="wrap" style="display:flex;flex-direction:column;gap:32px">
@@ -91,8 +88,6 @@ textarea{resize:vertical}
 </section>
 
 <section class="wrap" style="display:flex;flex-direction:column;gap:32px">
-  <h2 class="h2" data-i="testTitle"></h2>
-  <div id="quotes" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
   <div class="card row" style="padding:28px 32px;gap:20px;justify-content:space-between;align-items:center">
     <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 320px;min-width:0">
       <h3 style="font-size:22px" data-i="fcTitle"></h3>
@@ -137,9 +132,8 @@ const T = {
     eyebrow:'Video editor · Mexico City',
     h1:'Videos that keep viewers until the last second.',
     lead:'I edit YouTube videos, Shorts and social content with pacing, captions and effects that keep your audience watching.',
-    cta1:'Get a quote', cta2:'See my work', reel:'[YOUR REEL: YouTube link, 1–2 min]',
-    workTitle:'Recent work', thumb:'[THUMBNAIL]', workMeta:'[Channel or client · result, e.g. views]',
-    cats:{all:'All', yt:'YouTube', sh:'Shorts'}, titles:{yt:'[YouTube video title]', sh:'[Short title]'},
+    cta1:'Get a quote', cta2:'See my work', 
+    workTitle:'Recent work', workNote:'Shorts in Spanish. Editing style works in any language.', shortTag:'Short · Spanish',
     servTitle:'Services & packages', popular:'MOST POPULAR', from:'from', choose:'Choose this plan',
     plans:[
       {name:'YouTube video', price:'$200 USD', items:['Up to 15 min final cut','Cuts, pacing and music','Captions and zooms','2 rounds of revisions']},
@@ -153,7 +147,6 @@ const T = {
       {n:'03', t:'Editing', d:'You get a first cut to review.'},
       {n:'04', t:'Revisions and delivery', d:'We fine-tune it and I deliver the final video.'}
     ],
-    testTitle:'What clients say', quote:'[Real client testimonial]', quoteBy:'[Name · channel or company]',
     fcTitle:'Founder of Rough Cut', fcText:'A Discord community of YouTube editors who learn and share their work.', fcBtn:'Join the community',
     contTitle:'Have a video in mind?', contText:'Tell me about your project and I will reply within 24 hours with a quote.',
     payments:'Payments: bank transfer (Wise) or PayPal.',
@@ -168,9 +161,8 @@ const T = {
     eyebrow:'Editor de video · CDMX',
     h1:'Videos que retienen hasta el último segundo.',
     lead:'Edito videos de YouTube, shorts y contenido para redes con ritmo, subtítulos y efectos que mantienen a tu audiencia viendo.',
-    cta1:'Cotiza tu video', cta2:'Ver trabajos', reel:'[TU REEL: enlace de YouTube, 1–2 min]',
-    workTitle:'Trabajos recientes', thumb:'[MINIATURA]', workMeta:'[Canal o cliente · resultado, ej. vistas]',
-    cats:{all:'Todos', yt:'YouTube', sh:'Shorts'}, titles:{yt:'[Título del video]', sh:'[Título del short]'},
+    cta1:'Cotiza tu video', cta2:'Ver trabajos', 
+    workTitle:'Trabajos recientes', workNote:'Shorts en español.', shortTag:'Short · Español',
     servTitle:'Servicios y paquetes', popular:'MÁS PEDIDO', from:'desde', choose:'Elegir este plan',
     plans:[
       {name:'Video de YouTube', price:'$200 USD', items:['Hasta 15 min de video final','Cortes, ritmo y música','Subtítulos y zooms','2 rondas de cambios']},
@@ -184,7 +176,6 @@ const T = {
       {n:'03', t:'Edición', d:'Recibes un primer corte para revisar.'},
       {n:'04', t:'Cambios y entrega', d:'Ajustamos lo necesario y te entrego el video final.'}
     ],
-    testTitle:'Lo que dicen mis clientes', quote:'[Testimonio real de un cliente]', quoteBy:'[Nombre · canal o empresa]',
     fcTitle:'Fundador de Rough Cut', fcText:'Una comunidad en Discord de editores de YouTube que aprenden y comparten su trabajo.', fcBtn:'Unirse a la comunidad',
     contTitle:'¿Tienes un video en mente?', contText:'Cuéntame de tu proyecto y te respondo en menos de 24 horas con una cotización.',
     payments:'Pagos: transferencia bancaria (Wise) o PayPal.',
@@ -195,8 +186,12 @@ const T = {
     footer:'Edición de video para creadores'
   }
 };
-const WORKS = ['yt','sh','yt','sh','yt','sh'];
-let lang = 'en', filter = 'all', typeIdx = 0;
+const SHORTS = [
+  {id:'FAZC2s_TknI', title:'The Vaquita, el animal más estresado del mundo después de ti'},
+  {id:'WL6Fv1dFNpM', title:'No estoy diciendo que nadie lo haga ok??'},
+  {id:'EKasFjF2HB8', title:''}
+];
+let lang = 'en', typeIdx = 0;
 try { const saved = localStorage.getItem('lang'); if (saved === 'en' || saved === 'es') lang = saved; } catch (e) {}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -208,16 +203,14 @@ function render() {
   document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t[el.dataset.ph]; });
   $('langBtn').setAttribute('aria-label', lang === 'en' ? 'Ver en español' : 'View in English');
 
-  $('filters').innerHTML = ['all','yt','sh'].map((k) =>
-    `<button type="button" class="chip${k === filter ? ' on' : ''}" data-f="${k}">${esc(t.cats[k])}</button>`).join('');
-
-  $('works').innerHTML = WORKS.map((k, i) => ({k, i})).filter((w) => filter === 'all' || w.k === filter).map((w) => `
+  $('works').innerHTML = SHORTS.map((v) => `
     <article class="card" style="border-radius:16px;overflow:hidden">
-      <div style="aspect-ratio:16/9;background:#232327;display:flex;align-items:center;justify-content:center;color:#8A8A93;font-size:14px">${esc(t.thumb)}</div>
-      <div style="padding:18px 20px;display:flex;flex-direction:column;gap:6px">
-        <p style="font-size:13px;font-weight:600;color:var(--accent)">${esc(t.cats[w.k])}</p>
-        <h3 style="font-size:19px">${esc(t.titles[w.k])} ${w.i + 1}</h3>
-        <p class="muted" style="font-size:14px">${esc(t.workMeta)}</p>
+      <div style="aspect-ratio:9/16;background:#232327">
+        <iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.title || 'YouTube Short')}" style="width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div style="padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+        <p style="font-size:13px;font-weight:600;color:var(--accent)">${esc(t.shortTag)}</p>
+        ${v.title ? `<h3 style="font-size:17px;line-height:1.35">${esc(v.title)}</h3>` : ''}
       </div>
     </article>`).join('');
 
@@ -239,18 +232,11 @@ function render() {
       <p class="muted" style="font-size:15px;line-height:1.55">${esc(s.d)}</p>
     </div>`).join('');
 
-  $('quotes').innerHTML = [1,2,3].map(() => `
-    <figure class="card" style="margin:0;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px">
-      <blockquote style="margin:0;font-size:17px;line-height:1.6">${esc(t.quote)}</blockquote>
-      <figcaption class="muted" style="font-size:14px">${esc(t.quoteBy)}</figcaption>
-    </figure>`).join('');
 
   $('fType').innerHTML = t.types.map((x, i) => `<option value="${i}"${i === typeIdx ? ' selected' : ''}>${esc(x)}</option>`).join('');
 }
 
 document.addEventListener('click', (e) => {
-  const f = e.target.closest('[data-f]');
-  if (f) { filter = f.dataset.f; render(); return; }
   const p = e.target.closest('[data-plan]');
   if (p) { typeIdx = Number(p.dataset.plan); $('fType').value = String(typeIdx); }
 });
