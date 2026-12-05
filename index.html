@@ -149,11 +149,6 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
 </section>
 
 <section id="about" class="wrap row" style="gap:48px;align-items:center">
-  <div id="aboutPhoto" style="flex:0 1 360px;min-width:0;display:none">
-    <div class="card" style="aspect-ratio:4/5;overflow:hidden;padding:0">
-      <img src="team.jpg" alt="Santiago Ramírez, founder of Wyck Studio" style="width:100%;height:100%;object-fit:cover;display:block" onload="document.getElementById('aboutPhoto').style.display='block'">
-    </div>
-  </div>
   <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
     <p style="font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)" data-i="aboutEyebrow"></p>
     <h2 class="h2" data-i="aboutTitle"></h2>
@@ -181,8 +176,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,14,16,.82);backdrop-f
     <h2 style="font-size:52px;line-height:1.05" data-i="contTitle"></h2>
     <p class="muted" style="font-size:18px;line-height:1.6" data-i="contText"></p>
     <div style="display:flex;flex-direction:column;gap:12px;font-size:16px">
-      <a href="mailto:wycktreckx@gmail.com" style="display:flex;gap:12px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>wycktreckx@gmail.com</a>
-      <a href="https://www.youtube.com/@SSACSFILMS" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube: @SSACSFILMS</a>
+      <a href="https://www.youtube.com/@WyckStudio" target="_blank" rel="noopener" style="display:flex;gap:12px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube: @WyckStudio</a>
     </div>
     <a id="callBtn" href="https://calendly.com/wycktreckx/free-call" target="_blank" rel="noopener" class="pill btn-ghost" style="align-self:flex-start;display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i="call"></span></a>
     <p class="muted" style="font-size:14px" data-i="payments"></p>
@@ -247,7 +241,7 @@ const T = {
     fName:'Name', fNamePh:'Your name or channel', fEmail:'Email', fEmailPh:'you@email.com',
     fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
     fMsg:'Tell us about the project', fMsgPh:'Length, style, deadline…', send:'Send message',
-    subj:'Project inquiry', sending:'Sending…', sent:'Thanks! Your message was sent. We will reply within 24 hours.', sendErr:'Something went wrong. Please email us at wycktreckx@gmail.com.',
+    subj:'Project inquiry', sending:'Sending…', sent:'Thanks! Your message was sent. We will reply within 24 hours.', sendErr:'Something went wrong. Please try again or book a call.',
     footer:'Video editing for creators'
   },
   es: {
@@ -289,7 +283,7 @@ const T = {
     fName:'Nombre', fNamePh:'Tu nombre o canal', fEmail:'Correo', fEmailPh:'tu@correo.com',
     fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
     fMsg:'Cuéntanos del proyecto', fMsgPh:'Duración, estilo, fecha de entrega…', send:'Enviar mensaje',
-    subj:'Consulta de proyecto', sending:'Enviando…', sent:'¡Gracias! Tu mensaje se envió. Te respondemos en menos de 24 horas.', sendErr:'Algo salió mal. Escríbenos a wycktreckx@gmail.com.',
+    subj:'Consulta de proyecto', sending:'Enviando…', sent:'¡Gracias! Tu mensaje se envió. Te respondemos en menos de 24 horas.', sendErr:'Algo salió mal. Inténtalo de nuevo o agenda una llamada.',
     footer:'Edición de video para creadores'
   }
 };
