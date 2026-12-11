@@ -49,7 +49,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--lin
 <script>
 {
   let es = false;
-  try { const s = localStorage.getItem('lang'); es = s ? s === 'es' : (navigator.language || '').toLowerCase().startsWith('es'); } catch (e) {}
+  try { const s = localStorage.getItem('lang'); es = s === 'es'; } catch (e) {}
   if (es) {
     document.documentElement.lang = 'es';
     document.title = 'Página no encontrada · Wyck Studio';
