@@ -365,6 +365,20 @@ input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
 textarea{resize:vertical}
 #formStatus{min-height:22px;font-size:15px;text-align:center}
+/* booking panel: the calendar and the message form share one panel behind two tabs */
+.book{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:14px;padding:4px}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:46px;display:grid;place-items:center;border-radius:10px;font-weight:650;color:var(--muted);transition:background-color .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#111}
+.tabs button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.tabs button:not([aria-selected="true"]):hover{color:var(--ink)}
+.book [role="tabpanel"][hidden]{display:none}
+.book form{background:none;border:0;border-radius:0;padding:26px}
+.cal{position:relative;min-height:700px;border-radius:14px;overflow:hidden;background:var(--bg)}
+.cal iframe{display:block;width:100%;min-height:700px;border:0}
+.cal-wait{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;padding:24px;text-align:center;color:var(--muted)}
+.cal.ready .cal-wait{display:none}
+@media (max-width:900px){.book form{padding:16px}.cal,.cal iframe{min-height:640px}}
 @media (max-width:900px){.contact{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:24px}}
 footer{margin-top:160px;border-top:1px solid var(--line);overflow:hidden}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;color:var(--dim);font-size:15px}
@@ -375,22 +389,34 @@ footer{margin-top:160px;border-top:1px solid var(--line);overflow:hidden}
 <section class="block wrap contact" id="contact" aria-labelledby="contact-h">
   <div>
     <h2 class="cap" id="contact-h" data-i="contTitle">Send us your footage.</h2>
-    <p class="contact-text" data-i="contText">Tell us about the video and we reply within 24 hours with a price and a delivery date.</p>
+    <p class="contact-text" data-i="contText">Pick a time for a free call, or send us the details and we reply within 24 hours with a price and a delivery date.</p>
     <div class="alt">
-      <a class="btn btn-line mag" href="https://calendly.com/wycktreckx/free-call" target="_blank" rel="noopener" data-i="call">Book a free call</a>
       <a class="plain" href="https://www.youtube.com/@WyckStudio" target="_blank" rel="noopener" translate="no">youtube.com/@WyckStudio</a>
     </div>
     <p class="muted" style="margin-top:22px;font-size:15px" data-i="payments">Payments by bank transfer (Wise) or PayPal.</p>
   </div>
-  <form id="form" action="https://formspree.io/f/moewazzk" method="POST" novalidate="">
-    <label><span data-i="fName">Name or channel</span><input id="fName" name="name" type="text" autocomplete="name" required=""></label>
-    <label><span data-i="fEmail">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" spellcheck="false" required=""></label>
-    <label class="full"><span data-i="fType">Project type</span><select id="fType" name="project_type"><option value="0">Single Short</option><option value="1">YouTube video</option><option value="2">10 Shorts pack</option><option value="3">Monthly plan</option><option value="4">Other</option></select></label>
-    <label class="full"><span data-i="fMsg">About the video: length, style, deadline</span><textarea id="fMsg" name="message" rows="4" required=""></textarea></label>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-    <button id="sendBtn" type="submit" class="btn btn-main full" data-i="send">Get a quote</button>
-    <p id="formStatus" class="full" role="status" aria-live="polite"></p>
-  </form>
+  <div class="book">
+    <div class="tabs" role="tablist" data-al="bookLabel" aria-label="Book a call or send a message">
+      <button type="button" role="tab" id="tab-call" aria-controls="pane-call" aria-selected="true" data-i="tabCall">Book a call</button>
+      <button type="button" role="tab" id="tab-msg" aria-controls="pane-msg" aria-selected="false" tabindex="-1" data-i="tabMsg">Send a message</button>
+    </div>
+    <div role="tabpanel" id="pane-call" aria-labelledby="tab-call">
+      <div class="cal" id="cal">
+        <div class="cal-wait"><p id="calMsg" data-i="calLoading">Loading the calendar…</p><a class="btn btn-line" href="https://calendly.com/wycktreckx/free-call" target="_blank" rel="noopener" data-i="calOpen">Open the calendar</a></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="pane-msg" aria-labelledby="tab-msg" hidden="">
+    <form id="form" action="https://formspree.io/f/moewazzk" method="POST" novalidate="">
+      <label><span data-i="fName">Name or channel</span><input id="fName" name="name" type="text" autocomplete="name" required=""></label>
+      <label><span data-i="fEmail">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" spellcheck="false" required=""></label>
+      <label class="full"><span data-i="fType">Project type</span><select id="fType" name="project_type"><option value="0">Single Short</option><option value="1">YouTube video</option><option value="2">10 Shorts pack</option><option value="3">Monthly plan</option><option value="4">Other</option></select></label>
+      <label class="full"><span data-i="fMsg">About the video: length, style, deadline</span><textarea id="fMsg" name="message" rows="4" required=""></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button id="sendBtn" type="submit" class="btn btn-main full" data-i="send">Get a quote</button>
+      <p id="formStatus" class="full" role="status" aria-live="polite"></p>
+    </form>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -483,7 +509,8 @@ const T = {
       {q:'Do you edit English-language content?', a:'Yes. We edit in English and Spanish, captions included.'},
       {q:'Can I try one video before a monthly plan?', a:'Yes. Start with one paid Short or long video at the regular rate, then move to the monthly plan if you like the result.'}
     ],
-    contTitle:'Send us your footage.', contText:'Tell us about the video and we reply within 24 hours with a price and a delivery date.',
+    contTitle:'Send us your footage.', contText:'Pick a time for a free call, or send us the details and we reply within 24 hours with a price and a delivery date.',
+    tabCall:'Book a call', tabMsg:'Send a message', bookLabel:'Book a call or send a message', calLoading:'Loading the calendar…', calFail:'The calendar did not load here. Open it in a new tab:', calOpen:'Open the calendar',
     call:'Book a free call', payments:'Payments by bank transfer (Wise) or PayPal.',
     fName:'Name or channel', fEmail:'Email', fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
     fMsg:'About the video: length, style, deadline', send:'Get a quote',
@@ -529,7 +556,8 @@ const T = {
       {q:'¿Editan contenido en inglés?', a:'Sí. Editamos en inglés y en español, incluidos los subtítulos.'},
       {q:'¿Puedo probar con un video antes del plan mensual?', a:'Sí. Empieza con un short o un video largo pagado a la tarifa normal y, si te gusta el resultado, pasa al plan mensual.'}
     ],
-    contTitle:'Mándanos tu material.', contText:'Cuéntanos del video y te respondemos en menos de 24 horas con un precio y una fecha de entrega.',
+    contTitle:'Mándanos tu material.', contText:'Elige un horario para una llamada gratis, o mándanos los detalles y te respondemos en menos de 24 horas con un precio y una fecha de entrega.',
+    tabCall:'Agendar llamada', tabMsg:'Mandar mensaje', bookLabel:'Agenda una llamada o manda un mensaje', calLoading:'Cargando el calendario…', calFail:'El calendario no cargó aquí. Ábrelo en una pestaña nueva:', calOpen:'Abrir el calendario',
     call:'Agenda una llamada gratis', payments:'Pagos por transferencia bancaria (Wise) o PayPal.',
     fName:'Nombre o canal', fEmail:'Correo', fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
     fMsg:'Sobre el video: duración, estilo, fecha de entrega', send:'Cotiza tu video',
@@ -631,6 +659,43 @@ document.addEventListener('click', (e) => {
 });
 $('langBtn').addEventListener('click', () => { try { localStorage.setItem('lang', lang === 'en' ? 'es' : 'en'); } catch (e) {} location.reload(); });
 $('fType').addEventListener('change', (e) => { typeIdx = Number(e.target.value); });
+
+/* ---------- booking tabs ---------- */
+const tabs = [$('tab-call'), $('tab-msg')];
+function selectTab(i, focus) {
+  tabs.forEach((tb, k) => { const on = k === i; tb.setAttribute('aria-selected', String(on)); tb.tabIndex = on ? 0 : -1; $(tb.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((tb, i) => {
+  tb.addEventListener('click', () => selectTab(i));
+  tb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(1 - i, true); } });
+});
+document.addEventListener('click', (e) => { if (e.target.closest('[data-plan]')) selectTab(1); });
+
+/* ---------- calendar (Calendly), loaded only when the contact section gets close ---------- */
+const CAL_URL = 'https://calendly.com/wycktreckx/free-call?hide_gdpr_banner=1&hide_landing_page_details=1&background_color=1c1c1f&text_color=f0efea&primary_color=c6f432';
+let calStarted = false;
+function loadCalendar() {
+  if (calStarted) return; calStarted = true;
+  const box = $('cal');
+  const fail = () => { if (!box.classList.contains('ready')) $('calMsg').textContent = t.calFail; };
+  const timer = setTimeout(fail, 9000);
+  const sc = document.createElement('script');
+  sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true;
+  sc.onload = () => {
+    try {
+      window.Calendly.initInlineWidget({ url: CAL_URL, parentElement: box });
+      const ifr = box.querySelector('iframe');
+      if (ifr) { ifr.title = t.tabCall; ifr.addEventListener('load', () => { clearTimeout(timer); box.classList.add('ready'); }); }
+    } catch (err) { fail(); }
+  };
+  sc.onerror = () => { clearTimeout(timer); fail(); };
+  document.head.appendChild(sc);
+}
+if ('IntersectionObserver' in window) {
+  const co = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { loadCalendar(); co.disconnect(); } }, { rootMargin: '900px 0px' });
+  co.observe($('contact'));
+} else loadCalendar();
 
 /* ---------- form ---------- */
 $('form').addEventListener('submit', async (e) => {
@@ -841,6 +906,7 @@ void main(){
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
