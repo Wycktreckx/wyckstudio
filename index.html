@@ -726,21 +726,24 @@ const SFX = (() => {
   const noiseSrc = () => { const n = ac.createBufferSource(); n.buffer = noise; n.loop = true; return n; };
   const pan = (v) => { if (!ac.createStereoPanner) return null; const p = ac.createStereoPanner(); p.pan.value = v; return p; };
   const chain = (nodes) => { for (let i = 0; i < nodes.length - 1; i++) if (nodes[i] && nodes[i + 1]) nodes[i].connect(nodes[i + 1]); };
+  /* pitch follows depth: low at the top of the page, rising toward the end; the hero uses the cursor's height instead */
+  let P = 1;
+  const pitchOf = (f) => 0.8 * Math.pow(1.6, Math.min(1, Math.max(0, f)));
   const S = {
     whoosh(t, up = true) {   /* a light brush of air: soft, short, centred */
       const n = noiseSrc(), f = ac.createBiquadFilter(), lp = ac.createBiquadFilter(), g = ac.createGain();
-      f.type = 'bandpass'; f.Q.value = 0.8; lp.type = 'lowpass'; lp.frequency.value = 2200;
-      f.frequency.setValueAtTime(up ? 700 : 1500, t); f.frequency.exponentialRampToValueAtTime(up ? 1500 : 700, t + 0.18);
+      f.type = 'bandpass'; f.Q.value = 0.8; lp.type = 'lowpass'; lp.frequency.value = 2200 * P;
+      f.frequency.setValueAtTime((up ? 700 : 1500) * P, t); f.frequency.exponentialRampToValueAtTime((up ? 1500 : 700) * P, t + 0.18);
       env(g, t, 0.05, 0.22, 0.15); chain([n, f, lp, g, out]); n.start(t); n.stop(t + 0.25);
     },
     cut(t) {                  /* an edit cut: bright transient over a short low thump */
-      const n = noiseSrc(), hp = ac.createBiquadFilter(), g = ac.createGain(); hp.type = 'highpass'; hp.frequency.value = 2800;
+      const n = noiseSrc(), hp = ac.createBiquadFilter(), g = ac.createGain(); hp.type = 'highpass'; hp.frequency.value = 2800 * P;
       env(g, t, 0.002, 0.9, 0.035); chain([n, hp, g, out]); n.start(t); n.stop(t + 0.06);
-      const o = ac.createOscillator(), g2 = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+      const o = ac.createOscillator(), g2 = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(140 * P, t); o.frequency.exponentialRampToValueAtTime(55 * P, t + 0.12);
       env(g2, t, 0.004, 0.8, 0.14); chain([o, g2, out]); o.start(t); o.stop(t + 0.2);
     },
     tick(t, hz = 1900) {      /* a frame advance */
-      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = hz;
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = hz * P;
       env(g, t, 0.002, 0.22, 0.05); chain([o, g, out]); o.start(t); o.stop(t + 0.08);
     },
     hello(t) { S.tick(t, 880); S.tick(t + 0.09, 1320); },
@@ -748,45 +751,30 @@ const SFX = (() => {
       if (!clicks) return S.clock(t, Math.random() < 0.5);
       let i; do { i = Math.floor(Math.random() * 12); } while (i === lastClick); lastClick = i;
       const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
-      src.buffer = clicks; src.playbackRate.value = 1.04 + Math.random() * 0.12;
+      src.buffer = clicks; src.playbackRate.value = (1.04 + Math.random() * 0.06) * P;
       hp.type = 'highpass'; hp.frequency.value = 1600; g.gain.value = 0.2;
       chain([src, hp, g, out]); src.start(t, i * 0.06, 0.028);
     },
-    dive(t) {                 /* going under: the world goes muffled, a low gulp, then a few small bubbles rising past */
-      const n = noiseSrc(), lp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
-      lp.type = 'lowpass'; lp.Q.value = 4;
-      lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(260, t + 0.22);
-      env(g, t, 0.012, 0.3, 0.3); wet.gain.value = 0.5;
-      chain([n, lp, g, out]); g.connect(wet); wet.connect(cave); n.start(t); n.stop(t + 0.36);
-      const o = ac.createOscillator(), go = ac.createGain(), lo = ac.createBiquadFilter(); o.type = 'sine'; lo.type = 'lowpass'; lo.frequency.value = 700;
-      o.frequency.setValueAtTime(240, t + 0.02); o.frequency.exponentialRampToValueAtTime(90, t + 0.2);
-      env(go, t + 0.02, 0.01, 0.3, 0.2); chain([o, lo, go, out]); go.connect(wet); o.start(t + 0.02); o.stop(t + 0.28);
-      [0.12, 0.2, 0.27, 0.36].forEach((d, k) => {   /* small bubbles, muffled, each a little higher */
-        const b = ac.createOscillator(), gb = ac.createGain(), lb = ac.createBiquadFilter(); b.type = 'sine'; lb.type = 'lowpass'; lb.frequency.value = 900;
-        const f0 = 300 + k * 70 + Math.random() * 60, tt = t + d + Math.random() * 0.02;
-        b.frequency.setValueAtTime(f0, tt); b.frequency.exponentialRampToValueAtTime(f0 * 1.9, tt + 0.035);
-        env(gb, tt, 0.004, 0.16 - k * 0.025, 0.04); chain([b, lb, gb, out]); gb.connect(wet); b.start(tt); b.stop(tt + 0.06);
-      });
+    bubbleIn(t) {             /* a bubble forming in a cave: a low upward bloop that rings out */
+      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(), wet = ac.createGain();
+      o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1100 * P;
+      o.frequency.setValueAtTime(170 * P, t); o.frequency.exponentialRampToValueAtTime(470 * P, t + 0.08);
+      env(g, t, 0.008, 0.34, 0.1); wet.gain.value = 0.55;
+      chain([o, lp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.14);
     },
-    surface(t) {              /* coming up: the muffle lifts, a bright breath of air, a couple of drips */
-      const n = noiseSrc(), lp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
-      lp.type = 'lowpass'; lp.Q.value = 2;
-      lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(5200, t + 0.16);
-      env(g, t, 0.1, 0.42, 0.14); wet.gain.value = 0.4;
-      chain([n, lp, g, out]); g.connect(wet); wet.connect(cave); n.start(t); n.stop(t + 0.3);
-      const sp = noiseSrc(), hp = ac.createBiquadFilter(), gs = ac.createGain(); hp.type = 'highpass'; hp.frequency.value = 3200;
-      env(gs, t + 0.13, 0.004, 0.22, 0.07); chain([sp, hp, gs, out]); sp.start(t + 0.13); sp.stop(t + 0.24);
-      [0.2, 0.33].forEach((d, k) => {   /* drips falling back in the water */
-        const b = ac.createOscillator(), gb = ac.createGain(), tt = t + d + Math.random() * 0.03, f0 = 900 + k * 260 + Math.random() * 120; b.type = 'sine';
-        b.frequency.setValueAtTime(f0 * 0.55, tt); b.frequency.exponentialRampToValueAtTime(f0, tt + 0.03);
-        env(gb, tt, 0.003, 0.2 - k * 0.06, 0.05); chain([b, gb, out]); gb.connect(wet); b.start(tt); b.stop(tt + 0.08);
-      });
+    bubbleOut(t) {            /* the bubble letting go: hollow, like a pop inside an empty tube, echoing away */
+      const o = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
+      o.type = 'triangle'; bp.type = 'bandpass'; bp.Q.value = 7;
+      o.frequency.setValueAtTime(420 * P, t); o.frequency.exponentialRampToValueAtTime(150 * P, t + 0.11);
+      bp.frequency.setValueAtTime(460 * P, t); bp.frequency.exponentialRampToValueAtTime(170 * P, t + 0.11);
+      env(g, t, 0.006, 0.6, 0.12); wet.gain.value = 0.7;
+      chain([o, bp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.16);
     },
     clock(t, tock) {          /* a watch hand stepping: dry metal click with a tiny ring, alternating tick and tock */
       const n = noiseSrc(), bp = ac.createBiquadFilter(), g = ac.createGain();
-      bp.type = 'bandpass'; bp.frequency.value = tock ? 3200 : 4200; bp.Q.value = 6;
+      bp.type = 'bandpass'; bp.frequency.value = (tock ? 3200 : 4200) * P; bp.Q.value = 6;
       env(g, t, 0.0015, 0.5, 0.018); chain([n, bp, g, out]); n.start(t); n.stop(t + 0.03);
-      const o = ac.createOscillator(), g2 = ac.createGain(); o.type = 'sine'; o.frequency.value = tock ? 2350 : 2900;
+      const o = ac.createOscillator(), g2 = ac.createGain(); o.type = 'sine'; o.frequency.value = (tock ? 2350 : 2900) * P;
       env(g2, t, 0.001, 0.05, 0.03); chain([o, g2, out]); o.start(t); o.stop(t + 0.05);
     }
   };
@@ -795,6 +783,9 @@ const SFX = (() => {
     if (ac.state === 'suspended') ac.resume();
     const gap = name === 'wind' ? 28 : name === 'clock' ? 45 : 90;
     const now = performance.now(); if (now - (last[name] || 0) < gap) return; last[name] = now;
+    /* the hero passes the cursor's height (0 top, 1 bottom); everything else follows how far down the page the visitor is */
+    if (name === 'wind') P = pitchOf(args[0] == null ? 0 : args[0]);
+    else { const max = document.documentElement.scrollHeight - innerHeight; P = pitchOf(max > 0 ? scrollY / max : 0); }
     try { S[name](ac.currentTime + 0.01, ...args); } catch (e) {}
   }
   function set(v) {
@@ -989,12 +980,12 @@ window.wyckMotion = function () {
     const scrub = document.createElement('div'); scrub.className = 'scrub'; scrub.setAttribute('aria-hidden', 'true'); scrub.innerHTML = '<span>00:00:00:00</span>';
     sheet.appendChild(scrub);
     const colAnims = () => [...sheet.querySelectorAll('.col')].map((c) => ({ c, a: c.getAnimations()[0] })).filter((x) => x.a);
-    let vel = 0, lastY = null, raf = 0, travel = 0;
+    let vel = 0, lastY = null, raf = 0, travel = 0, heroY = 0.5;
     const tcOf = (ms) => { const f = Math.floor(ms / (1000 / 30)); const sec = Math.floor(f / 30); return `00:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`; };
     function step() {
       const move = vel * 0.28; vel *= 0.86;
       travel += Math.abs(move);
-      if (travel > 24) { travel = 0; window.wyckSfx('wind'); }
+      if (travel > 24) { travel = 0; window.wyckSfx('wind', heroY); }
       colAnims().forEach(({ c, a }) => {
         const dur = a.effect.getTiming().duration, half = c.scrollHeight / 2 || 1;
         const k = 2.4 * dur / half;
@@ -1009,13 +1000,14 @@ window.wyckMotion = function () {
     sheet.addEventListener('pointermove', (e) => {
       const r = sheet.getBoundingClientRect();
       scrub.style.transform = `translateY(${e.clientY - r.top}px)`;
+      heroY = (e.clientY - r.top) / (r.height || 1);
       if (lastY !== null) vel += e.clientY - lastY;
       lastY = e.clientY;
       if (!raf) raf = requestAnimationFrame(step);
     });
     document.querySelectorAll('.feat-a .frame, .feat-b .frame').forEach((f) => {
-      f.addEventListener('pointerenter', () => window.wyckSfx('dive'));
-      f.addEventListener('pointerleave', () => window.wyckSfx('surface'));
+      f.addEventListener('pointerenter', () => window.wyckSfx('bubbleIn'));
+      f.addEventListener('pointerleave', () => window.wyckSfx('bubbleOut'));
     });
     document.querySelectorAll('.mag').forEach((m) => {
       const mx = gsap.quickTo(m, 'x', { duration: 0.4, ease: 'power3' }), my = gsap.quickTo(m, 'y', { duration: 0.4, ease: 'power3' });
@@ -1113,6 +1105,7 @@ void main(){
 <script defer="" src="vendor/gsap.min.js"></script>
 <script defer="" src="vendor/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
