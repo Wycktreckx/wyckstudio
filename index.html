@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://wycktreckx.github.io/wyckstudio/og.png">
 <link rel="canonical" href="https://wycktreckx.github.io/wyckstudio/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://wycktreckx.github.io/wyckstudio/#studio","name":"Wyck Studio","url":"https://wycktreckx.github.io/wyckstudio/","image":"https://wycktreckx.github.io/wyckstudio/og.png","description":"Video editing studio for YouTubers: Shorts and long-form YouTube videos edited for retention, with pacing, captions, motion graphics and sound design.","address":{"@type":"PostalAddress","addressLocality":"Mexico City","addressCountry":"MX"},"areaServed":"Worldwide","priceRange":"$60 - $2,000","knowsLanguage":["en","es"],"sameAs":["https://www.youtube.com/@WyckStudio"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Video editing","itemListElement":[{"@type":"Offer","name":"Single Short","price":"60","priceCurrency":"USD","description":"One Short up to 1:30, vertical 9:16, with motion graphics, animated captions and sound design."},{"@type":"Offer","name":"YouTube video","price":"300","priceCurrency":"USD","description":"Long-form YouTube video up to 15 minutes, with pacing, music, sound design and motion graphics."},{"@type":"Offer","name":"10 Shorts pack","price":"450","priceCurrency":"USD","description":"Ten Shorts up to 1:30 each for TikTok, Reels and YouTube Shorts."},{"@type":"Offer","name":"Monthly plan","price":"2000","priceCurrency":"USD","description":"4 long videos and 30 Shorts a month with weekly deliveries."}]}},{"@type":"WebSite","@id":"https://wycktreckx.github.io/wyckstudio/#site","url":"https://wycktreckx.github.io/wyckstudio/","name":"Wyck Studio","inLanguage":"en"}]}</script>
-<link rel="preload" href="vendor/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://assets.calendly.com">
 <link rel="preconnect" href="https://calendly.com">
@@ -76,6 +76,15 @@ nav{display:flex;align-items:center;gap:2px}
 nav .link{padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:500;border-radius:8px}
 nav .link:hover{color:var(--ink)}
 #langBtn{background:none;border:0;color:var(--muted);min-height:44px;padding:0 12px;cursor:pointer;font-weight:500}
+/* sound toggle: off by default; the bars move only while sound is on */
+#sndBtn{background:none;border:0;color:var(--muted);min-height:44px;padding:0 10px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+#sndBtn:hover,#sndBtn[aria-pressed="true"]{color:var(--ink)}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:2px;height:3px;background:currentColor;border-radius:1px;transition:height .2s}
+#sndBtn[aria-pressed="true"] .eq i{background:var(--lime);animation:eq .9s ease-in-out infinite alternate}
+#sndBtn[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.3s}#sndBtn[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.6s}#sndBtn[aria-pressed="true"] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%{height:3px}100%{height:14px}}
+@media (max-width:640px){#sndBtn .sl{display:none}}
 #langBtn:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 @media (max-width:960px){nav .link{display:none}}
@@ -92,6 +101,7 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
       <a class="link" href="#process" data-i="navProcess">Process</a>
       <a class="link" href="#rates" data-i="navRates">Rates</a>
       <a class="link" href="#faq" data-i="navFaq">Questions</a>
+      <button id="sndBtn" type="button" aria-pressed="false" aria-label="Turn sound on"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl" data-i="sound">Sound</span></button>
       <button id="langBtn" type="button" data-i="langBtn" aria-label="Ver en español">Español</button>
       <a class="btn btn-main mag" href="#contact" data-i="cta">Get a quote</a>
     </nav>
@@ -499,7 +509,7 @@ const SHORTS = [
 ];
 const T = {
   en: {
-    skip:'Skip to content', navWork:'Work', navProcess:'Process', navRates:'Rates', navFaq:'Questions', langBtn:'Español', cta:'Get a quote',
+    skip:'Skip to content', sound:'Sound', soundOn:'Turn sound off', soundOff:'Turn sound on', navWork:'Work', navProcess:'Process', navRates:'Rates', navFaq:'Questions', langBtn:'Español', cta:'Get a quote',
     h1:['Edits people','watch to','the end.'],
     lead:'A video editing studio for YouTubers. We cut Shorts and long-form for retention: hooks, pacing, captions, motion graphics and sound.',
     cta1:'Get a quote', cta2:'See the work',
@@ -546,7 +556,7 @@ const T = {
     footer:'video editing for YouTubers', toTop:'Back to top', playerTitle:'Video player', close:'Close the player', cursorPlay:'Play'
   },
   es: {
-    skip:'Saltar al contenido', navWork:'Trabajos', navProcess:'Proceso', navRates:'Tarifas', navFaq:'Preguntas', langBtn:'English', cta:'Cotizar',
+    skip:'Saltar al contenido', sound:'Sonido', soundOn:'Apagar el sonido', soundOff:'Encender el sonido', navWork:'Trabajos', navProcess:'Proceso', navRates:'Tarifas', navFaq:'Preguntas', langBtn:'English', cta:'Cotizar',
     h1:['Ediciones','que se ven','hasta el final.'],
     lead:'Un estudio de edición de video para youtubers. Editamos shorts y videos largos para retener: ganchos, ritmo, subtítulos, motion graphics y sonido.',
     cta1:'Cotiza tu video', cta2:'Ver el trabajo',
@@ -672,9 +682,10 @@ function openPlayer(id, wide) {
   $('plBox').className = 'pl-box' + (wide ? ' wide' : '');
   $('plBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${esc(t.playerTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  SFX.play('cut');
 }
 function closePlayer() { $('plBox').innerHTML = ''; if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-dlg.addEventListener('close', () => { $('plBox').innerHTML = ''; });
+dlg.addEventListener('close', () => { $('plBox').innerHTML = ''; SFX.play('whoosh', false); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('pl')) closePlayer(); });
 $('plClose').addEventListener('click', closePlayer);
 
@@ -687,6 +698,68 @@ document.addEventListener('click', (e) => {
 $('langBtn').addEventListener('click', () => { try { localStorage.setItem('lang', lang === 'en' ? 'es' : 'en'); } catch (e) {} location.reload(); });
 $('fType').addEventListener('change', (e) => { typeIdx = Number(e.target.value); });
 
+/* ---------- sound design: synthesized with Web Audio, off until the visitor turns it on ---------- */
+const SFX = (() => {
+  let ac = null, out = null, noise = null, on = false; const last = {};
+  try { on = localStorage.getItem('sound') === 'on'; } catch (e) {}
+  function boot() {
+    if (ac) return true;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ac = new AC();
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
+    out = ac.createGain(); out.gain.value = 0.32; out.connect(comp); comp.connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  const env = (g, t, a, peak, r) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + r); };
+  const noiseSrc = () => { const n = ac.createBufferSource(); n.buffer = noise; n.loop = true; return n; };
+  const pan = (v) => { if (!ac.createStereoPanner) return null; const p = ac.createStereoPanner(); p.pan.value = v; return p; };
+  const chain = (nodes) => { for (let i = 0; i < nodes.length - 1; i++) if (nodes[i] && nodes[i + 1]) nodes[i].connect(nodes[i + 1]); };
+  const S = {
+    whoosh(t, up = true) {   /* air moving past: filtered noise sweeping */
+      const n = noiseSrc(), f = ac.createBiquadFilter(), g = ac.createGain(), p = pan((Math.random() - 0.5) * 0.8);
+      f.type = 'bandpass'; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(up ? 380 : 2600, t); f.frequency.exponentialRampToValueAtTime(up ? 2600 : 380, t + 0.3);
+      env(g, t, 0.07, 0.55, 0.26); chain([n, f, g, p || out]); if (p) p.connect(out); n.start(t); n.stop(t + 0.4);
+    },
+    cut(t) {                  /* an edit cut: bright transient over a short low thump */
+      const n = noiseSrc(), hp = ac.createBiquadFilter(), g = ac.createGain(); hp.type = 'highpass'; hp.frequency.value = 2800;
+      env(g, t, 0.002, 0.9, 0.035); chain([n, hp, g, out]); n.start(t); n.stop(t + 0.06);
+      const o = ac.createOscillator(), g2 = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+      env(g2, t, 0.004, 0.8, 0.14); chain([o, g2, out]); o.start(t); o.stop(t + 0.2);
+    },
+    boom(t) {                 /* a figure lands: sub drop with a little air */
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.55);
+      env(g, t, 0.01, 1, 0.6); chain([o, g, out]); o.start(t); o.stop(t + 0.75);
+      const n = noiseSrc(), lp = ac.createBiquadFilter(), g2 = ac.createGain(); lp.type = 'lowpass'; lp.frequency.value = 700;
+      env(g2, t, 0.005, 0.25, 0.25); chain([n, lp, g2, out]); n.start(t); n.stop(t + 0.35);
+    },
+    tick(t, hz = 1900) {      /* a frame advance */
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = hz;
+      env(g, t, 0.002, 0.22, 0.05); chain([o, g, out]); o.start(t); o.stop(t + 0.08);
+    },
+    hello(t) { S.tick(t, 880); S.tick(t + 0.09, 1320); }
+  };
+  function play(name, ...args) {
+    if (!on || !boot()) return;
+    if (ac.state === 'suspended') ac.resume();
+    const now = performance.now(); if (now - (last[name] || 0) < 90) return; last[name] = now;
+    try { S[name](ac.currentTime + 0.01, ...args); } catch (e) {}
+  }
+  function set(v) {
+    on = v; try { localStorage.setItem('sound', v ? 'on' : 'off'); } catch (e) {}
+    const b = $('sndBtn'); b.setAttribute('aria-pressed', String(v)); b.setAttribute('aria-label', v ? t.soundOn : t.soundOff);
+    if (v && boot()) { ac.resume(); play('hello'); }
+  }
+  /* a saved "on" waits for the first gesture, since browsers only allow audio after one */
+  if (on) { const wake = () => { if (boot()) ac.resume(); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); }; window.addEventListener('pointerdown', wake); window.addEventListener('keydown', wake); }
+  return { play, set, get on() { return on; } };
+})();
+$('sndBtn').setAttribute('aria-pressed', String(SFX.on));
+$('sndBtn').setAttribute('aria-label', SFX.on ? t.soundOn : t.soundOff);
+$('sndBtn').addEventListener('click', () => SFX.set(!SFX.on));
+window.wyckSfx = SFX.play;
+
 /* ---------- booking tabs ---------- */
 const tabs = [$('tab-call'), $('tab-msg')];
 function selectTab(i, focus) {
@@ -694,7 +767,7 @@ function selectTab(i, focus) {
   if (focus) tabs[i].focus();
 }
 tabs.forEach((tb, i) => {
-  tb.addEventListener('click', () => selectTab(i));
+  tb.addEventListener('click', () => { if (tb.getAttribute('aria-selected') !== 'true') SFX.play('tick'); selectTab(i); });
   tb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(1 - i, true); } });
 });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-plan]')) selectTab(1); });
@@ -802,7 +875,9 @@ window.wyckMotion = function () {
     const figs = $('figs'); figs.classList.add('pinned');
     const items = gsap.utils.toArray('.fig'), bars = gsap.utils.toArray('#figDots span');
     gsap.set(items.slice(1), { autoAlpha: 0, yPercent: 14 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: figs, start: 'top top', end: '+=' + items.length * 90 + '%', pin: true, scrub: 0.6 } });
+    let figAt = -1;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: figs, start: 'top top', end: '+=' + items.length * 90 + '%', pin: true, scrub: 0.6,
+      onUpdate: (st) => { const k = Math.min(items.length - 1, Math.floor(st.progress * items.length)); if (k !== figAt) { figAt = k; window.wyckSfx('boom'); } } } });
     items.forEach((it, i) => {
       const num = it.querySelector('b'), n = Number(num.dataset.n), s = num.dataset.s, o = { v: Math.round(n * 0.4) };
       if (i > 0) tl.to(it, { autoAlpha: 1, yPercent: 0, duration: 0.2 }, i);
@@ -815,7 +890,7 @@ window.wyckMotion = function () {
     const proc = $('process'); proc.classList.add('pinned');
     const reel = $('reel');
     const dist = () => reel.scrollWidth - window.innerWidth;
-    gsap.to(reel, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: proc, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.5, invalidateOnRefresh: true, onUpdate: (st) => gsap.set('#ph', { scaleX: st.progress }) } });
+    gsap.to(reel, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: proc, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.5, invalidateOnRefresh: true, onUpdate: (st) => { gsap.set('#ph', { scaleX: st.progress }); const k = Math.min(3, Math.floor(st.progress * 4)); if (k !== proc._step) { proc._step = k; window.wyckSfx('tick', 1500 + k * 180); } } } });
 
     /* long-form screen opens up as it enters */
     gsap.fromTo('#screen', { clipPath: 'inset(8% 10% 8% 10% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: '#screen', start: 'top 90%', end: 'top 35%', scrub: true } });
@@ -837,7 +912,7 @@ window.wyckMotion = function () {
     document.addEventListener('pointerover', (e) => {
       cur.classList.toggle('on', !!e.target.closest('[data-cursor]'));
       const r = e.target.closest('.row');
-      if (r) { $('previewImg').src = r.dataset.thumb; pv.classList.add('on'); if (lens) lens.show(r.dataset.thumb); } else pv.classList.remove('on');
+      if (r) { if (pv._cur !== r.dataset.thumb) { pv._cur = r.dataset.thumb; window.wyckSfx('whoosh'); } $('previewImg').src = r.dataset.thumb; pv.classList.add('on'); if (lens) lens.show(r.dataset.thumb); } else { pv.classList.remove('on'); pv._cur = null; }
     });
     document.querySelectorAll('.feat-a .frame, .feat-b .frame').forEach((f) => {
       if (f.querySelector('video')) return;
@@ -945,6 +1020,7 @@ void main(){
 <script defer="" src="vendor/gsap.min.js"></script>
 <script defer="" src="vendor/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
