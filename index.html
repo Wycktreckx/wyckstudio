@@ -2,547 +2,462 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wyck Studio - Video Editing</title>
-<meta name="description" content="Wyck Studio: YouTube video and Shorts editing with motion graphics, pacing and sound design that keep viewers watching. 90M+ views edited.">
+<title>Wyck Studio: video editing for YouTubers</title>
+<meta name="description" content="Wyck Studio edits YouTube videos and Shorts with pacing, captions, motion graphics and sound design. 90M+ views on Shorts we have edited.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#ECEDEF">
+<meta name="theme-color" content="#141416">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wyck Studio">
-<meta property="og:title" content="Wyck Studio - Video Editing">
-<meta property="og:description" content="YouTube videos and Shorts edited with motion graphics, pacing and sound design. 90M+ views edited.">
+<meta property="og:title" content="Wyck Studio: video editing for YouTubers">
+<meta property="og:description" content="YouTube videos and Shorts edited with pacing, captions, motion graphics and sound design. 90M+ views edited.">
 <meta property="og:url" content="https://wycktreckx.github.io/wyckstudio/">
 <meta property="og:image" content="https://wycktreckx.github.io/wyckstudio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wycktreckx.github.io/wyckstudio/og.png">
+<link rel="canonical" href="https://wycktreckx.github.io/wyckstudio/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://wycktreckx.github.io/wyckstudio/#studio","name":"Wyck Studio","url":"https://wycktreckx.github.io/wyckstudio/","image":"https://wycktreckx.github.io/wyckstudio/og.png","description":"Video editing studio for YouTubers: Shorts and long-form YouTube videos edited for retention, with pacing, captions, motion graphics and sound design.","address":{"@type":"PostalAddress","addressLocality":"Mexico City","addressCountry":"MX"},"areaServed":"Worldwide","priceRange":"$60 - $2,000","knowsLanguage":["en","es"],"sameAs":["https://www.youtube.com/@WyckStudio"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Video editing","itemListElement":[{"@type":"Offer","name":"Single Short","price":"60","priceCurrency":"USD","description":"One Short up to 1:30, vertical 9:16, with motion graphics, animated captions and sound design."},{"@type":"Offer","name":"YouTube video","price":"300","priceCurrency":"USD","description":"Long-form YouTube video up to 15 minutes, with pacing, music, sound design and motion graphics."},{"@type":"Offer","name":"10 Shorts pack","price":"450","priceCurrency":"USD","description":"Ten Shorts up to 1:30 each for TikTok, Reels and YouTube Shorts."},{"@type":"Offer","name":"Monthly plan","price":"2000","priceCurrency":"USD","description":"4 long videos and 30 Shorts a month with weekly deliveries."}]}},{"@type":"WebSite","@id":"https://wycktreckx.github.io/wyckstudio/#site","url":"https://wycktreckx.github.io/wyckstudio/","name":"Wyck Studio","inLanguage":"en"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap" rel="stylesheet">
 <style>
-/* Paleta: sala de edición de día. El panel de la línea de tiempo es la única zona oscura. */
+/* Hierarchy, top to bottom: XXL display (headline, the big figure), XL section titles, L featured figures, M item titles, body, small meta.
+   One accent field: the lime figures band. Everything else is graphite and warm white so the client's videos carry the colour. */
 :root{
-  --bg:#ECEDEF; --paper:#F8F8F9; --ink:#16171B; --muted:#565A64; --rule:#D2D4D9; --rule2:#B9BCC3;
-  --lime:#C6F432; --suite:#1E2026; --suite2:#2A2D35; --clip:#A396FF; --audio:#86D6B6;
-  --cond:'Archivo',system-ui,sans-serif;
-  color-scheme:light;
+  --bg:#141416; --panel:#1C1C1F; --panel2:#242428; --line:#2E2E33; --ink:#F0EFEA; --muted:#A0A0A8; --dim:#8E8E97;
+  --lime:#C6F432; --limeink:#121212;
+  --xxl:clamp(64px,10.4vw,176px); --xl:clamp(48px,6.6vw,108px); --l:clamp(40px,4.4vw,72px);
+  --pad:clamp(20px,3.2vw,48px);
+  color-scheme:dark;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--cond);font-size:17px;line-height:1.55;font-stretch:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-stretch:100%;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-p,h1,h2,h3,ul{margin:0}
+p,h1,h2,h3,h4,ul,ol,dl,dd,figure{margin:0}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.suite :focus-visible{outline-color:var(--lime)}
-.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;z-index:20;text-decoration:none}
-.skip:focus{top:12px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-section{scroll-margin-top:84px}
-.display{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.94;letter-spacing:-.005em}
-.h2{font-size:clamp(44px,6.4vw,84px)}
+img{display:block}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.cap{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:.004em}
+.xl{font-size:var(--xl)}
 .muted{color:var(--muted)}
-.num{font-variant-numeric:tabular-nums}
-
-/* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:650;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.btn-main{background:var(--lime);border-color:var(--ink);color:var(--ink)}
-.btn-main:hover{background:var(--ink);color:var(--lime)}
-.btn-line{background:transparent}
-.btn-line:hover{background:var(--ink);color:var(--paper)}
-
-/* Header */
-header{position:sticky;top:0;z-index:10;background:rgba(236,237,239,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-w{display:flex;flex-direction:column;line-height:1}
-.brand-w b{font-stretch:100%;font-weight:800;font-size:21px;letter-spacing:.04em}
-.brand-w span{font-size:10px;font-weight:550;letter-spacing:.42em;color:var(--muted);margin-top:4px}
-nav{display:flex;align-items:center;gap:6px}
-nav .link{padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:550;border-radius:8px}
-nav .link:hover{color:var(--ink)}
-#langBtn{background:none;border:1.5px solid var(--rule2);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
-#langBtn:hover{border-color:var(--ink)}
-nav .btn{min-height:40px;padding:0 18px;margin-left:6px}
-
-/* Hero */
-.hero{padding:56px 0 40px}
-.hero h1{font-size:clamp(56px,8.4vw,124px);max-width:17ch;text-wrap:balance}
-.hero h1 .w{display:inline-block;animation:say .01s linear both;animation-delay:calc(var(--i) * 210ms + 250ms)}
-@keyframes say{from{opacity:.22}to{opacity:1}}
-.hero-foot{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-top:36px}
-.hero-foot p{font-size:20px;max-width:46ch;color:var(--muted)}
-.hero-foot .ctas{display:flex;gap:12px;flex-wrap:wrap}
-
-/* Línea de tiempo (pieza característica) */
-.suite{background:var(--suite);color:#E7E8EB;border-radius:14px;padding:14px 18px 18px;margin-top:44px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 48px -28px rgba(22,23,27,.55)}
-.suite-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9EA2AC;margin-bottom:10px}
-.suite-top .tc{font-size:15px;color:var(--lime);font-weight:650}
-.tl{display:grid;grid-template-columns:34px 1fr;gap:6px 10px;align-items:stretch}
-.tl .lbl{font-size:12px;font-weight:650;color:#9EA2AC;display:flex;align-items:center;justify-content:center;background:var(--suite2);border-radius:5px}
-.ruler{display:flex;justify-content:space-between;font-size:11px;color:#8A8E98;border-bottom:1px solid #3A3D46;padding-bottom:6px}
-.ruler span:nth-child(even),.ruler span:last-child{visibility:hidden}
-.tracks{position:relative;display:grid;gap:6px}
-.v1{display:flex;gap:3px;height:76px}
-.clip{min-width:0;background:var(--clip);color:var(--ink);border-radius:5px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.clip b{font-size:13px;line-height:1.25;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.clip span{font-size:12px;font-weight:700;opacity:.8}
-.a1{height:44px;background:#24362F;border-radius:5px;display:flex;align-items:center;gap:2px;padding:0 6px;overflow:hidden}
-.a1 i{flex:1 1 0;min-width:1px;background:var(--audio);border-radius:1px;opacity:.9}
-.sweep{position:absolute;inset:-26px 0 0 0;pointer-events:none;transform:translateX(-100%);animation:sweep 3.6s cubic-bezier(.45,.05,.3,1) .25s forwards}
-.sweep::after{content:'';position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--lime)}
-.sweep::before{content:'';position:absolute;right:-6px;top:0;width:14px;height:14px;border-radius:0 0 7px 7px;background:var(--lime)}
-@keyframes sweep{to{transform:translateX(-1%)}}
-
-/* Cifras */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid var(--rule)}
-.stats div{padding:22px 24px 0 0}
-.stats div+div{padding-left:24px;border-left:1px solid var(--rule)}
-.stats b{display:block;font-stretch:75%;font-size:48px;font-weight:750;line-height:1}
-.stats span{display:block;margin-top:8px;color:var(--muted);font-size:15px;line-height:1.4}
-
-/* Trabajos */
-.block{padding:120px 0 0}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:36px}
-.head p{color:var(--muted);max-width:44ch}
-.feature{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;max-width:1000px}
-.feature-cap{margin-top:12px;color:var(--muted);font-size:15px}
-.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin-top:56px;scrollbar-width:thin;scrollbar-color:var(--rule2) transparent;overscroll-behavior-x:contain}
-.carousel:focus-visible{outline-offset:6px}
-.carousel>article{flex:0 0 248px;scroll-snap-align:start}
-.thumb{aspect-ratio:9/16;border-radius:12px;overflow:hidden;position:relative;background:#cfd1d6}
-.carousel h3{font-size:16px;line-height:1.35;font-weight:600;margin-top:12px}
-.views{position:absolute;top:10px;left:10px;z-index:2;background:var(--lime);color:var(--ink);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none}
-.arrows{display:flex;gap:10px;justify-content:flex-end}
-.arrow{width:48px;height:48px;border-radius:999px;border:1.5px solid var(--rule2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.arrow:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.lite{all:unset;position:relative;display:block;width:100%;height:100%;cursor:pointer;background:#000}
-.lite img{width:100%;height:100%;object-fit:cover;display:block}
-.lite .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:999px;background:var(--lime);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s ease}
-.lite:hover .play{transform:scale(1.07)}
-.lite:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
-
-/* Tarifas */
-.rates{border-top:1.5px solid var(--ink)}
-.rate{display:grid;grid-template-columns:minmax(180px,1.1fr) 2fr auto auto;gap:16px 40px;align-items:center;padding:28px 0;border-bottom:1px solid var(--rule);position:relative}
-.rate h3{font-stretch:75%;font-size:28px;font-weight:700;line-height:1.1}
-.rate .tag{display:inline-block;margin-top:8px;background:var(--lime);font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px}
-.rate ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:15px}
-.rate li{position:relative;padding-left:14px}
-.rate li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--clip)}
-.rate .price{font-stretch:75%;font-size:30px;font-weight:700;white-space:nowrap;text-align:right}
-.rate .price small{display:block;font-size:13px;font-weight:500;color:var(--muted);font-stretch:100%}
-.rate .btn{min-height:44px;padding:0 20px}
-.rate.pop .btn{background:var(--lime)}
-.rate.pop .btn:hover{background:var(--ink);color:var(--lime)}
-
-/* Nosotros */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:start}
-.about p{font-size:19px;line-height:1.65;color:var(--muted);max-width:56ch}
-.about p+p{margin-top:18px}
-.tools{margin-top:24px;font-size:16px;color:var(--ink)}
-
-/* FAQ */
-.faqs{border-top:1.5px solid var(--ink);max-width:900px}
-details.faq{border-bottom:1px solid var(--rule)}
-details.faq summary{cursor:pointer;font-weight:650;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:'+';font-size:26px;line-height:.9;font-weight:400}
-details.faq[open] summary::after{content:'–'}
-details.faq p{padding:0 0 24px;color:var(--muted);line-height:1.65;max-width:68ch}
-
-/* Contacto */
-.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:48px 72px;align-items:start;padding-bottom:120px}
-.contact .h2{max-width:12ch}
-.contact-text{font-size:19px;color:var(--muted);margin-top:24px;max-width:40ch}
-.contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px}
-.contact-links a.yt{display:flex;gap:10px;align-items:center;font-weight:600;text-underline-offset:4px}
-form{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:18px}
-label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
-input,select,textarea{background:#fff;color:var(--ink);border:1.5px solid var(--rule2);border-radius:10px;padding:13px 14px;font:inherit;font-size:16px;font-weight:400}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
-textarea{resize:vertical}
-form .btn{width:100%}
-#formStatus{font-size:15px;text-align:center;min-height:22px}
-
-footer{border-top:1px solid var(--rule)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;font-size:15px;color:var(--muted)}
-
-@media (max-width:900px){
-  .rate{grid-template-columns:1fr auto;gap:12px 24px}
-  .rate ul{grid-column:1/-1;grid-row:2}
-  .rate .btn{grid-column:1/-1}
-  .about,.contact{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stats div:nth-child(3){padding-left:0;border-left:0}
-  .stats div:nth-child(n+3){margin-top:16px}
-  nav .link{display:none}
-}
-@media (max-width:640px){
-  .wrap{padding:0 20px}
-  .hero{padding-top:44px}
-  .hero-foot p{font-size:18px}
-  .suite{padding:12px 12px 14px;margin-top:40px}
-  .tl{grid-template-columns:26px 1fr}
-  .v1{height:62px}
-  .clip:nth-child(n+5){display:none}
-  .clip b{display:none}
-  .ruler span:nth-child(n+6){display:none}
-  .stats b{font-size:38px}
-  .block{padding-top:88px}
-  .rate h3{font-size:24px}
-  .rate .price{font-size:24px}
-  form{padding:22px}
-  .brand-w span{display:none}
-  nav .btn{padding:0 14px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .hero h1 .w{animation:none}
-  .sweep{animation:none;transform:translateX(-1%)}
-  *{transition:none!important}
-}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--lime);color:var(--limeink);padding:10px 16px;border-radius:8px;z-index:60;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:650;text-decoration:none;border:1px solid var(--ink);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-main{background:var(--ink);color:#111}
+.btn-main:hover{background:var(--lime);border-color:var(--lime)}
+.btn-line{background:transparent;border-color:rgba(240,239,234,.3)}
+.btn-line:hover{border-color:var(--ink)}
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:16px 48px;align-items:end;margin-bottom:56px}
+.sec-head p{color:var(--muted);font-size:18px;max-width:44ch}
+.block{padding-top:160px}
+@media (max-width:900px){.sec-head{grid-template-columns:1fr}.block{padding-top:110px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 
-<header>
+<!-- Header -->
+<style>
+header{position:fixed;inset:0 0 auto 0;z-index:40;mix-blend-mode:normal;transition:background-color .25s,border-color .25s,transform .35s;border-bottom:1px solid transparent}
+header.solid{background:rgba(20,20,22,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header.away{transform:translateY(-100%)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;letter-spacing:.08em;font-size:18px}
+.brand svg{width:30px;height:30px}
+nav{display:flex;align-items:center;gap:2px}
+nav .link{padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:500;border-radius:8px}
+nav .link:hover{color:var(--ink)}
+#langBtn{background:none;border:0;color:var(--muted);min-height:44px;padding:0 12px;cursor:pointer;font-weight:500}
+#langBtn:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
+@media (max-width:960px){nav .link{display:none}}
+@media (max-width:480px){.brand span{display:none}}
+</style>
+<header id="hdr">
   <div class="wrap bar">
-    <a class="brand" href="#home" aria-label="Wyck Studio" translate="no">
-      <svg width="34" height="34" viewBox="0 0 72 72" aria-hidden="true"><path d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#16171B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><line x1="44" y1="10" x2="44" y2="64" stroke="#16171B" stroke-width="4" stroke-linecap="round"></line><circle cx="44" cy="10" r="6" fill="#C6F432" stroke="#16171B" stroke-width="2"></circle></svg>
-      <span class="brand-w"><b>WYCK</b><span>STUDIO</span></span>
+    <a class="brand" href="#top" aria-label="Wyck Studio" translate="no">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#F0EFEA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><line x1="44" y1="10" x2="44" y2="64" stroke="#F0EFEA" stroke-width="4" stroke-linecap="round"></line><circle cx="44" cy="10" r="6" fill="#C6F432"></circle></svg>
+      <span>WYCK STUDIO</span>
     </a>
     <nav aria-label="Main">
       <a class="link" href="#work" data-i="navWork">Work</a>
-      <a class="link" href="#services" data-i="navServices">Services</a>
-      <a class="link" href="#faq" data-i="navFaq">FAQ</a>
-      <button id="langBtn" type="button" aria-label="Ver en español">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-        <span data-i="langBtn">Español</span>
-      </button>
-      <a href="#contact" class="btn btn-main" data-i="hire">Get a quote</a>
+      <a class="link" href="#process" data-i="navProcess">Process</a>
+      <a class="link" href="#rates" data-i="navRates">Rates</a>
+      <a class="link" href="#faq" data-i="navFaq">Questions</a>
+      <button id="langBtn" type="button" data-i="langBtn" aria-label="Ver en español">Español</button>
+      <a class="btn btn-main mag" href="#contact" data-i="cta">Get a quote</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section id="home" class="wrap hero">
-  <h1 class="display" id="h1"><span class="w" style="--i:0">Videos</span> <span class="w" style="--i:1">that</span> <span class="w" style="--i:2">keep</span> <span class="w" style="--i:3">viewers</span> <span class="w" style="--i:4">until</span> <span class="w" style="--i:5">the</span> <span class="w" style="--i:6">last</span> <span class="w" style="--i:7">second.</span></h1>
-  <div class="hero-foot">
-    <p data-i="lead">We are a video editing studio in Mexico City. We edit YouTube videos, Shorts and social content with pacing, captions and sound design that keep your audience watching.</p>
-    <div class="ctas">
-      <a href="#contact" class="btn btn-main" data-i="cta1">Get a quote</a>
-      <a href="#work" class="btn btn-line" data-i="cta2">See our work</a>
-    </div>
-  </div>
 
-  <div class="suite" aria-hidden="true">
-    <div class="suite-top"><span data-i="seq">Our most-viewed Shorts</span><span class="tc num" id="tc">00:00:00:00</span></div>
-    <div class="tl">
-      <span></span>
-      <div class="ruler num" id="ruler"><span>00:00:00</span><span>00:00:15</span><span>00:00:30</span><span>00:00:45</span><span>00:01:00</span><span>00:01:15</span><span>00:01:30</span></div>
-      <span class="lbl">V1</span>
-      <div class="tracks" style="grid-row:span 2">
-        <div class="v1" id="v1"><div class="clip" style="flex:6800000 1 0"><b>¿Por qué la mosca siempre se escapa?</b><span class="num">6.8M</span></div><div class="clip" style="flex:5400000 1 0"><b>Las tarántulas hacen sus mascotas a las ranas</b><span class="num">5.4M</span></div><div class="clip" style="flex:4800000 1 0"><b>No estoy diciendo que nadie lo haga ok??</b><span class="num">4.8M</span></div><div class="clip" style="flex:3900000 1 0"><b>Esta teoría es 100% real y da mucho miedo</b><span class="num">3.9M</span></div><div class="clip" style="flex:3600000 1 0"><b>¿Puedes ver a los 2 hombres escondidos en esta obra de arte?</b><span class="num">3.6M</span></div><div class="clip" style="flex:2300000 1 0"><b>¿Un año luz mide distancia en vez de tiempo?</b><span class="num">2.3M</span></div></div>
-        <div class="a1" id="a1"><i style="height:18%"></i><i style="height:65%"></i><i style="height:64%"></i><i style="height:66%"></i><i style="height:96%"></i><i style="height:96%"></i><i style="height:53%"></i><i style="height:35%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:21%"></i><i style="height:28%"></i><i style="height:36%"></i><i style="height:31%"></i><i style="height:42%"></i><i style="height:30%"></i><i style="height:45%"></i><i style="height:32%"></i><i style="height:52%"></i><i style="height:92%"></i><i style="height:83%"></i><i style="height:52%"></i><i style="height:54%"></i><i style="height:50%"></i><i style="height:37%"></i><i style="height:78%"></i><i style="height:72%"></i><i style="height:77%"></i><i style="height:96%"></i><i style="height:96%"></i><i style="height:48%"></i><i style="height:32%"></i><i style="height:36%"></i><i style="height:34%"></i><i style="height:70%"></i><i style="height:52%"></i><i style="height:30%"></i><i style="height:47%"></i><i style="height:47%"></i><i style="height:26%"></i><i style="height:33%"></i><i style="height:35%"></i><i style="height:40%"></i><i style="height:24%"></i><i style="height:47%"></i><i style="height:81%"></i><i style="height:65%"></i><i style="height:36%"></i><i style="height:43%"></i><i style="height:35%"></i><i style="height:53%"></i><i style="height:86%"></i><i style="height:75%"></i><i style="height:82%"></i><i style="height:96%"></i><i style="height:88%"></i><i style="height:38%"></i><i style="height:25%"></i><i style="height:23%"></i><i style="height:54%"></i><i style="height:85%"></i><i style="height:63%"></i><i style="height:45%"></i><i style="height:62%"></i><i style="height:53%"></i><i style="height:25%"></i><i style="height:30%"></i><i style="height:33%"></i><i style="height:28%"></i><i style="height:25%"></i><i style="height:37%"></i><i style="height:66%"></i><i style="height:45%"></i><i style="height:22%"></i><i style="height:34%"></i><i style="height:22%"></i><i style="height:65%"></i><i style="height:88%"></i><i style="height:73%"></i><i style="height:83%"></i><i style="height:96%"></i><i style="height:74%"></i><i style="height:24%"></i><i style="height:21%"></i><i style="height:28%"></i><i style="height:73%"></i><i style="height:96%"></i><i style="height:71%"></i><i style="height:57%"></i><i style="height:71%"></i><i style="height:52%"></i><i style="height:29%"></i><i style="height:32%"></i><i style="height:25%"></i><i style="height:24%"></i><i style="height:40%"></i><i style="height:26%"></i><i style="height:50%"></i><i style="height:26%"></i><i style="height:25%"></i><i style="height:28%"></i><i style="height:22%"></i><i style="height:71%"></i><i style="height:83%"></i><i style="height:65%"></i><i style="height:78%"></i><i style="height:93%"></i><i style="height:56%"></i><i style="height:27%"></i><i style="height:32%"></i><i style="height:43%"></i><i style="height:90%"></i><i style="height:96%"></i><i style="height:75%"></i><i style="height:64%"></i><i style="height:74%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:39%"></i><i style="height:23%"></i><i style="height:44%"></i><i style="height:56%"></i><i style="height:21%"></i><i style="height:35%"></i><i style="height:25%"></i><i style="height:31%"></i><i style="height:27%"></i><i style="height:26%"></i><i style="height:69%"></i><i style="height:72%"></i><i style="height:53%"></i><i style="height:69%"></i><i style="height:79%"></i><i style="height:37%"></i><i style="height:41%"></i><i style="height:41%"></i><i style="height:57%"></i><i style="height:96%"></i></div>
-        <div class="sweep" id="sweep"></div>
+<!-- 1. Hero: the headline leads, a contact sheet of real Shorts runs beside it -->
+<style>
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;padding:0 var(--pad);max-width:1440px;margin:0 auto;overflow:hidden}
+.hero-copy{align-self:end;padding:140px 0 64px;position:relative;z-index:2}
+.hero h1{font-size:var(--xxl)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.02em}
+.hero h1 .ln>span{display:block}
+.hero-sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;margin-top:40px;max-width:820px}
+.hero-sub p{font-size:20px;line-height:1.5;color:#D9D8D3;max-width:38ch}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.tc-line{margin-top:44px;display:flex;align-items:center;gap:16px;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;max-width:820px}
+.tc-line i{flex:1;height:1px;background:var(--line);position:relative}
+.tc-line i::after{content:'';position:absolute;left:0;top:-4px;width:2px;height:9px;background:var(--lime)}
+.sheet{position:relative;height:100svh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.col{display:flex;flex-direction:column;gap:14px;animation:rise var(--d,60s) linear infinite}
+.col:nth-child(2){--d:44s;animation-direction:reverse;margin-top:-30%}
+.col:nth-child(3){--d:72s;margin-top:-12%}
+@keyframes rise{to{transform:translateY(-50%)}}
+.frame{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--panel2);flex:none}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .vw{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.frame button{all:unset;position:absolute;inset:0;cursor:pointer}
+.frame button:focus-visible{box-shadow:inset 0 0 0 2px var(--lime)}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:120px 0 48px;order:1}
+  .sheet{order:2;height:520px;margin:0 calc(var(--pad) * -1)}
+  .hero-sub{grid-template-columns:1fr}
+}
+</style>
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 class="cap" id="h1"><span class="ln"><span>Edits people</span></span><span class="ln"><span>watch to</span></span><span class="ln"><span>the end.</span></span></h1>
+    <div class="hero-sub">
+      <p data-i="lead">A video editing studio for YouTubers. We cut Shorts and long-form for retention: hooks, pacing, captions, motion graphics and sound.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-main mag" href="#contact" data-i="cta1">Get a quote</a>
+        <a class="btn btn-line" href="#work" data-i="cta2">See the work</a>
       </div>
-      <span class="lbl">A1</span>
     </div>
+    <div class="tc-line" aria-hidden="true"><span>00:00:00:00</span><i></i><span id="tcEnd">00:00:59:29</span></div>
   </div>
-
-  <div class="stats" id="stats"><div><b class="num">90M+</b><span>views on Shorts we have edited</span></div><div><b class="num">25+</b><span>Shorts with over 1M views</span></div><div><b class="num">11M</b><span>views on our top Short</span></div><div><b class="num">120+</b><span>Shorts edited</span></div></div>
+  <div class="sheet" id="sheet" data-cursor="play"><div class="col"><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">6.8M</span><button type="button" data-yt="ZGkUtupPINY" aria-label="Play: ¿Por qué la mosca siempre se escapa?"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/be4M1H-fJyM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/be4M1H-fJyM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">3.9M</span><button type="button" data-yt="be4M1H-fJyM" aria-label="Play: Esta teoría es 100% real y da mucho miedo"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/04cOnBVLOfM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/04cOnBVLOfM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">1M</span><button type="button" data-yt="04cOnBVLOfM" aria-label="Play: ¡Si tienes una tortuga, corre a ver si es cierto!"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/HHVvHuiNAtA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HHVvHuiNAtA/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">402K</span><button type="button" data-yt="HHVvHuiNAtA" aria-label="Play: ¿Prefieres una PC o una laptop?"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/0OMX_lig4NU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">5.4M</span><button type="button" data-yt="0OMX_lig4NU" aria-label="Play: Las tarántulas hacen sus mascotas a las ranas"></button></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/ZGkUtupPINY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">6.8M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/be4M1H-fJyM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/be4M1H-fJyM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">3.9M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/04cOnBVLOfM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/04cOnBVLOfM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">1M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/HHVvHuiNAtA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HHVvHuiNAtA/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">402K</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/0OMX_lig4NU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">5.4M</span></div></div><div class="col"><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/mX2MYrHK35U/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mX2MYrHK35U/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">3.6M</span><button type="button" data-yt="mX2MYrHK35U" aria-label="Play: ¿Puedes ver a los 2 hombres escondidos en esta obra de arte?"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/FAZC2s_TknI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/FAZC2s_TknI/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">750K</span><button type="button" data-yt="FAZC2s_TknI" aria-label="Play: The Vaquita, el animal más estresado del mundo después de ti"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/WL6Fv1dFNpM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/WL6Fv1dFNpM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">4.8M</span><button type="button" data-yt="WL6Fv1dFNpM" aria-label="Play: No estoy diciendo que nadie lo haga ok??"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/C4g7bJYN7Yg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/C4g7bJYN7Yg/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">735K</span><button type="button" data-yt="C4g7bJYN7Yg" aria-label="Play: Teclado 60% vs 100%"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/TdG68sKR2uQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TdG68sKR2uQ/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">2.3M</span><button type="button" data-yt="TdG68sKR2uQ" aria-label="Play: ¿Un año luz mide distancia en vez de tiempo?"></button></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/mX2MYrHK35U/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mX2MYrHK35U/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">3.6M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/FAZC2s_TknI/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/FAZC2s_TknI/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">750K</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/WL6Fv1dFNpM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/WL6Fv1dFNpM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">4.8M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/C4g7bJYN7Yg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/C4g7bJYN7Yg/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">735K</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/TdG68sKR2uQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TdG68sKR2uQ/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">2.3M</span></div></div><div class="col"><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/C4g7bJYN7Yg/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/C4g7bJYN7Yg/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">735K</span><button type="button" data-yt="C4g7bJYN7Yg" aria-label="Play: Teclado 60% vs 100%"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">5.4M</span><button type="button" data-yt="0OMX_lig4NU" aria-label="Play: Las tarántulas hacen sus mascotas a las ranas"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/TdG68sKR2uQ/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TdG68sKR2uQ/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">2.3M</span><button type="button" data-yt="TdG68sKR2uQ" aria-label="Play: ¿Un año luz mide distancia en vez de tiempo?"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/ZGkUtupPINY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">6.8M</span><button type="button" data-yt="ZGkUtupPINY" aria-label="Play: ¿Por qué la mosca siempre se escapa?"></button></div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/be4M1H-fJyM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/be4M1H-fJyM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">3.9M</span><button type="button" data-yt="be4M1H-fJyM" aria-label="Play: Esta teoría es 100% real y da mucho miedo"></button></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/C4g7bJYN7Yg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/C4g7bJYN7Yg/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">735K</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/0OMX_lig4NU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">5.4M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/TdG68sKR2uQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TdG68sKR2uQ/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">2.3M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/ZGkUtupPINY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">6.8M</span></div><div class="frame" data-cursor="play" aria-hidden="true"><img src="https://i.ytimg.com/vi/be4M1H-fJyM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/be4M1H-fJyM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><span class="vw">3.9M</span></div></div></div>
 </section>
 
-<section id="work" class="wrap block">
-  <div class="head">
-    <h2 class="display h2" data-i="workTitle">Recent work</h2>
-    <p data-i="workNote">Videos in Spanish; the editing works in any language.</p>
-  </div>
-  <div class="feature">
-    <button type="button" class="lite" data-yt="_Qbn8c62CAw" data-title="Featured video" aria-label="Play featured video">
-      <img src="https://i.ytimg.com/vi/_Qbn8c62CAw/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_Qbn8c62CAw/hqdefault.jpg'" alt="" width="1280" height="720" fetchpriority="high">
-      <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-    </button>
-  </div>
-  <p class="feature-cap" data-i="featureCap">Featured long video.</p>
-  <div id="works" class="carousel" tabindex="0" role="region" data-al="shortsLabel" aria-label="Shorts we have edited">
-    <article>
-      <div class="thumb">
-        <span class="views num">6.8M&nbsp;views</span>
-        <button type="button" class="lite" data-yt="ZGkUtupPINY" data-title="¿Por qué la mosca siempre se escapa?" aria-label="▶ ¿Por qué la mosca siempre se escapa?">
-          <img src="https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>¿Por qué la mosca siempre se escapa?</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">5.4M&nbsp;views</span>
-        <button type="button" class="lite" data-yt="0OMX_lig4NU" data-title="Las tarántulas hacen sus mascotas a las ranas" aria-label="▶ Las tarántulas hacen sus mascotas a las ranas">
-          <img src="https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>Las tarántulas hacen sus mascotas a las ranas</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">4.8M&nbsp;views</span>
-        <button type="button" class="lite" data-yt="WL6Fv1dFNpM" data-title="No estoy diciendo que nadie lo haga ok??" aria-label="▶ No estoy diciendo que nadie lo haga ok??">
-          <img src="https://i.ytimg.com/vi/WL6Fv1dFNpM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/WL6Fv1dFNpM/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>No estoy diciendo que nadie lo haga ok??</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">3.9M&nbsp;views</span>
-        <button type="button" class="lite" data-yt="be4M1H-fJyM" data-title="Esta teoría es 100% real y da mucho miedo" aria-label="▶ Esta teoría es 100% real y da mucho miedo">
-          <img src="https://i.ytimg.com/vi/be4M1H-fJyM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/be4M1H-fJyM/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>Esta teoría es 100% real y da mucho miedo</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">3.6M&nbsp;views</span>
-        <button type="button" class="lite" data-yt="mX2MYrHK35U" data-title="¿Puedes ver a los 2 hombres escondidos en esta obra de arte?" aria-label="▶ ¿Puedes ver a los 2 hombres escondidos en esta obra de arte?">
-          <img src="https://i.ytimg.com/vi/mX2MYrHK35U/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mX2MYrHK35U/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>¿Puedes ver a los 2 hombres escondidos en esta obra de arte?</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">2.3M&nbsp;views</span>
-        <button type="button" class="lite" data-yt="TdG68sKR2uQ" data-title="¿Un año luz mide distancia en vez de tiempo?" aria-label="▶ ¿Un año luz mide distancia en vez de tiempo?">
-          <img src="https://i.ytimg.com/vi/TdG68sKR2uQ/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/TdG68sKR2uQ/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>¿Un año luz mide distancia en vez de tiempo?</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">1M&nbsp;views</span>
-        <button type="button" class="lite" data-yt="04cOnBVLOfM" data-title="¡Si tienes una tortuga, corre a ver si es cierto!" aria-label="▶ ¡Si tienes una tortuga, corre a ver si es cierto!">
-          <img src="https://i.ytimg.com/vi/04cOnBVLOfM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/04cOnBVLOfM/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>¡Si tienes una tortuga, corre a ver si es cierto!</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">750K&nbsp;views</span>
-        <button type="button" class="lite" data-yt="FAZC2s_TknI" data-title="The Vaquita, el animal más estresado del mundo después de ti" aria-label="▶ The Vaquita, el animal más estresado del mundo después de ti">
-          <img src="https://i.ytimg.com/vi/FAZC2s_TknI/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/FAZC2s_TknI/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>The Vaquita, el animal más estresado del mundo después de ti</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">735K&nbsp;views</span>
-        <button type="button" class="lite" data-yt="C4g7bJYN7Yg" data-title="Teclado 60% vs 100%" aria-label="▶ Teclado 60% vs 100%">
-          <img src="https://i.ytimg.com/vi/C4g7bJYN7Yg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/C4g7bJYN7Yg/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>Teclado 60% vs 100%</h3>
-    </article>
-    <article>
-      <div class="thumb">
-        <span class="views num">402K&nbsp;views</span>
-        <button type="button" class="lite" data-yt="HHVvHuiNAtA" data-title="¿Prefieres una PC o una laptop?" aria-label="▶ ¿Prefieres una PC o una laptop?">
-          <img src="https://i.ytimg.com/vi/HHVvHuiNAtA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HHVvHuiNAtA/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"></path></svg></span>
-        </button>
-      </div>
-      <h3>¿Prefieres una PC o una laptop?</h3>
-    </article></div>
-  <div class="arrows">
-    <button type="button" class="arrow" data-dir="-1" data-al="prev" aria-label="Previous Shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
-    <button type="button" class="arrow" data-dir="1" data-al="next" aria-label="Next Shorts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+<!-- 2. The figures band: one figure at a time, the biggest type on the page -->
+<style>
+.figs{background:var(--lime);color:var(--limeink);position:relative}
+.figs-in{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:110px var(--pad) 48px;max-width:1440px;margin:0 auto}
+.figs-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:15px;font-weight:600}
+.figs-stage{position:relative;display:grid;align-items:center}
+.fig{grid-area:1/1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 48px;align-items:end}
+.fig b{display:block;font-stretch:62%;font-weight:800;font-size:clamp(120px,24vw,400px);line-height:.8;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig p{font-size:clamp(20px,2vw,28px);line-height:1.3;font-weight:500;max-width:22ch;padding-bottom:2vw}
+.figs-dots{display:flex;gap:8px}
+.figs-dots i{flex:1;height:3px;background:rgba(18,18,18,.2);position:relative;overflow:hidden}
+.figs-dots i span{position:absolute;inset:0;background:var(--limeink);transform-origin:left;transform:scaleX(0)}
+/* without the scroll animation the four figures simply stack */
+.figs:not(.pinned) .fig{grid-area:auto;margin-bottom:56px}
+.figs:not(.pinned) .figs-in{min-height:0}
+.figs:not(.pinned) .figs-dots{display:none}
+@media (max-width:900px){.fig{grid-template-columns:1fr}.fig p{padding-bottom:0}}
+</style>
+<section class="figs" id="figs" aria-labelledby="figs-h">
+  <div class="figs-in">
+    <div class="figs-top"><h2 id="figs-h" data-i="figsTitle">Numbers from our edits</h2><span data-i="figsNote">Shorts edited by Wyck Studio</span></div>
+    <div class="figs-stage" id="figStage"><div class="fig"><b data-n="90" data-s="M+">90M+</b><p>views on Shorts we have edited</p></div><div class="fig"><b data-n="120" data-s="+">120+</b><p>Shorts cut and delivered</p></div><div class="fig"><b data-n="25" data-s="+">25+</b><p>Shorts that passed one million views</p></div><div class="fig"><b data-n="11" data-s="M">11M</b><p>views on our most-watched Short</p></div></div>
+    <div class="figs-dots" id="figDots" aria-hidden="true"><i><span></span></i><i><span></span></i><i><span></span></i><i><span></span></i></div>
   </div>
 </section>
 
-<section id="services" class="wrap block">
-  <div class="head">
-    <h2 class="display h2" data-i="servTitle">Services &amp; rates</h2>
-    <p data-i="servNote">Every video includes 2 rounds of revisions. Prices in USD.</p>
+<!-- 3. Work in three levels: featured, two seconds, then the index -->
+<style>
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.feat-a{grid-column:1/6}
+.feat-a .frame{border-radius:16px}
+.feat-meta{grid-column:6/9;padding-bottom:8px}
+.feat-meta .big{font-stretch:62%;font-weight:800;font-size:clamp(72px,8vw,132px);line-height:.85;font-variant-numeric:tabular-nums}
+.feat-meta .big small{display:block;font-stretch:100%;font-size:15px;font-weight:500;color:var(--muted);margin-top:12px}
+.feat-meta h3{font-size:24px;line-height:1.25;font-weight:600;margin-top:28px;max-width:18ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;color:var(--muted);font-size:14px}
+.tags span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle}
+.feat-b{grid-column:9/13;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-self:start}
+.feat-b .frame{border-radius:12px}
+.feat-b .m{margin-top:12px}
+.feat-b .m b{font-stretch:75%;font-weight:750;font-size:34px;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.feat-b .m span{font-size:14px;color:var(--muted);display:block;margin-top:6px;line-height:1.35}
+@media (max-width:1000px){.feat-a{grid-column:1/8}.feat-meta{grid-column:8/13}.feat-b{grid-column:1/13;grid-template-columns:repeat(2,minmax(0,220px))}}
+@media (max-width:640px){.feat-a,.feat-meta,.feat-b{grid-column:1/13}.feat-b{grid-template-columns:1fr 1fr}}
+/* index list with a following preview */
+.index{margin-top:120px;border-top:1px solid var(--ink)}
+.index-h{display:flex;justify-content:space-between;padding:18px 0;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .3s,color .3s}
+.row .t{font-size:clamp(20px,2vw,28px);font-weight:500;line-height:1.25;transition:transform .35s}
+.row .v{font-stretch:75%;font-weight:700;font-size:clamp(24px,2.4vw,36px);font-variant-numeric:tabular-nums}
+.row .p{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background-color .25s,border-color .25s}
+.row:hover .t,.row:focus-visible .t{transform:translateX(14px)}
+.row:hover .p,.row:focus-visible .p{background:var(--lime);border-color:var(--lime);color:var(--limeink)}
+.row:focus-visible{outline:none;box-shadow:inset 0 -2px 0 var(--lime)}
+.preview{position:fixed;left:0;top:0;width:210px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .2s,transform .2s;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.preview img{width:100%;height:100%;object-fit:cover}
+.preview canvas,.frame canvas.fx{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s}
+.preview canvas.ready,.frame canvas.fx.ready{opacity:1}
+@media (hover:none),(max-width:900px){.preview{display:none}}
+</style>
+<section class="block wrap" id="work" aria-labelledby="work-h">
+  <div class="sec-head">
+    <h2 class="cap xl" id="work-h" data-i="workTitle">Selected work</h2>
+    <p data-i="workNote">Ten Shorts out of 120+, ranked by views. They are in Spanish; the hooks, pacing and motion read in any language.</p>
+  </div>
+  <div class="feat" id="feat">
+  <div class="feat-a"><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/ZGkUtupPINY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><button type="button" data-yt="ZGkUtupPINY" aria-label="Play: ¿Por qué la mosca siempre se escapa?"></button></div></div>
+  <div class="feat-meta">
+    <p class="big">6.8M<small>views. Our most-viewed Short in this set</small></p>
+    <h3>¿Por qué la mosca siempre se escapa?</h3>
+    <div class="tags"><span>Hook in the first second</span><span>Animated captions</span><span>Sound design</span></div>
+  </div>
+  <div class="feat-b"><div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/0OMX_lig4NU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><button type="button" data-yt="0OMX_lig4NU" aria-label="Play: Las tarántulas hacen sus mascotas a las ranas"></button></div><p class="m"><b>5.4M</b><span>Las tarántulas hacen sus mascotas a las ranas</span></p></div><div><div class="frame" data-cursor="play"><img src="https://i.ytimg.com/vi/WL6Fv1dFNpM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/WL6Fv1dFNpM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy"><button type="button" data-yt="WL6Fv1dFNpM" aria-label="Play: No estoy diciendo que nadie lo haga ok??"></button></div><p class="m"><b>4.8M</b><span>No estoy diciendo que nadie lo haga ok??</span></p></div></div></div>
+  <div class="index">
+    <div class="index-h"><span id="index-h" data-i="indexTitle">More Shorts</span><span data-i="indexViews">Views</span></div>
+    <ul id="rows" aria-labelledby="index-h" style="list-style:none;margin:0;padding:0"><li><button type="button" class="row" data-yt="be4M1H-fJyM" data-thumb="https://i.ytimg.com/vi/be4M1H-fJyM/maxresdefault.jpg"><span class="t"><span class="sr">Play: </span>Esta teoría es 100% real y da mucho miedo</span><span class="v">3.9M<span class="sr"> views</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span></button></li><li><button type="button" class="row" data-yt="mX2MYrHK35U" data-thumb="https://i.ytimg.com/vi/mX2MYrHK35U/maxresdefault.jpg"><span class="t"><span class="sr">Play: </span>¿Puedes ver a los 2 hombres escondidos en esta obra de arte?</span><span class="v">3.6M<span class="sr"> views</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span></button></li><li><button type="button" class="row" data-yt="TdG68sKR2uQ" data-thumb="https://i.ytimg.com/vi/TdG68sKR2uQ/maxresdefault.jpg"><span class="t"><span class="sr">Play: </span>¿Un año luz mide distancia en vez de tiempo?</span><span class="v">2.3M<span class="sr"> views</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span></button></li><li><button type="button" class="row" data-yt="04cOnBVLOfM" data-thumb="https://i.ytimg.com/vi/04cOnBVLOfM/maxresdefault.jpg"><span class="t"><span class="sr">Play: </span>¡Si tienes una tortuga, corre a ver si es cierto!</span><span class="v">1M<span class="sr"> views</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span></button></li><li><button type="button" class="row" data-yt="FAZC2s_TknI" data-thumb="https://i.ytimg.com/vi/FAZC2s_TknI/maxresdefault.jpg"><span class="t"><span class="sr">Play: </span>The Vaquita, el animal más estresado del mundo después de ti</span><span class="v">750K<span class="sr"> views</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span></button></li><li><button type="button" class="row" data-yt="C4g7bJYN7Yg" data-thumb="https://i.ytimg.com/vi/C4g7bJYN7Yg/maxresdefault.jpg"><span class="t"><span class="sr">Play: </span>Teclado 60% vs 100%</span><span class="v">735K<span class="sr"> views</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span></button></li><li><button type="button" class="row" data-yt="HHVvHuiNAtA" data-thumb="https://i.ytimg.com/vi/HHVvHuiNAtA/maxresdefault.jpg"><span class="t"><span class="sr">Play: </span>¿Prefieres una PC o una laptop?</span><span class="v">402K<span class="sr"> views</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span></button></li></ul>
+  </div>
+</section>
+<div class="preview" id="preview" aria-hidden="true"><img alt="" id="previewImg"><canvas id="previewGL"></canvas></div>
+
+<!-- 4. Long form: the screen grows as it enters -->
+<style>
+.long{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 56px;align-items:end}
+.screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--panel2)}
+.screen img{width:100%;height:100%;object-fit:cover}
+.screen button{all:unset;position:absolute;inset:0;cursor:pointer}
+.screen button:focus-visible{box-shadow:inset 0 0 0 2px var(--lime)}
+.specs{list-style:none;padding:0;margin-top:32px;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.specs li span:last-child{color:var(--muted);text-align:right}
+@media (max-width:900px){.long{grid-template-columns:1fr}.long .screen{order:-1}}
+</style>
+<section class="block wrap" aria-labelledby="long-h">
+  <div class="long">
+    <div>
+      <h2 class="cap xl" id="long-h" data-i="longTitle">Long-form YouTube</h2>
+      <p class="muted" style="margin-top:22px;font-size:18px;max-width:40ch" data-i="longText">Full episodes cut for watch time: a cold open that earns the click, tight pacing through the middle and sound that carries the story.</p>
+      <ul class="specs" id="specs"><li><span>Length</span><span>Up to 15 min final cut</span></li><li><span>Delivery</span><span>5 to 7 days</span></li><li><span>Includes</span><span>Pacing, music, sound design, motion graphics</span></li><li><span>Revisions</span><span>2 rounds</span></li></ul>
+    </div>
+    <div class="screen" id="screen" data-cursor="play">
+      <img src="https://i.ytimg.com/vi/_Qbn8c62CAw/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_Qbn8c62CAw/hqdefault.jpg'" alt="" width="1280" height="720" loading="lazy">
+      <button type="button" data-yt="_Qbn8c62CAw" data-ratio="16/9" data-al="playLong" aria-label="Play the long-form video"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Process: a horizontal reel that scrolls sideways while the page holds -->
+<style>
+.proc{margin-top:160px;position:relative;overflow:hidden}
+.proc-in{height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:110px 0 40px}
+.proc-head{padding:0 var(--pad);max-width:1440px;margin:0 auto;width:100%}
+.reel{display:flex;gap:24px;padding:0 var(--pad);align-items:stretch;margin-top:48px;will-change:transform}
+.panel{flex:0 0 min(64vw,820px);max-height:520px;align-self:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 40px;align-content:space-between}
+.panel .n{font-stretch:62%;font-weight:800;font-size:clamp(96px,11vw,180px);line-height:.8;color:var(--lime)}
+.panel h3{font-size:clamp(28px,2.8vw,42px);font-weight:650;line-height:1.1}
+.panel p{grid-column:1/-1;color:var(--muted);font-size:18px;max-width:52ch}
+.panel .when{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.proc-track{padding:0 var(--pad);max-width:1440px;margin:0 auto;width:100%}
+.ptrack{position:relative;height:30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.ptrack .ph{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(0)}
+.proc:not(.pinned) .proc-in{height:auto}
+.proc:not(.pinned) .reel{flex-direction:column}
+.proc:not(.pinned) .panel{flex:none;align-self:stretch;max-height:none}
+.proc:not(.pinned) .proc-track{display:none}
+@media (max-width:700px){.panel{padding:26px;grid-template-columns:1fr}.panel .n{font-size:88px}}
+</style>
+<section class="proc" id="process" aria-labelledby="process-h">
+  <div class="proc-in">
+    <div class="proc-head sec-head" style="margin-bottom:0">
+      <h2 class="cap xl" id="process-h" data-i="procTitle">How a Short gets made</h2>
+      <p data-i="procNote">From the moment your footage arrives to the moment the Short is ready to post: 48 hours.</p>
+    </div>
+    <ol class="reel" id="reel" style="list-style:none;margin:48px 0 0"><li class="panel"><span class="n" aria-hidden="true">1</span><h3>You send the footage</h3><p>Raw takes, your logo and one or two reference videos, in a shared Drive or Dropbox folder.</p><div class="when"><span>Hour 0</span><span>1 / 4</span></div></li><li class="panel"><span class="n" aria-hidden="true">2</span><h3>First cut</h3><p>We find the hook, cut every pause and build the story to its payoff.</p><div class="when"><span>By hour 20</span><span>2 / 4</span></div></li><li class="panel"><span class="n" aria-hidden="true">3</span><h3>Captions, motion and sound</h3><p>Animated captions, motion graphics and sound design, finished in After Effects and Audition.</p><div class="when"><span>By hour 40</span><span>3 / 4</span></div></li><li class="panel"><span class="n" aria-hidden="true">4</span><h3>Delivery and revisions</h3><p>The Short lands in your folder, with 2 rounds of changes included.</p><div class="when"><span>Hour 48</span><span>4 / 4</span></div></li></ol>
+    <div class="proc-track" aria-hidden="true"><div class="ptrack"><span>0 h</span><span>12 h</span><span>24 h</span><span>36 h</span><span>48 h</span><i class="ph" id="ph"></i></div></div>
+  </div>
+</section>
+
+<!-- 6. Rates: the main package leads, the rest sit in a compact table -->
+<style>
+.rates{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch}
+.lead-plan{background:var(--ink);color:#141416;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:22px}
+.lead-plan .tag{font-size:14px;font-weight:650;display:flex;align-items:center;gap:8px}
+.lead-plan .tag::before{content:'';width:8px;height:8px;border-radius:50%;background:#6E8F00}
+.lead-plan h3{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(48px,4.6vw,76px);line-height:.9}
+.lead-plan .price{font-stretch:62%;font-weight:800;font-size:clamp(88px,9vw,148px);line-height:.8;font-variant-numeric:tabular-nums}
+.lead-plan .price small{font-stretch:100%;font-size:16px;font-weight:500;margin-left:10px;color:#56565C}
+.lead-plan ul{list-style:none;padding:0;display:grid;gap:10px;font-size:17px}
+.lead-plan li{display:flex;gap:12px}
+.lead-plan li::before{content:'';flex:none;width:14px;height:2px;background:#141416;margin-top:.75em}
+.lead-plan .btn{margin-top:auto;background:#141416;color:var(--ink);border-color:#141416}
+.lead-plan .btn:hover{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.others{border-top:1px solid var(--ink)}
+.other{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:10px 32px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.other h3{font-size:24px;font-weight:650}
+.other .who{font-size:14px;color:var(--muted);margin-top:4px}
+.other ul{list-style:none;padding:0;font-size:15px;color:var(--muted);display:grid;gap:3px}
+.other .pr{text-align:right}
+.other .pr b{display:block;font-stretch:75%;font-weight:750;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.other .pr small{font-size:13px;color:var(--muted)}
+.other .pr a{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;text-underline-offset:4px}
+.rates-note{margin-top:24px;color:var(--muted);font-size:15px}
+@media (max-width:1000px){.rates{grid-template-columns:1fr}}
+@media (max-width:640px){.other{grid-template-columns:1fr auto}.other ul{grid-column:1/-1;grid-row:2}.lead-plan{padding:28px}}
+</style>
+<section class="block wrap" id="rates" aria-labelledby="rates-h">
+  <div class="sec-head">
+    <h2 class="cap xl" id="rates-h" data-i="ratesTitle">Rates</h2>
+    <p data-i="ratesNote">Prices in USD. Every video includes 2 rounds of revisions.</p>
   </div>
   <div class="rates" id="plans">
-    <div class="rate">
-      <div><h3>Single Short</h3></div>
-      <ul><li>Up to 1:30 long</li><li>Motion graphics and animations</li><li>Animated captions and sound design</li></ul>
-      <p class="price num"><small>from</small>$60&nbsp;USD</p>
-      <a href="#contact" data-plan="0" class="btn btn-line">Choose<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">: Single Short</span></a>
-    </div>
-    <div class="rate">
-      <div><h3>YouTube video</h3></div>
-      <ul><li>Up to 15 min final cut</li><li>Pacing, music and sound design</li><li>Motion graphics and animations</li></ul>
-      <p class="price num"><small>from</small>$300&nbsp;USD</p>
-      <a href="#contact" data-plan="1" class="btn btn-line">Choose<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">: YouTube video</span></a>
-    </div>
-    <div class="rate pop">
-      <div><h3>10 Shorts pack</h3><span class="tag">Most requested</span></div>
-      <ul><li>Up to 1:30 each, vertical 9:16</li><li>Motion graphics and animated captions</li><li>Hooks in the first 3 seconds</li><li>For TikTok, Reels and Shorts</li></ul>
-      <p class="price num"><small>from</small>$450&nbsp;USD</p>
-      <a href="#contact" data-plan="2" class="btn btn-line">Choose<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">: 10 Shorts pack</span></a>
-    </div>
-    <div class="rate">
-      <div><h3>Monthly plan</h3></div>
-      <ul><li>1 long video per week (4 per month)</li><li>1 Short per day (30 per month)</li><li>Weekly deliveries</li><li>Priority turnaround</li></ul>
-      <p class="price num"><small>per month</small>$2,000&nbsp;USD</p>
-      <a href="#contact" data-plan="3" class="btn btn-line">Choose<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">: Monthly plan</span></a>
-    </div></div>
+  <article class="lead-plan">
+    <p class="tag">Most requested</p>
+    <h3>10 Shorts pack</h3>
+    <p class="price">$450<small>USD</small></p>
+    <ul><li>Ten Shorts up to 1:30 each, vertical 9:16</li><li>Motion graphics and animated captions</li><li>A hook in the first 3 seconds of each</li><li>Works for TikTok, Reels and Shorts</li></ul>
+    <a class="btn mag" href="#contact" data-plan="2">Choose<span class="sr">: 10 Shorts pack</span></a>
+  </article>
+  <div>
+    <div class="others"><div class="other"><div><h3>Single Short</h3><p class="who">To try us out</p></div><ul><li>Up to 1:30, vertical 9:16</li><li>Motion graphics and animations</li><li>Animated captions and sound design</li></ul><div class="pr"><small>from</small><b>$60</b><a href="#contact" data-plan="0">Choose<span class="sr">: Single Short</span></a></div></div><div class="other"><div><h3>YouTube video</h3><p class="who">For long-form channels</p></div><ul><li>Up to 15 min final cut</li><li>Pacing, music and sound design</li><li>Motion graphics and animations</li></ul><div class="pr"><small>from</small><b>$300</b><a href="#contact" data-plan="1">Choose<span class="sr">: YouTube video</span></a></div></div><div class="other"><div><h3>Monthly plan</h3><p class="who">For channels that post daily</p></div><ul><li>4 long videos a month</li><li>30 Shorts a month</li><li>Weekly deliveries, priority turnaround</li></ul><div class="pr"><small>per month</small><b>$2,000</b><a href="#contact" data-plan="3">Choose<span class="sr">: Monthly plan</span></a></div></div></div>
+    <p class="rates-note">A 50% deposit starts the work; the rest is due on delivery, by Wise or PayPal.</p>
+  </div></div>
 </section>
 
-<section id="about" class="wrap block about">
-  <h2 class="display h2" data-i="aboutTitle">A small studio obsessed with retention.</h2>
-  <div>
-    <p data-i="aboutP1">Wyck Studio was founded by Santiago Ramírez (Wyck). We help YouTubers and creators turn raw footage into videos people actually finish watching.</p>
-    <p data-i="aboutP2">Every project gets the same care: tight pacing, clean captions, sound design and visuals built around the story. We keep communication simple and deliver on time.</p>
-    <p class="tools"><span data-i="toolsTitle">We edit with</span> Premiere Pro, After Effects, Photoshop, Audition.</p>
+<!-- 7. Questions -->
+<style>
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:20px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';flex:none;width:14px;height:14px;margin-top:6px;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;transition:transform .3s;color:var(--muted)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 26px;color:var(--muted);max-width:62ch}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr}}
+</style>
+<section class="block wrap" id="faq" aria-labelledby="faq-h">
+  <div class="faq-grid">
+    <div>
+      <h2 class="cap xl" id="faq-h" data-i="faqTitle">Questions</h2>
+      <p class="muted" style="margin-top:22px;max-width:32ch" data-i="aboutP">Wyck Studio is a video editing studio in Mexico City, on US Central time. We edit in Premiere Pro, After Effects, Photoshop and Audition.</p>
+    </div>
+    <div id="faqs"><details><summary>How fast do you deliver?</summary><p>Shorts in 24 to 48 hours. Long videos up to 15 minutes in 5 to 7 days, counted from when we have all the footage.</p></details><details><summary>What do I need to send?</summary><p>Your raw footage, any assets you want used (logo, music, b-roll) and 1 or 2 reference videos, in a shared Google Drive or Dropbox folder.</p></details><details><summary>How many revisions are included?</summary><p>Two rounds per video. Extra rounds or big changes to the brief are quoted separately.</p></details><details><summary>How does payment work?</summary><p>A 50% deposit starts the work and the rest is due on delivery, by bank transfer (Wise) or PayPal.</p></details><details><summary>Do you edit English-language content?</summary><p>Yes. We edit in English and Spanish, captions included.</p></details><details><summary>Can I try one video before a monthly plan?</summary><p>Yes. Start with one paid Short or long video at the regular rate, then move to the monthly plan if you like the result.</p></details></div>
   </div>
 </section>
 
-<section id="faq" class="wrap block">
-  <div class="head"><h2 class="display h2" data-i="faqTitle">FAQ</h2></div>
-  <div class="faqs" id="faqs"><details class="faq"><summary>How long does delivery take?</summary><p>Shorts are usually delivered in 24–48 hours and long videos (up to 15 min) in 5–7 days after we receive all the footage. Monthly plans follow a fixed weekly schedule.</p></details><details class="faq"><summary>What do I need to send?</summary><p>Your raw footage, any assets you want to use (logo, music, b-roll) and 1–2 reference videos of the style you like. A shared Google Drive or Dropbox folder works best.</p></details><details class="faq"><summary>How many revisions are included?</summary><p>Every video includes 2 rounds of revisions. Extra rounds or big changes to the original brief are quoted separately.</p></details><details class="faq"><summary>How does payment work?</summary><p>Work starts with a 50% deposit and the rest is paid on delivery. You can pay by bank transfer (Wise) or PayPal.</p></details><details class="faq"><summary>Do you edit in English and Spanish?</summary><p>Yes. We work with creators in both languages, including captions.</p></details><details class="faq"><summary>Can I try one video before a monthly plan?</summary><p>Yes. You can start with a single paid project, either a Short or a long video, at our regular rates. If you like the result, you can move to a monthly plan afterwards.</p></details></div>
-</section>
-
-<section id="contact" class="wrap block contact">
+<!-- 8. Contact and footer -->
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px 72px;align-items:start}
+.contact h2{font-size:clamp(64px,8.6vw,148px)}
+.contact-text{font-size:20px;color:var(--muted);margin-top:28px;max-width:36ch}
+.alt{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.alt a.plain{color:var(--muted);text-underline-offset:4px}
+.alt a.plain:hover{color:var(--ink)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:8px;font-size:15px;font-weight:600}
+label.full,form .full{grid-column:1/-1}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:15px;font:inherit;font-size:16px;font-weight:400;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+textarea{resize:vertical}
+#formStatus{min-height:22px;font-size:15px;text-align:center}
+/* booking panel: the calendar and the message form share one panel behind two tabs */
+.book{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:14px;padding:4px}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:46px;display:grid;place-items:center;border-radius:10px;font-weight:650;color:var(--muted);transition:background-color .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#111}
+.tabs button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.tabs button:not([aria-selected="true"]):hover{color:var(--ink)}
+.book [role="tabpanel"][hidden]{display:none}
+.book form{background:none;border:0;border-radius:0;padding:26px}
+.cal{position:relative;min-height:700px;border-radius:14px;overflow:hidden;background:var(--bg)}
+.cal iframe{display:block;width:100%;min-height:700px;border:0}
+.cal-wait{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;padding:24px;text-align:center;color:var(--muted)}
+.cal.ready .cal-wait{display:none}
+@media (max-width:900px){.book form{padding:16px}.cal,.cal iframe{min-height:640px}}
+@media (max-width:900px){.contact{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:24px}}
+footer{margin-top:160px;border-top:1px solid var(--line);overflow:hidden}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;color:var(--dim);font-size:15px}
+.foot a{color:var(--muted);text-underline-offset:4px}
+.mark{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:23.6vw;line-height:.78;letter-spacing:-.01em;color:var(--panel2);text-align:center;margin-top:24px;white-space:nowrap;user-select:none}
+.mark span{color:var(--lime)}
+</style>
+<section class="block wrap contact" id="contact" aria-labelledby="contact-h">
   <div>
-    <h2 class="display h2" data-i="contTitle">Have a video in mind?</h2>
-    <p class="contact-text" data-i="contText">Tell us about your project and we will reply within 24 hours with a quote.</p>
-    <div class="contact-links">
-      <a id="callBtn" href="https://calendly.com/wycktreckx/free-call" target="_blank" rel="noopener" class="btn btn-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span data-i="call">Book a free call</span></a>
-      <a class="yt" href="https://www.youtube.com/@WyckStudio" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z"></path></svg><span translate="no">YouTube: @WyckStudio</span></a>
-      <p class="muted" style="font-size:15px" data-i="payments">Payments: bank transfer (Wise) or PayPal.</p>
+    <h2 class="cap" id="contact-h" data-i="contTitle">Send us your footage.</h2>
+    <p class="contact-text" data-i="contText">Pick a time for a free call, or send us the details and we reply within 24 hours with a price and a delivery date.</p>
+    <div class="alt">
+      <a class="plain" href="https://www.youtube.com/@WyckStudio" target="_blank" rel="noopener" translate="no">youtube.com/@WyckStudio</a>
+    </div>
+    <p class="muted" style="margin-top:22px;font-size:15px" data-i="payments">Payments by bank transfer (Wise) or PayPal.</p>
+  </div>
+  <div class="book">
+    <div class="tabs" role="tablist" data-al="bookLabel" aria-label="Book a call or send a message">
+      <button type="button" role="tab" id="tab-call" aria-controls="pane-call" aria-selected="true" data-i="tabCall">Book a call</button>
+      <button type="button" role="tab" id="tab-msg" aria-controls="pane-msg" aria-selected="false" tabindex="-1" data-i="tabMsg">Send a message</button>
+    </div>
+    <div role="tabpanel" id="pane-call" aria-labelledby="tab-call">
+      <div class="cal" id="cal">
+        <div class="cal-wait"><p id="calMsg" data-i="calLoading">Loading the calendar…</p><a class="btn btn-line" href="https://calendly.com/wycktreckx/free-call" target="_blank" rel="noopener" data-i="calOpen">Open the calendar</a></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="pane-msg" aria-labelledby="tab-msg" hidden="">
+    <form id="form" action="https://formspree.io/f/moewazzk" method="POST" novalidate="">
+      <label><span data-i="fName">Name or channel</span><input id="fName" name="name" type="text" autocomplete="name" required=""></label>
+      <label><span data-i="fEmail">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" spellcheck="false" required=""></label>
+      <label class="full"><span data-i="fType">Project type</span><select id="fType" name="project_type"><option value="0">Single Short</option><option value="1">YouTube video</option><option value="2">10 Shorts pack</option><option value="3">Monthly plan</option><option value="4">Other</option></select></label>
+      <label class="full"><span data-i="fMsg">About the video: length, style, deadline</span><textarea id="fMsg" name="message" rows="4" required=""></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button id="sendBtn" type="submit" class="btn btn-main full" data-i="send">Get a quote</button>
+      <p id="formStatus" class="full" role="status" aria-live="polite"></p>
+    </form>
     </div>
   </div>
-  <form id="form" action="https://formspree.io/f/moewazzk" method="POST" novalidate="">
-    <label><span data-i="fName">Name</span><input id="fName" name="name" type="text" autocomplete="name" required="" data-ph="fNamePh" placeholder="Your name or channel…"></label>
-    <label><span data-i="fEmail">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" spellcheck="false" required="" data-ph="fEmailPh" placeholder="you@email.com"></label>
-    <label><span data-i="fType">Project type</span><select id="fType" name="project_type"><option value="0" selected="">Single Short</option><option value="1">YouTube video</option><option value="2">10 Shorts pack</option><option value="3">Monthly plan</option><option value="4">Other</option></select></label>
-    <label><span data-i="fMsg">Tell us about the project</span><textarea id="fMsg" name="message" rows="4" required="" data-ph="fMsgPh" placeholder="Length, style, deadline…"></textarea></label>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <button id="sendBtn" type="submit" class="btn btn-main" data-i="send">Send message</button>
-    <p id="formStatus" role="status" aria-live="polite"></p>
-  </form>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>© <span id="year">2026</span> <span translate="no">Wyck Studio</span></p>
-    <p data-i="footer">Video editing for creators</p>
+  <div class="wrap foot">
+    <p>© <span id="year">2026</span> <span translate="no">Wyck Studio</span>, <span data-i="footer">video editing for YouTubers</span></p>
+    <p><a href="#top" data-i="toTop">Back to top</a></p>
   </div>
+  <p class="mark" aria-hidden="true" translate="no">Wyck<span>.</span></p>
 </footer>
 
+<!-- Video player -->
+<style>
+dialog#player{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100svh;margin:0}
+dialog#player::backdrop{background:rgba(10,10,12,.92);backdrop-filter:blur(8px)}
+.pl{position:relative;width:100%;height:100%;display:grid;place-items:center;padding:72px 20px 32px}
+.pl-box{position:relative;height:min(82svh,100%);aspect-ratio:9/16;max-width:100%;border-radius:14px;overflow:hidden;background:#000}
+.pl-box.wide{height:auto;width:min(1200px,100%);aspect-ratio:16/9}
+.pl-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl-close{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.pl-close:hover{border-color:var(--ink)}
+/* custom cursor label over the reels */
+.cursor{position:fixed;left:0;top:0;z-index:50;pointer-events:none;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--lime);color:var(--limeink);display:grid;place-items:center;font-size:14px;font-weight:700;transform:scale(0);transition:transform .25s ease}
+.cursor.on{transform:scale(1)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+</style>
+<dialog id="player" aria-labelledby="pl-title">
+  <div class="pl">
+    <h2 class="sr" id="pl-title" data-i="playerTitle">Video player</h2>
+    <button class="pl-close" type="button" id="plClose" data-al="close" aria-label="Close the player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div class="pl-box" id="plBox"></div>
+  </div>
+</dialog>
+<div class="cursor" id="cursor" aria-hidden="true"><span data-i="cursorPlay">Play</span></div>
+
+<script src="media/media.js"></script>
 <script>
+{
 const NB = ' ';
-const T = {
-  en: {
-    skip:'Skip to content', navWork:'Work', navServices:'Services', navFaq:'FAQ', hire:'Get a quote', langBtn:'Español',
-    h1:'Videos that keep viewers until the last second.',
-    lead:'We are a video editing studio in Mexico City. We edit YouTube videos, Shorts and social content with pacing, captions and sound design that keep your audience watching.',
-    cta1:'Get a quote', cta2:'See our work', seq:'Our most-viewed Shorts',
-    workTitle:'Recent work', workNote:'Videos in Spanish; the editing works in any language.',
-    featureCap:'Featured long video.', shortsLabel:'Shorts we have edited', prev:'Previous Shorts', next:'Next Shorts',
-    servTitle:'Services & rates', servNote:'Every video includes 2 rounds of revisions. Prices in USD.',
-    popular:'Most requested', choose:'Choose', from:'from', perMonth:'per month',
-    plans:[
-      {name:'Single Short', price:'$60', items:['Up to 1:30 long','Motion graphics and animations','Animated captions and sound design']},
-      {name:'YouTube video', price:'$300', items:['Up to 15 min final cut','Pacing, music and sound design','Motion graphics and animations']},
-      {name:'10 Shorts pack', price:'$450', items:['Up to 1:30 each, vertical 9:16','Motion graphics and animated captions','Hooks in the first 3 seconds','For TikTok, Reels and Shorts']},
-      {name:'Monthly plan', price:'$2,000', monthly:true, items:['1 long video per week (4 per month)','1 Short per day (30 per month)','Weekly deliveries','Priority turnaround']}
-    ],
-    aboutTitle:'A small studio obsessed with retention.',
-    aboutP1:'Wyck Studio was founded by Santiago Ramírez (Wyck). We help YouTubers and creators turn raw footage into videos people actually finish watching.',
-    aboutP2:'Every project gets the same care: tight pacing, clean captions, sound design and visuals built around the story. We keep communication simple and deliver on time.',
-    toolsTitle:'We edit with',
-    viewsWord:'views',
-    stats:[
-      {n:'90M+', l:'views on Shorts we have edited'},
-      {n:'25+', l:'Shorts with over 1M views'},
-      {n:'11M', l:'views on our top Short'},
-      {n:'120+', l:'Shorts edited'}
-    ],
-    faqTitle:'FAQ',
-    faqs:[
-      {q:'How long does delivery take?', a:'Shorts are usually delivered in 24–48 hours and long videos (up to 15 min) in 5–7 days after we receive all the footage. Monthly plans follow a fixed weekly schedule.'},
-      {q:'What do I need to send?', a:'Your raw footage, any assets you want to use (logo, music, b-roll) and 1–2 reference videos of the style you like. A shared Google Drive or Dropbox folder works best.'},
-      {q:'How many revisions are included?', a:'Every video includes 2 rounds of revisions. Extra rounds or big changes to the original brief are quoted separately.'},
-      {q:'How does payment work?', a:'Work starts with a 50% deposit and the rest is paid on delivery. You can pay by bank transfer (Wise) or PayPal.'},
-      {q:'Do you edit in English and Spanish?', a:'Yes. We work with creators in both languages, including captions.'},
-      {q:'Can I try one video before a monthly plan?', a:'Yes. You can start with a single paid project, either a Short or a long video, at our regular rates. If you like the result, you can move to a monthly plan afterwards.'}
-    ],
-    contTitle:'Have a video in mind?', contText:'Tell us about your project and we will reply within 24 hours with a quote.',
-    call:'Book a free call', payments:'Payments: bank transfer (Wise) or PayPal.',
-    fName:'Name', fNamePh:'Your name or channel…', fEmail:'Email', fEmailPh:'you@email.com',
-    fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
-    fMsg:'Tell us about the project', fMsgPh:'Length, style, deadline…', send:'Send message',
-    subj:'Project inquiry', sending:'Sending…', sent:'Message sent. We will reply within 24 hours.', sendErr:'The message could not be sent. Try again or book a call.',
-    missing:'Fill in your name, a valid email and a short message.',
-    footer:'Video editing for creators'
-  },
-  es: {
-    skip:'Saltar al contenido', navWork:'Trabajos', navServices:'Servicios', navFaq:'Preguntas', hire:'Cotizar', langBtn:'English',
-    h1:'Videos que retienen hasta el último segundo.',
-    lead:'Somos un estudio de edición de video en la Ciudad de México. Editamos videos de YouTube, shorts y contenido para redes con ritmo, subtítulos y diseño sonoro que mantienen a tu audiencia viendo.',
-    cta1:'Cotiza tu video', cta2:'Ver trabajos', seq:'Nuestros shorts más vistos',
-    workTitle:'Trabajos recientes', workNote:'Desliza para ver más shorts.',
-    featureCap:'Video largo destacado.', shortsLabel:'Shorts que hemos editado', prev:'Shorts anteriores', next:'Más shorts',
-    servTitle:'Servicios y tarifas', servNote:'Cada video incluye 2 rondas de cambios. Precios en USD.',
-    popular:'Más pedido', choose:'Elegir', from:'desde', perMonth:'al mes',
-    plans:[
-      {name:'Short individual', price:'$60', items:['Duración máxima de 1:30','Motion graphics y animaciones','Subtítulos animados y diseño sonoro']},
-      {name:'Video de YouTube', price:'$300', items:['Hasta 15 min de video final','Ritmo, música y diseño sonoro','Motion graphics y animaciones']},
-      {name:'Pack de 10 shorts', price:'$450', items:['Hasta 1:30 c/u, vertical 9:16','Motion graphics y subtítulos animados','Ganchos en los primeros 3 s','Para TikTok, Reels y Shorts']},
-      {name:'Plan mensual', price:'$2,000', monthly:true, items:['1 video largo por semana (4 al mes)','1 short diario (30 al mes)','Entregas semanales','Prioridad en tiempos']}
-    ],
-    aboutTitle:'Un estudio pequeño obsesionado con la retención.',
-    aboutP1:'Wyck Studio fue fundado por Santiago Ramírez (Wyck). Ayudamos a youtubers y creadores a convertir su material en videos que la gente sí termina de ver.',
-    aboutP2:'Cada proyecto recibe el mismo cuidado: ritmo ágil, subtítulos limpios, diseño sonoro y visuales pensados alrededor de la historia. Mantenemos la comunicación simple y entregamos a tiempo.',
-    toolsTitle:'Editamos con',
-    viewsWord:'vistas',
-    stats:[
-      {n:'90M+', l:'vistas en shorts que hemos editado'},
-      {n:'25+', l:'shorts con más de 1M de vistas'},
-      {n:'11M', l:'vistas en nuestro short más visto'},
-      {n:'120+', l:'shorts editados'}
-    ],
-    faqTitle:'Preguntas frecuentes',
-    faqs:[
-      {q:'¿Cuánto tardan en entregar?', a:'Los shorts normalmente se entregan en 24–48 horas y los videos largos (hasta 15 min) en 5–7 días después de recibir todo el material. Los planes mensuales siguen un calendario semanal fijo.'},
-      {q:'¿Qué les tengo que mandar?', a:'Tu material grabado, los recursos que quieras usar (logo, música, b-roll) y 1–2 videos de referencia del estilo que te gusta. Lo mejor es una carpeta compartida de Google Drive o Dropbox.'},
-      {q:'¿Cuántos cambios incluye?', a:'Cada video incluye 2 rondas de cambios. Rondas extra o cambios grandes a lo acordado se cotizan aparte.'},
-      {q:'¿Cómo se paga?', a:'Se empieza con un anticipo del 50% y el resto se paga al entregar. Puedes pagar por transferencia bancaria (Wise) o PayPal.'},
-      {q:'¿Editan en inglés y en español?', a:'Sí. Trabajamos con creadores en ambos idiomas, incluidos los subtítulos.'},
-      {q:'¿Puedo probar con un video antes del plan mensual?', a:'Sí. Puedes empezar con un solo proyecto pagado, ya sea un short o un video largo, con nuestras tarifas normales. Si te gusta el resultado, después puedes pasar al plan mensual.'}
-    ],
-    contTitle:'¿Tienes un video en mente?', contText:'Cuéntanos de tu proyecto y te respondemos en menos de 24 horas con una cotización.',
-    call:'Agenda una llamada gratis', payments:'Pagos: transferencia bancaria (Wise) o PayPal.',
-    fName:'Nombre', fNamePh:'Tu nombre o canal…', fEmail:'Correo', fEmailPh:'tu@correo.com',
-    fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
-    fMsg:'Cuéntanos del proyecto', fMsgPh:'Duración, estilo, fecha de entrega…', send:'Enviar mensaje',
-    subj:'Consulta de proyecto', sending:'Enviando…', sent:'Mensaje enviado. Te respondemos en menos de 24 horas.', sendErr:'No se pudo enviar el mensaje. Inténtalo de nuevo o agenda una llamada.',
-    missing:'Escribe tu nombre, un correo válido y un mensaje breve.',
-    footer:'Edición de video para creadores'
-  }
-};
+/* Thumbnails and clips saved in media/ (see herramientas/LEEME.txt) replace the YouTube stills automatically. */
+const M = Object.assign({ thumbs: [], clips: [] }, window.WYCK_MEDIA || {});
 const SHORTS = [
   {id:'ZGkUtupPINY', title:'¿Por qué la mosca siempre se escapa?', views:'6.8M'},
   {id:'0OMX_lig4NU', title:'Las tarántulas hacen sus mascotas a las ranas', views:'5.4M'},
@@ -555,7 +470,102 @@ const SHORTS = [
   {id:'C4g7bJYN7Yg', title:'Teclado 60% vs 100%', views:'735K'},
   {id:'HHVvHuiNAtA', title:'¿Prefieres una PC o una laptop?', views:'402K'}
 ];
-const POPULAR = 2;
+const T = {
+  en: {
+    skip:'Skip to content', navWork:'Work', navProcess:'Process', navRates:'Rates', navFaq:'Questions', langBtn:'Español', cta:'Get a quote',
+    h1:['Edits people','watch to','the end.'],
+    lead:'A video editing studio for YouTubers. We cut Shorts and long-form for retention: hooks, pacing, captions, motion graphics and sound.',
+    cta1:'Get a quote', cta2:'See the work',
+    figsTitle:'Numbers from our edits', figsNote:'Shorts edited by Wyck Studio',
+    figs:[{n:90,s:'M+',l:'views on Shorts we have edited'},{n:120,s:'+',l:'Shorts cut and delivered'},{n:25,s:'+',l:'Shorts that passed one million views'},{n:11,s:'M',l:'views on our most-watched Short'}],
+    workTitle:'Selected work', workNote:'Ten Shorts out of 120+, ranked by views. They are in Spanish; the hooks, pacing and motion read in any language.',
+    featTags:['Hook in the first second','Animated captions','Sound design'], views:'views', topShort:'Our most-viewed Short in this set',
+    indexTitle:'More Shorts', indexViews:'Views', play:'Play',
+    longTitle:'Long-form YouTube', longText:'Full episodes cut for watch time: a cold open that earns the click, tight pacing through the middle and sound that carries the story.',
+    specs:[['Length','Up to 15 min final cut'],['Delivery','5 to 7 days'],['Includes','Pacing, music, sound design, motion graphics'],['Revisions','2 rounds']],
+    playLong:'Play the long-form video',
+    procTitle:'How a Short gets made', procNote:'From the moment your footage arrives to the moment the Short is ready to post: 48 hours.',
+    steps:[
+      {t:'You send the footage', p:'Raw takes, your logo and one or two reference videos, in a shared Drive or Dropbox folder.', w:'Hour 0'},
+      {t:'First cut', p:'We find the hook, cut every pause and build the story to its payoff.', w:'By hour 20'},
+      {t:'Captions, motion and sound', p:'Animated captions, motion graphics and sound design, finished in After Effects and Audition.', w:'By hour 40'},
+      {t:'Delivery and revisions', p:'The Short lands in your folder, with 2 rounds of changes included.', w:'Hour 48'}
+    ],
+    ratesTitle:'Rates', ratesNote:'Prices in USD. Every video includes 2 rounds of revisions.',
+    popular:'Most requested', choose:'Choose', from:'from', perMonth:'per month',
+    plans:[
+      {name:'Single Short', who:'To try us out', price:'$60', items:['Up to 1:30, vertical 9:16','Motion graphics and animations','Animated captions and sound design']},
+      {name:'YouTube video', who:'For long-form channels', price:'$300', items:['Up to 15 min final cut','Pacing, music and sound design','Motion graphics and animations']},
+      {name:'10 Shorts pack', who:'For TikTok, Reels and Shorts', price:'$450', items:['Ten Shorts up to 1:30 each, vertical 9:16','Motion graphics and animated captions','A hook in the first 3 seconds of each','Works for TikTok, Reels and Shorts']},
+      {name:'Monthly plan', who:'For channels that post daily', price:'$2,000', monthly:true, items:['4 long videos a month','30 Shorts a month','Weekly deliveries, priority turnaround']}
+    ],
+    payNote:'A 50% deposit starts the work; the rest is due on delivery, by Wise or PayPal.',
+    faqTitle:'Questions', aboutP:'Wyck Studio is a video editing studio in Mexico City, on US Central time. We edit in Premiere Pro, After Effects, Photoshop and Audition.',
+    faqs:[
+      {q:'How fast do you deliver?', a:'Shorts in 24 to 48 hours. Long videos up to 15 minutes in 5 to 7 days, counted from when we have all the footage.'},
+      {q:'What do I need to send?', a:'Your raw footage, any assets you want used (logo, music, b-roll) and 1 or 2 reference videos, in a shared Google Drive or Dropbox folder.'},
+      {q:'How many revisions are included?', a:'Two rounds per video. Extra rounds or big changes to the brief are quoted separately.'},
+      {q:'How does payment work?', a:'A 50% deposit starts the work and the rest is due on delivery, by bank transfer (Wise) or PayPal.'},
+      {q:'Do you edit English-language content?', a:'Yes. We edit in English and Spanish, captions included.'},
+      {q:'Can I try one video before a monthly plan?', a:'Yes. Start with one paid Short or long video at the regular rate, then move to the monthly plan if you like the result.'}
+    ],
+    contTitle:'Send us your footage.', contText:'Pick a time for a free call, or send us the details and we reply within 24 hours with a price and a delivery date.',
+    tabCall:'Book a call', tabMsg:'Send a message', bookLabel:'Book a call or send a message', calLoading:'Loading the calendar…', calFail:'The calendar did not load here. Open it in a new tab:', calOpen:'Open the calendar',
+    call:'Book a free call', payments:'Payments by bank transfer (Wise) or PayPal.',
+    fName:'Name or channel', fEmail:'Email', fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
+    fMsg:'About the video: length, style, deadline', send:'Get a quote',
+    sending:'Sending…', sent:'Got it. We will reply within 24 hours.', sendErr:'The message did not go through. Try again or book a call.',
+    missing:'Add your name, a valid email and a line about the video.', subj:'Quote request',
+    footer:'video editing for YouTubers', toTop:'Back to top', playerTitle:'Video player', close:'Close the player', cursorPlay:'Play'
+  },
+  es: {
+    skip:'Saltar al contenido', navWork:'Trabajos', navProcess:'Proceso', navRates:'Tarifas', navFaq:'Preguntas', langBtn:'English', cta:'Cotizar',
+    h1:['Ediciones','que se ven','hasta el final.'],
+    lead:'Un estudio de edición de video para youtubers. Editamos shorts y videos largos para retener: ganchos, ritmo, subtítulos, motion graphics y sonido.',
+    cta1:'Cotiza tu video', cta2:'Ver el trabajo',
+    figsTitle:'Cifras de nuestras ediciones', figsNote:'Shorts editados por Wyck Studio',
+    figs:[{n:90,s:'M+',l:'vistas en shorts que hemos editado'},{n:120,s:'+',l:'shorts editados y entregados'},{n:25,s:'+',l:'shorts que pasaron el millón de vistas'},{n:11,s:'M',l:'vistas en nuestro short más visto'}],
+    workTitle:'Trabajo seleccionado', workNote:'Diez shorts de más de 120, ordenados por vistas.',
+    featTags:['Gancho en el primer segundo','Subtítulos animados','Diseño sonoro'], views:'vistas', topShort:'El short más visto de esta selección',
+    indexTitle:'Más shorts', indexViews:'Vistas', play:'Reproducir',
+    longTitle:'YouTube de formato largo', longText:'Episodios completos editados para el tiempo de visualización: una apertura que justifica el clic, ritmo firme a la mitad y un sonido que sostiene la historia.',
+    specs:[['Duración','Hasta 15 min de video final'],['Entrega','5 a 7 días'],['Incluye','Ritmo, música, diseño sonoro, motion graphics'],['Cambios','2 rondas']],
+    playLong:'Reproducir el video largo',
+    procTitle:'Cómo se hace un short', procNote:'Desde que llega tu material hasta que el short está listo para publicarse: 48 horas.',
+    steps:[
+      {t:'Nos mandas el material', p:'Tomas, tu logo y uno o dos videos de referencia, en una carpeta de Drive o Dropbox.', w:'Hora 0'},
+      {t:'Primer corte', p:'Encontramos el gancho, quitamos cada pausa y armamos la historia hasta el remate.', w:'Antes de la hora 20'},
+      {t:'Subtítulos, motion y sonido', p:'Subtítulos animados, motion graphics y diseño sonoro, terminados en After Effects y Audition.', w:'Antes de la hora 40'},
+      {t:'Entrega y cambios', p:'El short llega a tu carpeta, con 2 rondas de cambios incluidas.', w:'Hora 48'}
+    ],
+    ratesTitle:'Tarifas', ratesNote:'Precios en USD. Cada video incluye 2 rondas de cambios.',
+    popular:'Más pedido', choose:'Elegir', from:'desde', perMonth:'al mes',
+    plans:[
+      {name:'Short individual', who:'Para probarnos', price:'$60', items:['Hasta 1:30, vertical 9:16','Motion graphics y animaciones','Subtítulos animados y diseño sonoro']},
+      {name:'Video de YouTube', who:'Para canales de formato largo', price:'$300', items:['Hasta 15 min de video final','Ritmo, música y diseño sonoro','Motion graphics y animaciones']},
+      {name:'Pack de 10 shorts', who:'Para TikTok, Reels y Shorts', price:'$450', items:['Diez shorts de hasta 1:30, vertical 9:16','Motion graphics y subtítulos animados','Un gancho en los primeros 3 segundos de cada uno','Sirve para TikTok, Reels y Shorts']},
+      {name:'Plan mensual', who:'Para canales que publican diario', price:'$2,000', monthly:true, items:['4 videos largos al mes','30 shorts al mes','Entregas semanales y prioridad']}
+    ],
+    payNote:'Se empieza con un anticipo del 50% y el resto se paga al entregar, por Wise o PayPal.',
+    faqTitle:'Preguntas', aboutP:'Wyck Studio es un estudio de edición de video en la Ciudad de México. Editamos en Premiere Pro, After Effects, Photoshop y Audition.',
+    faqs:[
+      {q:'¿Qué tan rápido entregan?', a:'Shorts en 24 a 48 horas. Videos largos de hasta 15 minutos en 5 a 7 días, contando desde que tenemos todo el material.'},
+      {q:'¿Qué les tengo que mandar?', a:'Tu material grabado, los recursos que quieras usar (logo, música, b-roll) y 1 o 2 videos de referencia, en una carpeta de Google Drive o Dropbox.'},
+      {q:'¿Cuántos cambios incluye?', a:'Dos rondas por video. Rondas extra o cambios grandes a lo acordado se cotizan aparte.'},
+      {q:'¿Cómo se paga?', a:'Un anticipo del 50% para empezar y el resto al entregar, por transferencia bancaria (Wise) o PayPal.'},
+      {q:'¿Editan contenido en inglés?', a:'Sí. Editamos en inglés y en español, incluidos los subtítulos.'},
+      {q:'¿Puedo probar con un video antes del plan mensual?', a:'Sí. Empieza con un short o un video largo pagado a la tarifa normal y, si te gusta el resultado, pasa al plan mensual.'}
+    ],
+    contTitle:'Mándanos tu material.', contText:'Elige un horario para una llamada gratis, o mándanos los detalles y te respondemos en menos de 24 horas con un precio y una fecha de entrega.',
+    tabCall:'Agendar llamada', tabMsg:'Mandar mensaje', bookLabel:'Agenda una llamada o manda un mensaje', calLoading:'Cargando el calendario…', calFail:'El calendario no cargó aquí. Ábrelo en una pestaña nueva:', calOpen:'Abrir el calendario',
+    call:'Agenda una llamada gratis', payments:'Pagos por transferencia bancaria (Wise) o PayPal.',
+    fName:'Nombre o canal', fEmail:'Correo', fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
+    fMsg:'Sobre el video: duración, estilo, fecha de entrega', send:'Cotiza tu video',
+    sending:'Enviando…', sent:'Listo. Te respondemos en menos de 24 horas.', sendErr:'El mensaje no se envió. Inténtalo de nuevo o agenda una llamada.',
+    missing:'Escribe tu nombre, un correo válido y una línea sobre el video.', subj:'Solicitud de cotización',
+    footer:'edición de video para youtubers', toTop:'Volver arriba', playerTitle:'Reproductor de video', close:'Cerrar el reproductor', cursorPlay:'Ver'
+  }
+};
 let lang = 'en', typeIdx = 0;
 try {
   const saved = localStorage.getItem('lang');
@@ -563,122 +573,343 @@ try {
   else if ((navigator.language || '').toLowerCase().startsWith('es')) lang = 'es';
 } catch (e) {}
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const toNum = (v) => parseFloat(v) * (/M$/.test(v) ? 1e6 : /K$/.test(v) ? 1e3 : 1);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const thumb = (id) => M.thumbs.includes(id) ? `media/thumbs/${id}.jpg` : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const fallback = (id) => M.thumbs.includes(id) ? '' : ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"`;
+const still = (id, lazy) => `<img src="${thumb(id)}"${fallback(id)} alt="" width="720" height="1280"${lazy ? ' loading="lazy"' : ''}>`;
+const clipOf = (id) => M.clips.includes(id) ? `media/clips/${id}.mp4` : '';
+/* clips load and play only while they are on screen */
+const moving = (v) => clipOf(v.id) ? `<video data-src="${clipOf(v.id)}" poster="media/clips/${v.id}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>` : '';
+const frame = (v, t, lazy, extra = '') => `<div class="frame" data-cursor="play">${still(v.id, lazy)}${moving(v)}${extra}<button type="button" data-yt="${v.id}" aria-label="${esc(t.play)}: ${esc(v.title)}"></button></div>`;
+const t = T[lang];
 
-function render() {
-  const t = T[lang];
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i]').forEach((el) => { el.textContent = t[el.dataset.i]; });
-  document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t[el.dataset.ph]; });
-  document.querySelectorAll('[data-al]').forEach((el) => { el.setAttribute('aria-label', t[el.dataset.al]); });
-  $('langBtn').setAttribute('aria-label', lang === 'en' ? 'Ver en español' : 'View in English');
+/* ---------- content ---------- */
+document.documentElement.lang = lang;
+document.querySelectorAll('[data-i]').forEach((el) => { el.textContent = t[el.dataset.i]; });
+document.querySelectorAll('[data-al]').forEach((el) => { el.setAttribute('aria-label', t[el.dataset.al]); });
+$('langBtn').setAttribute('aria-label', lang === 'en' ? 'Ver en español' : 'View in English');
+$('h1').innerHTML = t.h1.map((l) => `<span class="ln"><span>${esc(l)}</span></span>`).join('');
 
-  // Titular: cada palabra aparece como un subtítulo mientras avanza el cabezal
-  $('h1').innerHTML = t.h1.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
+const cols = [[0, 3, 6, 9, 1], [4, 7, 2, 8, 5], [8, 1, 5, 0, 3]];
+$('sheet').innerHTML = cols.map((c) => { const set = c.map((i) => frame(SHORTS[i], t, true, `<span class="vw">${SHORTS[i].views}</span>`)).join(''); return `<div class="col">${set}${set.replace(/<button[^>]*><\/button>/g, '')}</div>`; }).join('');
+document.querySelectorAll('.col').forEach((c) => { [...c.children].slice(c.children.length / 2).forEach((f) => f.setAttribute('aria-hidden', 'true')); });
 
-  $('works').innerHTML = SHORTS.map((v) => `
-    <article>
-      <div class="thumb">
-        <span class="views num">${v.views}${NB}${esc(t.viewsWord)}</span>
-        <button type="button" class="lite" data-yt="${v.id}" data-title="${esc(v.title)}" aria-label="▶ ${esc(v.title)}">
-          <img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt="" width="248" height="441" loading="lazy">
-          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#16171B"/></svg></span>
-        </button>
-      </div>
-      <h3>${esc(v.title)}</h3>
-    </article>`).join('');
+$('figStage').innerHTML = t.figs.map((f) => `<div class="fig"><b data-n="${f.n}" data-s="${f.s}">${f.n}${f.s}</b><p>${esc(f.l)}</p></div>`).join('');
+$('figDots').innerHTML = t.figs.map(() => '<i><span></span></i>').join('');
 
-  $('plans').innerHTML = t.plans.map((p, i) => `
-    <div class="rate${i === POPULAR ? ' pop' : ''}">
-      <div><h3>${esc(p.name)}</h3>${i === POPULAR ? `<span class="tag">${esc(t.popular)}</span>` : ''}</div>
-      <ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="price num"><small>${esc(p.monthly ? t.perMonth : t.from)}</small>${esc(p.price)}${NB}USD</p>
-      <a href="#contact" data-plan="${i}" class="btn btn-line">${esc(t.choose)}<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">: ${esc(p.name)}</span></a>
-    </div>`).join('');
+const [a, b1, b2] = SHORTS;
+$('feat').innerHTML = `
+  <div class="feat-a">${frame(a, t, true)}</div>
+  <div class="feat-meta">
+    <p class="big">${a.views}<small>${esc(t.views)}. ${esc(t.topShort)}</small></p>
+    <h3>${esc(a.title)}</h3>
+    <div class="tags">${t.featTags.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+  </div>
+  <div class="feat-b">${[b1, b2].map((v) => `<div>${frame(v, t, true)}<p class="m"><b>${v.views}</b><span>${esc(v.title)}</span></p></div>`).join('')}</div>`;
+$('rows').innerHTML = SHORTS.slice(3).map((v) => `<li><button type="button" class="row" data-yt="${v.id}" data-thumb="${thumb(v.id)}"><span class="t"><span class="sr">${esc(t.play)}: </span>${esc(v.title)}</span><span class="v">${v.views}<span class="sr"> ${esc(t.views)}</span></span><span class="p" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></li>`).join('');
 
-  $('stats').innerHTML = t.stats.map((x) => `<div><b class="num">${esc(x.n)}</b><span>${esc(x.l)}</span></div>`).join('');
+$('specs').innerHTML = t.specs.map(([x, y]) => `<li><span>${esc(x)}</span><span>${esc(y)}</span></li>`).join('');
+$('reel').innerHTML = t.steps.map((s, i) => `<li class="panel"><span class="n" aria-hidden="true">${i + 1}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><div class="when"><span>${esc(s.w)}</span><span>${i + 1} / ${t.steps.length}</span></div></li>`).join('');
 
-  $('faqs').innerHTML = t.faqs.map((f) => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+const lead = t.plans[2], rest = t.plans.filter((_, i) => i !== 2);
+$('plans').innerHTML = `
+  <article class="lead-plan">
+    <p class="tag">${esc(t.popular)}</p>
+    <h3>${esc(lead.name)}</h3>
+    <p class="price">${esc(lead.price)}<small>USD</small></p>
+    <ul>${lead.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <a class="btn mag" href="#contact" data-plan="2">${esc(t.choose)}<span class="sr">: ${esc(lead.name)}</span></a>
+  </article>
+  <div>
+    <div class="others">${rest.map((p) => { const i = t.plans.indexOf(p); return `<div class="other"><div><h3>${esc(p.name)}</h3><p class="who">${esc(p.who)}</p></div><ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="pr"><small>${esc(p.monthly ? t.perMonth : t.from)}</small><b>${esc(p.price)}</b><a href="#contact" data-plan="${i}">${esc(t.choose)}<span class="sr">: ${esc(p.name)}</span></a></div></div>`; }).join('')}</div>
+    <p class="rates-note">${esc(t.payNote)}</p>
+  </div>`;
+$('faqs').innerHTML = t.faqs.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+$('fType').innerHTML = t.types.map((x, i) => `<option value="${i}">${esc(x)}</option>`).join('');
+$('year').textContent = new Date().getFullYear();
+{ const sc = $('screen'), im = sc.querySelector('img'), L = '_Qbn8c62CAw';
+  im.src = thumb(L); if (M.thumbs.includes(L)) im.removeAttribute('onerror');
+  if (clipOf(L)) im.insertAdjacentHTML('afterend', `<video data-src="${clipOf(L)}" poster="media/clips/${L}.jpg" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`); }
+/* on narrow screens the hero sheet keeps stills, to save data */
+if (window.matchMedia('(max-width: 900px)').matches) document.querySelectorAll('#sheet video').forEach((v) => v.remove());
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => {
+  const v = en.target;
+  if (en.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduceMotion) v.play().catch(() => {}); } else v.pause();
+}), { rootMargin: '200px 0px' }) : null;
+document.querySelectorAll('video[data-src]').forEach((v) => { if (vio) vio.observe(v); else { v.src = v.dataset.src; } });
 
-  $('fType').innerHTML = t.types.map((x, i) => `<option value="${i}"${i === typeIdx ? ' selected' : ''}>${esc(x)}</option>`).join('');
+/* ---------- player ---------- */
+const dlg = $('player');
+function openPlayer(id, wide) {
+  $('plBox').className = 'pl-box' + (wide ? ' wide' : '');
+  $('plBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${esc(t.playerTitle)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
 }
-
-// Línea de tiempo del hero: un clip por short, ancho proporcional a sus vistas
-function buildTimeline() {
-  const top = SHORTS.slice(0, 6);
-  $('v1').innerHTML = top.map((v) => `<div class="clip" style="flex:${toNum(v.views).toFixed(0)} 1 0"><b>${esc(v.title)}</b><span class="num">${v.views}</span></div>`).join('');
-  let bars = '';
-  for (let i = 0; i < 140; i++) {
-    const h = 18 + 78 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.113) + 0.25 * Math.sin(i * 1.7));
-    bars += `<i style="height:${Math.min(96, h).toFixed(0)}%"></i>`;
-  }
-  $('a1').innerHTML = bars;
-  $('ruler').innerHTML = [0, 15, 30, 45, 60, 75, 90].map((s) => `<span>00:${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}</span>`).join('');
-  // Timecode que sigue al cabezal (solo una vez, al cargar)
-  const tc = $('tc'), end = 89 * 30 + 29, p2 = (n) => String(n).padStart(2, '0'), fmt = (f) => `00:${p2(Math.floor(f / 1800))}:${p2(Math.floor(f / 30) % 60)}:${p2(f % 30)}`;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { tc.textContent = fmt(end); return; }
-  const sweep = $('sweep');
-  const tick = () => {
-    const box = sweep.parentElement.getBoundingClientRect(), x = sweep.getBoundingClientRect().right - box.left;
-    tc.textContent = fmt(Math.round(end * Math.max(0, Math.min(1, x / box.width))));
-    if (sweep.getAnimations().some((a) => a.playState === 'running' || a.playState === 'pending')) requestAnimationFrame(tick);
-    else tc.textContent = fmt(end);
-  };
-  requestAnimationFrame(tick);
-}
+function closePlayer() { $('plBox').innerHTML = ''; if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+dlg.addEventListener('close', () => { $('plBox').innerHTML = ''; });
+dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('pl')) closePlayer(); });
+$('plClose').addEventListener('click', closePlayer);
 
 document.addEventListener('click', (e) => {
-  const v = e.target.closest('.lite');
-  if (v) {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0';
-    f.title = v.dataset.title;
-    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
-    f.allowFullscreen = true;
-    f.style.cssText = 'width:100%;height:100%;border:0;display:block';
-    v.replaceWith(f);
-    f.focus();
-    return;
-  }
-  const a = e.target.closest('[data-dir]');
-  if (a) { const c = $('works'); c.scrollBy({ left: Number(a.dataset.dir) * (c.clientWidth * 0.8), behavior: 'smooth' }); return; }
+  const v = e.target.closest('[data-yt]');
+  if (v) { openPlayer(v.dataset.yt, v.dataset.ratio === '16/9'); return; }
   const p = e.target.closest('[data-plan]');
   if (p) { typeIdx = Number(p.dataset.plan); $('fType').value = String(typeIdx); }
 });
-$('langBtn').addEventListener('click', () => {
-  lang = lang === 'en' ? 'es' : 'en';
-  try { localStorage.setItem('lang', lang); } catch (e) {}
-  render();
-});
+$('langBtn').addEventListener('click', () => { try { localStorage.setItem('lang', lang === 'en' ? 'es' : 'en'); } catch (e) {} location.reload(); });
 $('fType').addEventListener('change', (e) => { typeIdx = Number(e.target.value); });
+
+/* ---------- booking tabs ---------- */
+const tabs = [$('tab-call'), $('tab-msg')];
+function selectTab(i, focus) {
+  tabs.forEach((tb, k) => { const on = k === i; tb.setAttribute('aria-selected', String(on)); tb.tabIndex = on ? 0 : -1; $(tb.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((tb, i) => {
+  tb.addEventListener('click', () => selectTab(i));
+  tb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(1 - i, true); } });
+});
+document.addEventListener('click', (e) => { if (e.target.closest('[data-plan]')) selectTab(1); });
+
+/* ---------- calendar (Calendly), loaded only when the contact section gets close ---------- */
+const CAL_URL = 'https://calendly.com/wycktreckx/free-call?hide_gdpr_banner=1&hide_landing_page_details=1&background_color=1c1c1f&text_color=f0efea&primary_color=c6f432';
+let calStarted = false;
+function loadCalendar() {
+  if (calStarted) return; calStarted = true;
+  const box = $('cal');
+  const fail = () => { if (!box.classList.contains('ready')) $('calMsg').textContent = t.calFail; };
+  const timer = setTimeout(fail, 9000);
+  const sc = document.createElement('script');
+  sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true;
+  sc.onload = () => {
+    try {
+      window.Calendly.initInlineWidget({ url: CAL_URL, parentElement: box });
+      const ifr = box.querySelector('iframe');
+      if (ifr) { ifr.title = t.tabCall; ifr.addEventListener('load', () => { clearTimeout(timer); box.classList.add('ready'); }); }
+    } catch (err) { fail(); }
+  };
+  sc.onerror = () => { clearTimeout(timer); fail(); };
+  document.head.appendChild(sc);
+}
+if ('IntersectionObserver' in window) {
+  const co = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { loadCalendar(); co.disconnect(); } }, { rootMargin: '900px 0px' });
+  co.observe($('contact'));
+} else loadCalendar();
+
+/* ---------- form ---------- */
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const t = T[lang], form = $('form'), btn = $('sendBtn'), st = $('formStatus');
+  const form = $('form'), btn = $('sendBtn'), st = $('formStatus');
   ['fName', 'fEmail', 'fMsg'].forEach((id) => { $(id).value = $(id).value.trim(); });
   const bad = ['fName', 'fEmail', 'fMsg'].find((id) => !$(id).checkValidity());
-  if (bad) { st.style.color = '#B42318'; st.textContent = t.missing; $(bad).focus(); return; }
+  if (bad) { st.style.color = '#FF8A7A'; st.textContent = t.missing; $(bad).focus(); return; }
   const data = new FormData(form);
   data.set('project_type', t.types[typeIdx]);
-  data.set('_subject', 'Wyck Studio — ' + t.subj + ': ' + t.types[typeIdx]);
+  data.set('_subject', 'Wyck Studio: ' + t.subj + ' (' + t.types[typeIdx] + ')');
   data.set('language', lang);
-  btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = t.sending;
-  st.textContent = '';
+  btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = t.sending; st.textContent = '';
   try {
     const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error('bad status');
-    form.reset(); typeIdx = 0; $('fType').value = '0';
-    st.style.color = 'var(--ink)'; st.textContent = t.sent;
+    if (!res.ok) throw new Error('status');
+    form.reset(); typeIdx = 0;
+    st.style.color = 'var(--lime)'; st.textContent = t.sent;
   } catch (err) {
-    st.style.color = '#B42318'; st.textContent = t.sendErr;
+    st.style.color = '#FF8A7A'; st.textContent = t.sendErr;
   } finally {
     btn.disabled = false; btn.style.opacity = ''; btn.textContent = t.send;
   }
 });
-$('year').textContent = new Date().getFullYear();
-render();
-buildTimeline();
+
+/* ---------- header ---------- */
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY, h = $('hdr');
+  h.classList.toggle('solid', y > 40);
+  h.classList.toggle('away', y > 600 && y > lastY && !dlg.open);
+  lastY = y;
+}, { passive: true });
+
+/* ---------- motion (only when GSAP loaded and motion is allowed) ---------- */
+window.wyckMotion = function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || !window.ScrollTrigger || reduce) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* intro: a timecode runs, the playhead crosses, then the frame cuts in */
+  const late = performance.now() > 900;
+  const intro = document.createElement('div');
+  intro.setAttribute('aria-hidden', 'true');
+  intro.style.cssText = 'position:fixed;inset:0;z-index:70;background:#0C0C0E;display:grid;place-items:center;pointer-events:none';
+  intro.innerHTML = '<div style="width:min(560px,80vw)"><div id="itc" style="font:600 15px/1 Archivo,system-ui;color:#C6F432;font-variant-numeric:tabular-nums;margin-bottom:14px">00:00:00:00</div><div style="height:1px;background:#2E2E33;position:relative"><i id="iph" style="position:absolute;left:0;top:-10px;width:2px;height:21px;background:#C6F432"></i></div></div>';
+  if (!late) document.body.appendChild(intro);
+  const tc = { f: 0 }, fmt = (f) => `00:00:${String(Math.floor(f / 30)).padStart(2, '0')}:${String(Math.floor(f) % 30).padStart(2, '0')}`;
+  const lines = gsap.utils.toArray('.hero h1 .ln > span');
+  if (!late) {
+  gsap.set(lines, { yPercent: 110 });
+  gsap.set(['.hero-sub', '.tc-line', '.sheet'], { autoAlpha: 0, y: 24 });
+  gsap.timeline()
+    .to(tc, { f: 89, duration: 0.9, ease: 'power1.inOut', onUpdate: () => { $('itc').textContent = fmt(tc.f); } }, 0)
+    .to('#iph', { left: '100%', duration: 0.9, ease: 'power1.inOut' }, 0)
+    .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'power3.inOut' }, 1.0)
+    .add(() => intro.remove())
+    .to(lines, { yPercent: 0, duration: 1, stagger: 0.09, ease: 'power4.out' }, 1.25)
+    .to(['.hero-sub', '.tc-line', '.sheet'], { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 1.55);
+  }
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    /* figures band: pinned, one figure at a time, counted by the scroll */
+    const figs = $('figs'); figs.classList.add('pinned');
+    const items = gsap.utils.toArray('.fig'), bars = gsap.utils.toArray('#figDots span');
+    gsap.set(items.slice(1), { autoAlpha: 0, yPercent: 14 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: figs, start: 'top top', end: '+=' + items.length * 90 + '%', pin: true, scrub: 0.6 } });
+    items.forEach((it, i) => {
+      const num = it.querySelector('b'), n = Number(num.dataset.n), s = num.dataset.s, o = { v: Math.round(n * 0.4) };
+      if (i > 0) tl.to(it, { autoAlpha: 1, yPercent: 0, duration: 0.2 }, i);
+      if (i > 0) tl.fromTo(o, { v: Math.round(n * 0.4) }, { v: n, duration: 0.55, ease: 'power2.out', onUpdate: () => { num.textContent = Math.round(o.v) + s; } }, i);
+      tl.to(bars[i], { scaleX: 1, duration: 1, ease: 'none' }, i);
+      if (i < items.length - 1) tl.to(it, { autoAlpha: 0, yPercent: -14, duration: 0.2 }, i + 0.8);
+    });
+
+    /* process: the reel moves sideways while the section holds */
+    const proc = $('process'); proc.classList.add('pinned');
+    const reel = $('reel');
+    const dist = () => reel.scrollWidth - window.innerWidth;
+    gsap.to(reel, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: proc, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.5, invalidateOnRefresh: true, onUpdate: (st) => gsap.set('#ph', { scaleX: st.progress }) } });
+
+    /* long-form screen opens up as it enters */
+    gsap.fromTo('#screen', { clipPath: 'inset(8% 10% 8% 10% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: '#screen', start: 'top 90%', end: 'top 35%', scrub: true } });
+
+    /* featured work: the three levels arrive in order */
+    gsap.from(['.feat-a', '.feat-meta', '.feat-b > div'], { y: 60, autoAlpha: 0, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '#feat', start: 'top 80%' } });
+
+    /* footer wordmark rises */
+    gsap.from('.mark', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    return () => { figs.classList.remove('pinned'); proc.classList.remove('pinned'); };
+  });
+
+  /* pointer-only details: a cursor label over reels, a preview that follows the index, magnetic buttons */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const cur = $('cursor'), cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    const pv = $('preview'), px = gsap.quickTo(pv, 'x', { duration: 0.5, ease: 'power3' }), py = gsap.quickTo(pv, 'y', { duration: 0.5, ease: 'power3' });
+    window.addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); px(e.clientX + 140); py(e.clientY); });
+    const lens = makeLens($('previewGL'));
+    document.addEventListener('pointerover', (e) => {
+      cur.classList.toggle('on', !!e.target.closest('[data-cursor]'));
+      const r = e.target.closest('.row');
+      if (r) { $('previewImg').src = r.dataset.thumb; pv.classList.add('on'); if (lens) lens.show(r.dataset.thumb); } else pv.classList.remove('on');
+    });
+    document.querySelectorAll('.feat-a .frame, .feat-b .frame').forEach((f) => {
+      if (f.querySelector('video')) return;
+      const c = document.createElement('canvas'); c.className = 'fx'; c.setAttribute('aria-hidden', 'true');
+      f.insertBefore(c, f.querySelector('button'));
+      const l = makeLens(c, true); if (!l) { c.remove(); return; }
+      l.show(f.querySelector('img').currentSrc || f.querySelector('img').src);
+      f.addEventListener('pointerenter', () => l.hover(1));
+      f.addEventListener('pointerleave', () => l.hover(0));
+      f.addEventListener('pointermove', (e) => { const b = f.getBoundingClientRect(); l.point((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); });
+    });
+    document.querySelectorAll('.mag').forEach((m) => {
+      const mx = gsap.quickTo(m, 'x', { duration: 0.4, ease: 'power3' }), my = gsap.quickTo(m, 'y', { duration: 0.4, ease: 'power3' });
+      m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.25); my((e.clientY - r.top - r.height / 2) * 0.35); });
+      m.addEventListener('pointerleave', () => { mx(0); my(0); });
+    });
+  }
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+};
+
+/* ---------- WebGL lens: liquid cut + colour split between stills, bulge under the pointer ---------- */
+const texCache = new Map();
+function loadImg(url) {
+  if (!texCache.has(url)) texCache.set(url, new Promise((ok, no) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = no; im.src = url; }));
+  return texCache.get(url);
+}
+function makeLens(canvas, still) {
+  let gl;
+  try { gl = canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
+  if (!gl) return null;
+  const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision mediump float;varying vec2 v;
+uniform sampler2D t0,t1;uniform float prog,time,hov;uniform vec2 vel,mouse,s0,s1;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+vec3 tap(sampler2D t,vec2 uv,vec2 s,vec2 o){vec2 u=(uv-.5)*s+.5;return vec3(texture2D(t,u+o).r,texture2D(t,u).g,texture2D(t,u-o).b);}
+void main(){
+  vec2 uv=vec2(v.x,1.-v.y);
+  float sp=length(vel);
+  uv.x+=sin(uv.y*9.+time*2.)*sp*.02;
+  vec2 d=uv-mouse;float r=length(d);
+  float b=hov*smoothstep(.5,0.,r);
+  uv-=d*b*.22;
+  float nz=n(uv*vec2(3.,5.)+time*.12);
+  float pr=prog;
+  float m=smoothstep(0.,1.,pr*1.7-nz*.7);
+  vec2 o=vel*.02+vec2(.018,0.)*sin(pr*3.14159)+d*b*.08;
+  vec3 c0=tap(t0,uv+vec2((nz-.5)*m*.45,0.),s0,o);
+  vec3 c1=tap(t1,uv-vec2((nz-.5)*(1.-m)*.45,0.),s1,o);
+  gl_FragColor=vec4(mix(c0,c1,m),1.);
+}`;
+  const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+  const pg = gl.createProgram(); gl.attachShader(pg, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pg);
+  if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return null;
+  gl.useProgram(pg);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(pg, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['t0', 't1', 'prog', 'time', 'hov', 'vel', 'mouse', 's0', 's1'].forEach((k) => { U[k] = gl.getUniformLocation(pg, k); });
+  const tex = [gl.createTexture(), gl.createTexture()];
+  tex.forEach((tx, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx); ['TEXTURE_WRAP_S', 'TEXTURE_WRAP_T'].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, gl[w], gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); });
+  gl.uniform1i(U.t0, 0); gl.uniform1i(U.t1, 1);
+  const st = { prog: 0, hov: 0, mx: 0.5, my: 0.5, vx: 0, vy: 0, a: [1, 1], b: [1, 1], img: [null, null], cur: null, run: false, lastX: 0, lastY: 0, dead: false };
+  const fit = () => { const r = canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, canvas.width, canvas.height); };
+  const scale = (im) => { const ca = canvas.width / canvas.height, ia = im.width / im.height; return ia > ca ? [ca / ia, 1] : [1, ia / ca]; };
+  const upload = (i, im) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); st.img[i] = im; };
+  const t0 = performance.now();
+  function frame() {
+    if (st.dead) return;
+    fit();
+    st.vx *= 0.9; st.vy *= 0.9;
+    if (st.img[0]) {
+      const s0 = scale(st.img[0]), s1 = scale(st.img[1] || st.img[0]);
+      gl.uniform1f(U.prog, st.prog); gl.uniform1f(U.time, (performance.now() - t0) / 1000); gl.uniform1f(U.hov, st.hov);
+      gl.uniform2f(U.vel, st.vx, st.vy); gl.uniform2f(U.mouse, st.mx, st.my); gl.uniform2f(U.s0, s0[0], s0[1]); gl.uniform2f(U.s1, s1[0], s1[1]);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    const busy = st.prog > 0 || st.hov > 0.001 || Math.abs(st.vx) + Math.abs(st.vy) > 0.001 || (!still && canvas.parentElement.classList.contains('on'));
+    if (busy) requestAnimationFrame(frame); else st.run = false;
+  }
+  const wake = () => { if (!st.run && !st.dead) { st.run = true; requestAnimationFrame(frame); } };
+  const fail = () => { st.dead = true; canvas.remove(); };
+  if (!still) window.addEventListener('pointermove', (e) => { const dx = e.clientX - st.lastX, dy = e.clientY - st.lastY; st.lastX = e.clientX; st.lastY = e.clientY; st.vx = gsap.utils.clamp(-1, 1, st.vx * 0.6 + dx / 90); st.vy = gsap.utils.clamp(-1, 1, st.vy * 0.6 + dy / 90); if (canvas.parentElement && canvas.parentElement.classList.contains('on')) wake(); });
+  return {
+    show(url) {
+      if (st.dead || url === st.cur) return; st.cur = url;
+      loadImg(url).then((im) => {
+        if (st.dead || st.cur !== url) return;
+        try {
+          fit();
+          if (!st.img[0]) { upload(0, im); upload(1, im); canvas.classList.add('ready'); wake(); return; }
+          if (st.prog > 0) { upload(0, st.img[1]); }
+          gsap.killTweensOf(st); st.prog = 0; upload(1, im);
+          gsap.to(st, { prog: 1, duration: 0.75, ease: 'power2.inOut', onUpdate: wake, onComplete: () => { upload(0, im); st.prog = 0; wake(); } });
+          wake();
+        } catch (e) { fail(); }
+      }).catch(fail);
+    },
+    hover(v) { gsap.to(st, { hov: v, duration: v ? 0.5 : 0.7, ease: 'power3.out', onUpdate: wake }); },
+    point(x, y) { const dx = x - st.mx, dy = y - st.my; st.mx = x; st.my = y; st.vx = gsap.utils.clamp(-0.6, 0.6, st.vx + dx * 2); st.vy = gsap.utils.clamp(-0.6, 0.6, st.vy + dy * 2); wake(); }
+  };
+}
+}
 </script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
+
+
+
 
 
 </body></html>

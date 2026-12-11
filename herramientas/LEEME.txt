@@ -1,0 +1,24 @@
+HERRAMIENTAS DEL PORTFOLIO (Windows)
+
+Estos scripts guardan tus miniaturas y clips dentro del sitio. La página los detecta sola:
+cuando un video tiene miniatura o clip en la carpeta media, lo usa en lugar de la imagen de YouTube.
+
+1) MINIATURAS (hazlo primero, tarda segundos)
+   Doble clic en bajar-miniaturas.bat.
+   Descarga las miniaturas de los videos listados en ids.txt a media\thumbs.
+   Así el efecto WebGL funciona siempre y el sitio no depende de YouTube para las imágenes.
+
+2) CLIPS EN MOVIMIENTO
+   a. Instala ffmpeg una sola vez. Abre PowerShell y escribe:  winget install --id Gyan.FFmpeg
+   b. Exporta de 5 a 10 segundos de cada short, el momento más visual (motion, transiciones,
+      subtítulos). Sin importar resolución ni formato.
+   c. Nombra cada archivo con el ID del video, por ejemplo ZGkUtupPINY.mp4.
+      Los IDs y sus títulos están en ids.txt.
+   d. Ponlos en la carpeta entrada y haz doble clic en preparar-clips.bat.
+   Salen en media\clips: sin audio, 8 segundos, alrededor de 1 a 3 MB cada uno.
+
+3) PUBLICAR
+   Sube la carpeta media a la rama en GitHub (con GitHub Desktop o pidiéndoselo a Claude).
+
+Para agregar o cambiar videos del portfolio, edita ids.txt y la lista SHORTS en index.html.
+La carpeta entrada no se sube a GitHub (está en .gitignore).

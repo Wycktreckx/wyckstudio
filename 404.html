@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Wyck Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/wyckstudio/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141416;--line:#2E2E33;--ink:#F0EFEA;--muted:#A0A0A8;--dim:#8E8E97;--lime:#C6F432;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:var(--bg);color:var(--ink);font:17px/1.55 'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.2vw,48px)}
+header .wrap{display:flex;align-items:center;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;letter-spacing:.08em;font-size:18px}
+main{display:grid;align-content:center;padding:40px 0}
+.tc{display:flex;align-items:center;gap:16px;color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums;max-width:720px}
+.tc i{flex:1;height:1px;background:var(--line);position:relative}
+.tc i::after{content:'';position:absolute;right:0;top:-10px;width:2px;height:21px;background:var(--lime)}
+h1{margin:28px 0 0;font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;font-size:clamp(64px,12vw,200px)}
+p{margin:24px 0 0;font-size:20px;color:var(--muted);max-width:36ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:650;text-decoration:none;border:1px solid var(--ink)}
+.btn-main{background:var(--ink);color:#111}
+.btn-main:hover{background:var(--lime);border-color:var(--lime)}
+.btn-line{border-color:rgba(240,239,234,.3)}
+.btn-line:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+footer .wrap{padding-top:24px;padding-bottom:24px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/wyckstudio/" translate="no">
+<svg width="30" height="30" viewBox="0 0 72 72" aria-hidden="true"><path d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#F0EFEA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="44" y1="10" x2="44" y2="64" stroke="#F0EFEA" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="10" r="6" fill="#C6F432"/></svg>WYCK STUDIO</a></div></header>
+<main><div class="wrap">
+  <div class="tc" aria-hidden="true"><span>00:00:00:00</span><i></i><span>END OF SEQUENCE</span></div>
+  <h1 id="t">This frame was cut.</h1>
+  <p id="d">The page you are looking for does not exist or has moved. The work is still on the home page.</p>
+  <div class="btns">
+    <a class="btn btn-main" href="/wyckstudio/" id="b1">Go to the home page</a>
+    <a class="btn btn-line" href="/wyckstudio/#contact" id="b2">Get a quote</a>
+  </div>
+</div></main>
+<footer><div class="wrap">© Wyck Studio</div></footer>
+<script>
+{
+  let es = false;
+  try { const s = localStorage.getItem('lang'); es = s ? s === 'es' : (navigator.language || '').toLowerCase().startsWith('es'); } catch (e) {}
+  if (es) {
+    document.documentElement.lang = 'es';
+    document.title = 'Página no encontrada · Wyck Studio';
+    document.getElementById('t').textContent = 'Este cuadro se cortó.';
+    document.getElementById('d').textContent = 'La página que buscas no existe o cambió de lugar. El trabajo sigue en la página principal.';
+    document.getElementById('b1').textContent = 'Ir a la página principal';
+    document.getElementById('b2').textContent = 'Cotiza tu video';
+  }
+}
+</script>
+</body>
+</html>
