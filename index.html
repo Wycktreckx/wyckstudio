@@ -704,7 +704,7 @@ $('fType').addEventListener('change', (e) => { typeIdx = Number(e.target.value);
 
 /* ---------- sound design: synthesized with Web Audio; starts off on every visit ---------- */
 const SFX = (() => {
-  let ac = null, out = null, noise = null, on = false; const last = {};
+  let ac = null, out = null, noise = null, on = false, clicks = null, lastClick = -1; const last = {};
   function boot() {
     if (ac) return true;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
@@ -712,6 +712,8 @@ const SFX = (() => {
     const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
     out = ac.createGain(); out.gain.value = 0.32; out.connect(comp); comp.connect(ac.destination);
     noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    /* twelve ratchet clicks cut from a stopwatch being wound, one every 60 ms in the file */
+    fetch('media/sfx/winding-clicks.wav').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then((buf) => { clicks = buf; }).catch(() => {});
     return true;
   }
   const env = (g, t, a, peak, r) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + r); };
@@ -736,6 +738,23 @@ const SFX = (() => {
       env(g, t, 0.002, 0.22, 0.05); chain([o, g, out]); o.start(t); o.stop(t + 0.08);
     },
     hello(t) { S.tick(t, 880); S.tick(t + 0.09, 1320); },
+    wind(t) {                /* winding the stopwatch: one real ratchet click, never the same one twice in a row */
+      if (!clicks) return S.clock(t, Math.random() < 0.5);
+      let i; do { i = Math.floor(Math.random() * 12); } while (i === lastClick); lastClick = i;
+      const src = ac.createBufferSource(), g = ac.createGain();
+      src.buffer = clicks; src.playbackRate.value = 0.94 + Math.random() * 0.14; g.gain.value = 0.5;
+      chain([src, g, out]); src.start(t, i * 0.06, 0.05);
+    },
+    bubbleIn(t) {             /* a bubble forming: a quick upward bloop */
+      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(); o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1800;
+      o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(780, t + 0.07);
+      env(g, t, 0.006, 0.32, 0.09); chain([o, lp, g, out]); o.start(t); o.stop(t + 0.12);
+    },
+    bubbleOut(t) {            /* the bubble letting go: the same bloop falling */
+      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(); o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1500;
+      o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(240, t + 0.08);
+      env(g, t, 0.006, 0.22, 0.09); chain([o, lp, g, out]); o.start(t); o.stop(t + 0.12);
+    },
     clock(t, tock) {          /* a watch hand stepping: dry metal click with a tiny ring, alternating tick and tock */
       const n = noiseSrc(), bp = ac.createBiquadFilter(), g = ac.createGain();
       bp.type = 'bandpass'; bp.frequency.value = tock ? 3200 : 4200; bp.Q.value = 6;
@@ -747,7 +766,7 @@ const SFX = (() => {
   function play(name, ...args) {
     if (!on || !boot()) return;
     if (ac.state === 'suspended') ac.resume();
-    const gap = name === 'clock' ? 45 : 90;
+    const gap = name === 'wind' ? 28 : name === 'clock' ? 45 : 90;
     const now = performance.now(); if (now - (last[name] || 0) < gap) return; last[name] = now;
     try { S[name](ac.currentTime + 0.01, ...args); } catch (e) {}
   }
@@ -921,7 +940,7 @@ window.wyckMotion = function () {
     document.addEventListener('pointerover', (e) => {
       cur.classList.toggle('on', !!e.target.closest('[data-cursor]'));
       const r = e.target.closest('.row');
-      if (r) { if (pv._cur !== r.dataset.thumb) { pv._cur = r.dataset.thumb; window.wyckSfx('whoosh'); } $('previewImg').src = r.dataset.thumb; pv.classList.add('on'); if (lens) lens.show(r.dataset.thumb); } else { pv.classList.remove('on'); pv._cur = null; }
+      if (r) { if (pv._cur !== r.dataset.thumb) { pv._cur = r.dataset.thumb; pv._tock = !pv._tock; window.wyckSfx('clock', pv._tock); } $('previewImg').src = r.dataset.thumb; pv.classList.add('on'); if (lens) lens.show(r.dataset.thumb); } else { pv.classList.remove('on'); pv._cur = null; }
     });
     document.querySelectorAll('.feat-a .frame, .feat-b .frame').forEach((f) => {
       if (f.querySelector('video')) return;
@@ -938,12 +957,12 @@ window.wyckMotion = function () {
     const scrub = document.createElement('div'); scrub.className = 'scrub'; scrub.setAttribute('aria-hidden', 'true'); scrub.innerHTML = '<span>00:00:00:00</span>';
     sheet.appendChild(scrub);
     const colAnims = () => [...sheet.querySelectorAll('.col')].map((c) => ({ c, a: c.getAnimations()[0] })).filter((x) => x.a);
-    let vel = 0, lastY = null, raf = 0, travel = 0, tock = false;
+    let vel = 0, lastY = null, raf = 0, travel = 0;
     const tcOf = (ms) => { const f = Math.floor(ms / (1000 / 30)); const sec = Math.floor(f / 30); return `00:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`; };
     function step() {
       const move = vel * 0.28; vel *= 0.86;
       travel += Math.abs(move);
-      if (travel > 26) { travel = 0; tock = !tock; window.wyckSfx('clock', tock); }
+      if (travel > 16) { travel = 0; window.wyckSfx('wind'); }
       colAnims().forEach(({ c, a }) => {
         const dur = a.effect.getTiming().duration, half = c.scrollHeight / 2 || 1;
         const k = 2.4 * dur / half;
@@ -961,6 +980,10 @@ window.wyckMotion = function () {
       if (lastY !== null) vel += e.clientY - lastY;
       lastY = e.clientY;
       if (!raf) raf = requestAnimationFrame(step);
+    });
+    document.querySelectorAll('.feat-a .frame, .feat-b .frame').forEach((f) => {
+      f.addEventListener('pointerenter', () => window.wyckSfx('bubbleIn'));
+      f.addEventListener('pointerleave', () => window.wyckSfx('bubbleOut'));
     });
     document.querySelectorAll('.mag').forEach((m) => {
       const mx = gsap.quickTo(m, 'x', { duration: 0.4, ease: 'power3' }), my = gsap.quickTo(m, 'y', { duration: 0.4, ease: 'power3' });
@@ -1058,6 +1081,7 @@ void main(){
 <script defer="" src="vendor/gsap.min.js"></script>
 <script defer="" src="vendor/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
