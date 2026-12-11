@@ -752,20 +752,35 @@ const SFX = (() => {
       hp.type = 'highpass'; hp.frequency.value = 1600; g.gain.value = 0.2;
       chain([src, hp, g, out]); src.start(t, i * 0.06, 0.028);
     },
-    bubbleIn(t) {             /* a bubble forming in a cave: a low upward bloop that rings out */
-      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(), wet = ac.createGain();
-      o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1100;
-      o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(470, t + 0.08);
-      env(g, t, 0.008, 0.34, 0.1); wet.gain.value = 0.55;
-      chain([o, lp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.14);
+    dive(t) {                 /* going under: the world goes muffled, a low gulp, then a few small bubbles rising past */
+      const n = noiseSrc(), lp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
+      lp.type = 'lowpass'; lp.Q.value = 4;
+      lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(260, t + 0.22);
+      env(g, t, 0.012, 0.3, 0.3); wet.gain.value = 0.5;
+      chain([n, lp, g, out]); g.connect(wet); wet.connect(cave); n.start(t); n.stop(t + 0.36);
+      const o = ac.createOscillator(), go = ac.createGain(), lo = ac.createBiquadFilter(); o.type = 'sine'; lo.type = 'lowpass'; lo.frequency.value = 700;
+      o.frequency.setValueAtTime(240, t + 0.02); o.frequency.exponentialRampToValueAtTime(90, t + 0.2);
+      env(go, t + 0.02, 0.01, 0.3, 0.2); chain([o, lo, go, out]); go.connect(wet); o.start(t + 0.02); o.stop(t + 0.28);
+      [0.12, 0.2, 0.27, 0.36].forEach((d, k) => {   /* small bubbles, muffled, each a little higher */
+        const b = ac.createOscillator(), gb = ac.createGain(), lb = ac.createBiquadFilter(); b.type = 'sine'; lb.type = 'lowpass'; lb.frequency.value = 900;
+        const f0 = 300 + k * 70 + Math.random() * 60, tt = t + d + Math.random() * 0.02;
+        b.frequency.setValueAtTime(f0, tt); b.frequency.exponentialRampToValueAtTime(f0 * 1.9, tt + 0.035);
+        env(gb, tt, 0.004, 0.16 - k * 0.025, 0.04); chain([b, lb, gb, out]); gb.connect(wet); b.start(tt); b.stop(tt + 0.06);
+      });
     },
-    bubbleOut(t) {            /* the bubble letting go: hollow, like a pop inside an empty tube, echoing away */
-      const o = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
-      o.type = 'triangle'; bp.type = 'bandpass'; bp.Q.value = 7;
-      o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.11);
-      bp.frequency.setValueAtTime(460, t); bp.frequency.exponentialRampToValueAtTime(170, t + 0.11);
-      env(g, t, 0.006, 0.6, 0.12); wet.gain.value = 0.7;
-      chain([o, bp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.16);
+    surface(t) {              /* coming up: the muffle lifts, a bright breath of air, a couple of drips */
+      const n = noiseSrc(), lp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
+      lp.type = 'lowpass'; lp.Q.value = 2;
+      lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(5200, t + 0.16);
+      env(g, t, 0.1, 0.42, 0.14); wet.gain.value = 0.4;
+      chain([n, lp, g, out]); g.connect(wet); wet.connect(cave); n.start(t); n.stop(t + 0.3);
+      const sp = noiseSrc(), hp = ac.createBiquadFilter(), gs = ac.createGain(); hp.type = 'highpass'; hp.frequency.value = 3200;
+      env(gs, t + 0.13, 0.004, 0.22, 0.07); chain([sp, hp, gs, out]); sp.start(t + 0.13); sp.stop(t + 0.24);
+      [0.2, 0.33].forEach((d, k) => {   /* drips falling back in the water */
+        const b = ac.createOscillator(), gb = ac.createGain(), tt = t + d + Math.random() * 0.03, f0 = 900 + k * 260 + Math.random() * 120; b.type = 'sine';
+        b.frequency.setValueAtTime(f0 * 0.55, tt); b.frequency.exponentialRampToValueAtTime(f0, tt + 0.03);
+        env(gb, tt, 0.003, 0.2 - k * 0.06, 0.05); chain([b, gb, out]); gb.connect(wet); b.start(tt); b.stop(tt + 0.08);
+      });
     },
     clock(t, tock) {          /* a watch hand stepping: dry metal click with a tiny ring, alternating tick and tock */
       const n = noiseSrc(), bp = ac.createBiquadFilter(), g = ac.createGain();
@@ -820,14 +835,14 @@ function loadCalendar() {
   const timer = setTimeout(fail, 20000);
   /* Calendly tells the page when the booking page has actually drawn */
   window.addEventListener('message', (e) => {
-    if (typeof e.origin === 'string' && /(^|\.)calendly\.com$/.test(new URL(e.origin).hostname) && e.data && typeof e.data.event === 'string' && /^calendly\.(profile_page_viewed|event_type_viewed|date_and_time_selected)/.test(e.data.event)) ready();
+    if (typeof e.origin === 'string' && /(^|\.)calendly\.com$/.test(new URL(e.origin).hostname) && e.data && typeof e.data.event === 'string' && /^calendly\.(profile_page_viewed|event_type_viewed|date_and_time_selected|page_height)/.test(e.data.event)) ready();
   });
   const sc = document.createElement('script');
   sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true;
   sc.onload = () => {
     try {
       /* catch the iframe whenever Calendly adds it, now or a moment later */
-      const hook = (ifr) => { if (ifr.dataset.hooked) return; ifr.dataset.hooked = '1'; ifr.title = t.tabCall; ifr.addEventListener('load', () => setTimeout(ready, 4000)); };
+      const hook = (ifr) => { if (ifr.dataset.hooked) return; ifr.dataset.hooked = '1'; ifr.title = t.tabCall; ifr.addEventListener('load', () => setTimeout(ready, 9000)); };
       new MutationObserver(() => { const f = box.querySelector('iframe'); if (f) hook(f); }).observe(box, { childList: true, subtree: true });
       window.Calendly.initInlineWidget({ url: CAL_URL, parentElement: box });
       const now = box.querySelector('iframe'); if (now) hook(now);
@@ -837,10 +852,15 @@ function loadCalendar() {
   document.head.appendChild(sc);
 }
 /* start when the visitor reaches the rates, or a few seconds after the page settles, whichever comes first */
+/* an IntersectionObserver alone can miss a section that a fast scroll or a jump link flies past, so a cheap scroll check backs it up */
+const calNear = () => { if (calStarted) return; const r = $('rates').getBoundingClientRect(); if (r.top < innerHeight * 2.5) { loadCalendar(); removeEventListener('scroll', calNear); } };
+addEventListener('scroll', calNear, { passive: true });
+document.querySelectorAll('a[href="#contact"], a[href="#rates"], [data-plan]').forEach((a) => a.addEventListener('click', () => loadCalendar()));
 if ('IntersectionObserver' in window) {
-  const co = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { loadCalendar(); co.disconnect(); } }, { rootMargin: '600px 0px' });
-  co.observe($('rates'));
+  const co = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { loadCalendar(); co.disconnect(); } }, { rootMargin: '900px 0px' });
+  ['process', 'rates', 'faq', 'contact'].forEach((id) => $(id) && co.observe($(id)));
 } else loadCalendar();
+calNear();
 window.addEventListener('load', () => { const go = () => loadCalendar(); if ('requestIdleCallback' in window) setTimeout(() => requestIdleCallback(go, { timeout: 4000 }), 3000); else setTimeout(go, 5000); });
 
 /* ---------- form ---------- */
@@ -994,8 +1014,8 @@ window.wyckMotion = function () {
       if (!raf) raf = requestAnimationFrame(step);
     });
     document.querySelectorAll('.feat-a .frame, .feat-b .frame').forEach((f) => {
-      f.addEventListener('pointerenter', () => window.wyckSfx('bubbleIn'));
-      f.addEventListener('pointerleave', () => window.wyckSfx('bubbleOut'));
+      f.addEventListener('pointerenter', () => window.wyckSfx('dive'));
+      f.addEventListener('pointerleave', () => window.wyckSfx('surface'));
     });
     document.querySelectorAll('.mag').forEach((m) => {
       const mx = gsap.quickTo(m, 'x', { duration: 0.4, ease: 'power3' }), my = gsap.quickTo(m, 'y', { duration: 0.4, ease: 'power3' });
@@ -1093,6 +1113,7 @@ void main(){
 <script defer="" src="vendor/gsap.min.js"></script>
 <script defer="" src="vendor/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
