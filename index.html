@@ -852,25 +852,31 @@ window.wyckMotion = function () {
   if (!window.gsap || !window.ScrollTrigger || reduce) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* intro: a timecode runs, the playhead crosses, then the frame cuts in */
+  /* intro: the logo draws itself (the W, then the playhead drops and its lime dot lands), then the frame cuts in */
   const late = performance.now() > 900;
   const intro = document.createElement('div');
   intro.setAttribute('aria-hidden', 'true');
   intro.style.cssText = 'position:fixed;inset:0;z-index:70;background:#0C0C0E;display:grid;place-items:center;pointer-events:none';
-  intro.innerHTML = '<div style="width:min(560px,80vw)"><div id="itc" style="font:600 15px/1 Archivo,system-ui;color:#C6F432;font-variant-numeric:tabular-nums;margin-bottom:14px">00:00:00:00</div><div style="height:1px;background:#2E2E33;position:relative"><i id="iph" style="position:absolute;left:0;top:-10px;width:2px;height:21px;background:#C6F432"></i></div></div>';
+  intro.innerHTML = '<div style="display:grid;justify-items:center;gap:22px"><svg viewBox="0 0 72 72" width="132" height="132" style="overflow:visible"><path id="iW" d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#F0EFEA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line id="iL" x1="44" y1="10" x2="44" y2="64" stroke="#F0EFEA" stroke-width="4" stroke-linecap="round"/><circle id="iD" cx="44" cy="10" r="6" fill="#C6F432"/></svg><div id="iT" style="font:750 15px/1 Archivo,system-ui;letter-spacing:.42em;color:#F0EFEA;padding-left:.42em">WYCK STUDIO</div></div>';
   if (!late) document.body.appendChild(intro);
-  const tc = { f: 0 }, fmt = (f) => `00:00:${String(Math.floor(f / 30)).padStart(2, '0')}:${String(Math.floor(f) % 30).padStart(2, '0')}`;
   const lines = gsap.utils.toArray('.hero h1 .ln > span');
   if (!late) {
+  const W = intro.querySelector('#iW'), L = intro.querySelector('#iL'), wl = W.getTotalLength();
+  gsap.set(W, { strokeDasharray: wl, strokeDashoffset: wl });
+  gsap.set(L, { strokeDasharray: 54, strokeDashoffset: 54 });
+  gsap.set('#iD', { scale: 0, transformOrigin: '50% 50%' });
+  gsap.set('#iT', { autoAlpha: 0, y: 8 });
   gsap.set(lines, { yPercent: 110 });
   gsap.set(['.hero-sub', '.tc-line', '.sheet'], { autoAlpha: 0, y: 24 });
   gsap.timeline()
-    .to(tc, { f: 89, duration: 0.9, ease: 'power1.inOut', onUpdate: () => { $('itc').textContent = fmt(tc.f); } }, 0)
-    .to('#iph', { left: '100%', duration: 0.9, ease: 'power1.inOut' }, 0)
-    .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'power3.inOut' }, 1.0)
+    .to(W, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.05)
+    .to(L, { strokeDashoffset: 0, duration: 0.35, ease: 'power3.in' }, 0.55)
+    .to('#iD', { scale: 1, duration: 0.45, ease: 'back.out(3)' }, 0.85)
+    .to('#iT', { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.8)
+    .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'power3.inOut' }, 1.45)
     .add(() => intro.remove())
-    .to(lines, { yPercent: 0, duration: 1, stagger: 0.09, ease: 'power4.out' }, 1.25)
-    .to(['.hero-sub', '.tc-line', '.sheet'], { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 1.55);
+    .to(lines, { yPercent: 0, duration: 1, stagger: 0.09, ease: 'power4.out' }, 1.7)
+    .to(['.hero-sub', '.tc-line', '.sheet'], { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 2.0);
   }
 
   const mm = gsap.matchMedia();
@@ -1051,6 +1057,7 @@ void main(){
 <script defer="" src="vendor/gsap.min.js"></script>
 <script defer="" src="vendor/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
