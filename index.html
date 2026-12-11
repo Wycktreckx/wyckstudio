@@ -22,6 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://assets.calendly.com">
+<link rel="preconnect" href="https://calendly.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap" rel="stylesheet">
 <style>
 /* Hierarchy, top to bottom: XXL display (headline, the big figure), XL section titles, L featured figures, M item titles, body, small meta.
@@ -176,7 +178,7 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .feat-a{grid-column:1/6}
 .feat-a .frame{border-radius:16px}
 .feat-meta{grid-column:6/9;padding-bottom:8px}
-.feat-meta .big{font-stretch:62%;font-weight:800;font-size:clamp(72px,8vw,132px);line-height:.85;font-variant-numeric:tabular-nums}
+.feat-meta .big{font-stretch:62%;font-weight:800;font-size:clamp(44px,5.4vw,80px);line-height:.85;font-variant-numeric:tabular-nums}
 .feat-meta .big small{display:block;font-stretch:100%;font-size:15px;font-weight:500;color:var(--muted);margin-top:12px}
 .feat-meta h3{font-size:24px;line-height:1.25;font-weight:600;margin-top:28px;max-width:18ch}
 .tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;color:var(--muted);font-size:14px}
@@ -258,8 +260,8 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .proc-head{padding:0 var(--pad);max-width:1440px;margin:0 auto;width:100%}
 .reel{display:flex;gap:24px;padding:0 var(--pad);align-items:stretch;margin-top:48px;will-change:transform}
 .panel{flex:0 0 min(64vw,820px);max-height:520px;align-self:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 40px;align-content:space-between}
-.panel .n{font-stretch:62%;font-weight:800;font-size:clamp(96px,11vw,180px);line-height:.8;color:var(--lime)}
-.panel h3{font-size:clamp(28px,2.8vw,42px);font-weight:650;line-height:1.1}
+.panel .n{font-stretch:62%;font-weight:800;font-size:clamp(44px,5.6vw,84px);line-height:.8;color:var(--lime)}
+.panel h3{font-size:clamp(24px,2.2vw,32px);font-weight:650;line-height:1.1}
 .panel p{grid-column:1/-1;color:var(--muted);font-size:18px;max-width:52ch}
 .panel .when{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
 .proc-track{padding:0 var(--pad);max-width:1440px;margin:0 auto;width:100%}
@@ -269,7 +271,7 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .proc:not(.pinned) .reel{flex-direction:column}
 .proc:not(.pinned) .panel{flex:none;align-self:stretch;max-height:none}
 .proc:not(.pinned) .proc-track{display:none}
-@media (max-width:700px){.panel{padding:26px;grid-template-columns:1fr}.panel .n{font-size:88px}}
+@media (max-width:700px){.panel{padding:26px;grid-template-columns:1fr}.panel .n{font-size:44px}}
 </style>
 <section class="proc" id="process" aria-labelledby="process-h">
   <div class="proc-in">
@@ -288,8 +290,8 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .lead-plan{background:var(--ink);color:#141416;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:22px}
 .lead-plan .tag{font-size:14px;font-weight:650;display:flex;align-items:center;gap:8px}
 .lead-plan .tag::before{content:'';width:8px;height:8px;border-radius:50%;background:#6E8F00}
-.lead-plan h3{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(48px,4.6vw,76px);line-height:.9}
-.lead-plan .price{font-stretch:62%;font-weight:800;font-size:clamp(88px,9vw,148px);line-height:.8;font-variant-numeric:tabular-nums}
+.lead-plan h3{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(30px,3vw,46px);line-height:.9}
+.lead-plan .price{font-stretch:62%;font-weight:800;font-size:clamp(44px,5.6vw,84px);line-height:.8;font-variant-numeric:tabular-nums}
 .lead-plan .price small{font-stretch:100%;font-size:16px;font-weight:500;margin-left:10px;color:#56565C}
 .lead-plan ul{list-style:none;padding:0;display:grid;gap:10px;font-size:17px}
 .lead-plan li{display:flex;gap:12px}
@@ -353,7 +355,7 @@ details p{padding:0 0 26px;color:var(--muted);max-width:62ch}
 <!-- 8. Contact and footer -->
 <style>
 .contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px 72px;align-items:start}
-.contact h2{font-size:clamp(64px,8.6vw,148px)}
+.contact h2{font-size:var(--xl)}
 .contact-text{font-size:20px;color:var(--muted);margin-top:28px;max-width:36ch}
 .alt{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .alt a.plain{color:var(--muted);text-underline-offset:4px}
@@ -375,15 +377,35 @@ textarea{resize:vertical}
 .book [role="tabpanel"][hidden]{display:none}
 .book form{background:none;border:0;border-radius:0;padding:26px}
 .cal{position:relative;min-height:700px;border-radius:14px;overflow:hidden;background:var(--bg)}
-.cal iframe{display:block;width:100%;min-height:700px;border:0}
-.cal-wait{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;padding:24px;text-align:center;color:var(--muted)}
-.cal.ready .cal-wait{display:none}
+.cal iframe{display:block;width:100%;min-height:700px;border:0;opacity:0;transition:opacity .5s ease .1s}
+.cal.ready iframe{opacity:1}
+/* loading screen: a calendar drawn in the site's style, with the playhead sweeping while Calendly loads behind it */
+.cal-wait{position:absolute;inset:0;z-index:3;background:var(--bg);padding:28px;display:flex;flex-direction:column;gap:22px;transition:opacity .45s ease,visibility .45s}
+.cal.ready .cal-wait{opacity:0;visibility:hidden}
+.sk{background:var(--panel2);border-radius:6px;position:relative;overflow:hidden}
+.sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transform:translateX(-100%);animation:shine 1.4s ease-in-out infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.sk-head{display:flex;justify-content:space-between;align-items:center}
+.sk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;width:100%;max-width:400px;margin:0 auto}
+.sk-days i{aspect-ratio:1;border-radius:50%}
+.sk-days i.op{background:#2E3320}
+.sk-times{display:grid;gap:10px}
+.sk-times i{height:44px;border-radius:10px}
+.sweep{margin-top:auto;display:grid;gap:12px}
+.sweep-track{position:relative;height:1px;background:var(--line)}
+.sweep-track b{position:absolute;top:-9px;left:0;width:2px;height:19px;background:var(--lime);animation:sweep 1.8s cubic-bezier(.45,.05,.3,1) infinite alternate}
+@keyframes sweep{to{left:calc(100% - 2px)}}
+.sweep p{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+.sweep p span:last-child{color:var(--dim);font-variant-numeric:tabular-nums}
+.cal.failed .sk,.cal.failed .sweep{display:none}
+.cal-fail{display:none}
+.cal.failed .cal-fail{display:grid;place-items:center;gap:16px;margin:auto;text-align:center;color:var(--muted)}
 @media (max-width:900px){.book form{padding:16px}.cal,.cal iframe{min-height:640px}}
 @media (max-width:900px){.contact{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:24px}}
 footer{margin-top:160px;border-top:1px solid var(--line);overflow:hidden}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;color:var(--dim);font-size:15px}
 .foot a{color:var(--muted);text-underline-offset:4px}
-.mark{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:23.6vw;line-height:.78;letter-spacing:-.01em;color:var(--panel2);text-align:center;margin-top:24px;white-space:nowrap;user-select:none}
+.mark{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:min(23.6vw,340px);line-height:.78;letter-spacing:-.01em;color:var(--panel2);text-align:center;margin-top:24px;white-space:nowrap;user-select:none}
 .mark span{color:var(--lime)}
 </style>
 <section class="block wrap contact" id="contact" aria-labelledby="contact-h">
@@ -402,7 +424,13 @@ footer{margin-top:160px;border-top:1px solid var(--line);overflow:hidden}
     </div>
     <div role="tabpanel" id="pane-call" aria-labelledby="tab-call">
       <div class="cal" id="cal">
-        <div class="cal-wait"><p id="calMsg" data-i="calLoading">Loading the calendar…</p><a class="btn btn-line" href="https://calendly.com/wycktreckx/free-call" target="_blank" rel="noopener" data-i="calOpen">Open the calendar</a></div>
+        <div class="cal-wait" aria-hidden="false">
+          <div class="sk-head"><span class="sk" style="width:46%;height:22px"></span><span class="sk" style="width:20%;height:22px"></span></div>
+          <div class="sk-days" id="skDays"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk op"></i><i class="sk op"></i><i class="sk"></i><i class="sk op"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk op"></i><i class="sk op"></i><i class="sk"></i><i class="sk op"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk op"></i><i class="sk op"></i><i class="sk"></i><i class="sk op"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk op"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
+          <div class="sk-times"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
+          <div class="cal-fail"><p data-i="calFail">The calendar did not load here. Open it in a new tab:</p><a class="btn btn-line" href="https://calendly.com/wycktreckx/free-call" target="_blank" rel="noopener" data-i="calOpen">Open the calendar</a></div>
+          <div class="sweep"><div class="sweep-track"><b></b></div><p><span id="calMsg" role="status" data-i="calLoading">Loading available times…</span><span id="calTc">00:00</span></p></div>
+        </div>
       </div>
     </div>
     <div role="tabpanel" id="pane-msg" aria-labelledby="tab-msg" hidden="">
@@ -510,7 +538,7 @@ const T = {
       {q:'Can I try one video before a monthly plan?', a:'Yes. Start with one paid Short or long video at the regular rate, then move to the monthly plan if you like the result.'}
     ],
     contTitle:'Send us your footage.', contText:'Pick a time for a free call, or send us the details and we reply within 24 hours with a price and a delivery date.',
-    tabCall:'Book a call', tabMsg:'Send a message', bookLabel:'Book a call or send a message', calLoading:'Loading the calendar…', calFail:'The calendar did not load here. Open it in a new tab:', calOpen:'Open the calendar',
+    tabCall:'Book a call', tabMsg:'Send a message', bookLabel:'Book a call or send a message', calLoading:'Loading available times…', calFail:'The calendar did not load here. Open it in a new tab:', calOpen:'Open the calendar',
     call:'Book a free call', payments:'Payments by bank transfer (Wise) or PayPal.',
     fName:'Name or channel', fEmail:'Email', fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
     fMsg:'About the video: length, style, deadline', send:'Get a quote',
@@ -557,7 +585,7 @@ const T = {
       {q:'¿Puedo probar con un video antes del plan mensual?', a:'Sí. Empieza con un short o un video largo pagado a la tarifa normal y, si te gusta el resultado, pasa al plan mensual.'}
     ],
     contTitle:'Mándanos tu material.', contText:'Elige un horario para una llamada gratis, o mándanos los detalles y te respondemos en menos de 24 horas con un precio y una fecha de entrega.',
-    tabCall:'Agendar llamada', tabMsg:'Mandar mensaje', bookLabel:'Agenda una llamada o manda un mensaje', calLoading:'Cargando el calendario…', calFail:'El calendario no cargó aquí. Ábrelo en una pestaña nueva:', calOpen:'Abrir el calendario',
+    tabCall:'Agendar llamada', tabMsg:'Mandar mensaje', bookLabel:'Agenda una llamada o manda un mensaje', calLoading:'Cargando horarios disponibles…', calFail:'El calendario no cargó aquí. Ábrelo en una pestaña nueva:', calOpen:'Abrir el calendario',
     call:'Agenda una llamada gratis', payments:'Pagos por transferencia bancaria (Wise) o PayPal.',
     fName:'Nombre o canal', fEmail:'Correo', fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
     fMsg:'Sobre el video: duración, estilo, fecha de entrega', send:'Cotiza tu video',
@@ -672,30 +700,42 @@ tabs.forEach((tb, i) => {
 });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-plan]')) selectTab(1); });
 
-/* ---------- calendar (Calendly), loaded only when the contact section gets close ---------- */
+/* ---------- calendar (Calendly): starts loading in the background well before the visitor gets there ---------- */
 const CAL_URL = 'https://calendly.com/wycktreckx/free-call?hide_gdpr_banner=1&hide_landing_page_details=1&background_color=1c1c1f&text_color=f0efea&primary_color=c6f432';
+$('skDays').innerHTML = Array.from({ length: 35 }, (_, i) => `<i class="sk${[9, 10, 12, 16, 17, 19, 23, 24, 26, 30].includes(i) ? ' op' : ''}"></i>`).join('');
 let calStarted = false;
 function loadCalendar() {
   if (calStarted) return; calStarted = true;
-  const box = $('cal');
-  const fail = () => { if (!box.classList.contains('ready')) $('calMsg').textContent = t.calFail; };
-  const timer = setTimeout(fail, 9000);
+  const box = $('cal'), t0 = performance.now();
+  let done = false;
+  const clock = setInterval(() => { const sec = (performance.now() - t0) / 1000; $('calTc').textContent = `00:${String(Math.floor(sec)).padStart(2, '0')}`; }, 250);
+  const ready = () => { if (done) return; done = true; clearInterval(clock); clearTimeout(timer); box.classList.add('ready'); box.querySelector('.cal-wait').setAttribute('aria-hidden', 'true'); };
+  const fail = () => { if (done) return; done = true; clearInterval(clock); box.classList.add('failed'); };
+  const timer = setTimeout(fail, 20000);
+  /* Calendly tells the page when the booking page has actually drawn */
+  window.addEventListener('message', (e) => {
+    if (typeof e.origin === 'string' && /(^|\.)calendly\.com$/.test(new URL(e.origin).hostname) && e.data && typeof e.data.event === 'string' && /^calendly\.(profile_page_viewed|event_type_viewed|date_and_time_selected)/.test(e.data.event)) ready();
+  });
   const sc = document.createElement('script');
   sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true;
   sc.onload = () => {
     try {
+      /* catch the iframe whenever Calendly adds it, now or a moment later */
+      const hook = (ifr) => { if (ifr.dataset.hooked) return; ifr.dataset.hooked = '1'; ifr.title = t.tabCall; ifr.addEventListener('load', () => setTimeout(ready, 4000)); };
+      new MutationObserver(() => { const f = box.querySelector('iframe'); if (f) hook(f); }).observe(box, { childList: true, subtree: true });
       window.Calendly.initInlineWidget({ url: CAL_URL, parentElement: box });
-      const ifr = box.querySelector('iframe');
-      if (ifr) { ifr.title = t.tabCall; ifr.addEventListener('load', () => { clearTimeout(timer); box.classList.add('ready'); }); }
+      const now = box.querySelector('iframe'); if (now) hook(now);
     } catch (err) { fail(); }
   };
-  sc.onerror = () => { clearTimeout(timer); fail(); };
+  sc.onerror = fail;
   document.head.appendChild(sc);
 }
+/* start when the visitor reaches the rates, or a few seconds after the page settles, whichever comes first */
 if ('IntersectionObserver' in window) {
-  const co = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { loadCalendar(); co.disconnect(); } }, { rootMargin: '900px 0px' });
-  co.observe($('contact'));
+  const co = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { loadCalendar(); co.disconnect(); } }, { rootMargin: '600px 0px' });
+  co.observe($('rates'));
 } else loadCalendar();
+window.addEventListener('load', () => { const go = () => loadCalendar(); if ('requestIdleCallback' in window) setTimeout(() => requestIdleCallback(go, { timeout: 4000 }), 3000); else setTimeout(go, 5000); });
 
 /* ---------- form ---------- */
 $('form').addEventListener('submit', async (e) => {
@@ -906,6 +946,7 @@ void main(){
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
