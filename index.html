@@ -19,13 +19,12 @@
 <meta name="twitter:image" content="https://wycktreckx.github.io/wyckstudio/og.png">
 <link rel="canonical" href="https://wycktreckx.github.io/wyckstudio/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://wycktreckx.github.io/wyckstudio/#studio","name":"Wyck Studio","url":"https://wycktreckx.github.io/wyckstudio/","image":"https://wycktreckx.github.io/wyckstudio/og.png","description":"Video editing studio for YouTubers: Shorts and long-form YouTube videos edited for retention, with pacing, captions, motion graphics and sound design.","address":{"@type":"PostalAddress","addressLocality":"Mexico City","addressCountry":"MX"},"areaServed":"Worldwide","priceRange":"$60 - $2,000","knowsLanguage":["en","es"],"sameAs":["https://www.youtube.com/@WyckStudio"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Video editing","itemListElement":[{"@type":"Offer","name":"Single Short","price":"60","priceCurrency":"USD","description":"One Short up to 1:30, vertical 9:16, with motion graphics, animated captions and sound design."},{"@type":"Offer","name":"YouTube video","price":"300","priceCurrency":"USD","description":"Long-form YouTube video up to 15 minutes, with pacing, music, sound design and motion graphics."},{"@type":"Offer","name":"10 Shorts pack","price":"450","priceCurrency":"USD","description":"Ten Shorts up to 1:30 each for TikTok, Reels and YouTube Shorts."},{"@type":"Offer","name":"Monthly plan","price":"2000","priceCurrency":"USD","description":"4 long videos and 30 Shorts a month with weekly deliveries."}]}},{"@type":"WebSite","@id":"https://wycktreckx.github.io/wyckstudio/#site","url":"https://wycktreckx.github.io/wyckstudio/","name":"Wyck Studio","inLanguage":"en"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preload" href="vendor/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://assets.calendly.com">
 <link rel="preconnect" href="https://calendly.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Archivo';src:url('vendor/fonts/archivo-latin-wdth.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 /* Hierarchy, top to bottom: XXL display (headline, the big figure), XL section titles, L featured figures, M item titles, body, small meta.
    One accent field: the lime figures band. Everything else is graphite and warm white so the client's videos carry the colour. */
 :root{
@@ -943,8 +942,8 @@ void main(){
 }
 }
 </script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer="" src="vendor/gsap.min.js"></script>
+<script defer="" src="vendor/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
 
 
