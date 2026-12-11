@@ -128,6 +128,10 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .col:nth-child(2){--d:44s;animation-direction:reverse;margin-top:-30%}
 .col:nth-child(3){--d:72s;margin-top:-12%}
 @keyframes rise{to{transform:translateY(-50%)}}
+.scrub{position:absolute;left:0;right:0;top:0;height:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .2s}
+.sheet.scrubbing .scrub{opacity:1}
+.scrub::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--lime);box-shadow:0 0 18px rgba(198,244,50,.55)}
+.scrub span{position:absolute;left:10px;top:-30px;background:var(--lime);color:var(--limeink);font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .frame{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--panel2);flex:none}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame .vw{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
@@ -923,6 +927,33 @@ window.wyckMotion = function () {
       f.addEventListener('pointerenter', () => l.hover(1));
       f.addEventListener('pointerleave', () => l.hover(0));
       f.addEventListener('pointermove', (e) => { const b = f.getBoundingClientRect(); l.point((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); });
+    });
+    /* hero: moving the pointer over the contact sheet scrubs the columns, like dragging a playhead */
+    const sheet = $('sheet');
+    const scrub = document.createElement('div'); scrub.className = 'scrub'; scrub.setAttribute('aria-hidden', 'true'); scrub.innerHTML = '<span>00:00:00:00</span>';
+    sheet.appendChild(scrub);
+    const colAnims = () => [...sheet.querySelectorAll('.col')].map((c) => ({ c, a: c.getAnimations()[0] })).filter((x) => x.a);
+    let vel = 0, lastY = null, raf = 0;
+    const tcOf = (ms) => { const f = Math.floor(ms / (1000 / 30)); const sec = Math.floor(f / 30); return `00:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`; };
+    function step() {
+      const move = vel * 0.28; vel *= 0.86;
+      colAnims().forEach(({ c, a }) => {
+        const dur = a.effect.getTiming().duration, half = c.scrollHeight / 2 || 1;
+        const k = 2.4 * dur / half;
+        a.currentTime = (((a.currentTime || 0) + move * k) % dur + dur) % dur;
+      });
+      const first = colAnims()[0];
+      if (first) scrub.firstChild.textContent = tcOf(first.a.currentTime || 0);
+      raf = Math.abs(vel) > 0.05 ? requestAnimationFrame(step) : 0;
+    }
+    sheet.addEventListener('pointerenter', (e) => { lastY = e.clientY; sheet.classList.add('scrubbing'); });
+    sheet.addEventListener('pointerleave', () => { lastY = null; sheet.classList.remove('scrubbing'); });
+    sheet.addEventListener('pointermove', (e) => {
+      const r = sheet.getBoundingClientRect();
+      scrub.style.transform = `translateY(${e.clientY - r.top}px)`;
+      if (lastY !== null) vel += e.clientY - lastY;
+      lastY = e.clientY;
+      if (!raf) raf = requestAnimationFrame(step);
     });
     document.querySelectorAll('.mag').forEach((m) => {
       const mx = gsap.quickTo(m, 'x', { duration: 0.4, ease: 'power3' }), my = gsap.quickTo(m, 'y', { duration: 0.4, ease: 'power3' });
