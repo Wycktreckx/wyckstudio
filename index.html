@@ -704,13 +704,19 @@ $('fType').addEventListener('change', (e) => { typeIdx = Number(e.target.value);
 
 /* ---------- sound design: synthesized with Web Audio; starts off on every visit ---------- */
 const SFX = (() => {
-  let ac = null, out = null, noise = null, on = false, clicks = null, lastClick = -1; const last = {};
+  let ac = null, out = null, cave = null, noise = null, on = false, clicks = null, lastClick = -1; const last = {};
   function boot() {
     if (ac) return true;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     ac = new AC();
     const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
     out = ac.createGain(); out.gain.value = 0.32; out.connect(comp); comp.connect(ac.destination);
+    /* an empty cave: a long, dark reverb built from decaying noise, with a short pre-delay */
+    const len = Math.floor(ac.sampleRate * 2.6), ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const ch = ir.getChannelData(c); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    const conv = ac.createConvolver(), pre = ac.createDelay(0.2), dark = ac.createBiquadFilter();
+    conv.buffer = ir; pre.delayTime.value = 0.045; dark.type = 'lowpass'; dark.frequency.value = 1400;
+    cave = ac.createGain(); cave.gain.value = 1; cave.connect(pre); pre.connect(conv); conv.connect(dark); dark.connect(out);
     noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     /* twelve ratchet clicks cut from a stopwatch being wound, one every 60 ms in the file */
     fetch('media/sfx/winding-clicks.wav').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then((buf) => { clicks = buf; }).catch(() => {});
@@ -738,22 +744,28 @@ const SFX = (() => {
       env(g, t, 0.002, 0.22, 0.05); chain([o, g, out]); o.start(t); o.stop(t + 0.08);
     },
     hello(t) { S.tick(t, 880); S.tick(t + 0.09, 1320); },
-    wind(t) {                /* winding the stopwatch: one real ratchet click, never the same one twice in a row */
+    wind(t) {                /* winding the stopwatch: the bright tip of one real ratchet click, light and short */
       if (!clicks) return S.clock(t, Math.random() < 0.5);
       let i; do { i = Math.floor(Math.random() * 12); } while (i === lastClick); lastClick = i;
-      const src = ac.createBufferSource(), g = ac.createGain();
-      src.buffer = clicks; src.playbackRate.value = 0.94 + Math.random() * 0.14; g.gain.value = 0.5;
-      chain([src, g, out]); src.start(t, i * 0.06, 0.05);
+      const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+      src.buffer = clicks; src.playbackRate.value = 1.04 + Math.random() * 0.12;
+      hp.type = 'highpass'; hp.frequency.value = 1600; g.gain.value = 0.2;
+      chain([src, hp, g, out]); src.start(t, i * 0.06, 0.028);
     },
-    bubbleIn(t) {             /* a bubble forming: a quick upward bloop */
-      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(); o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1800;
-      o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(780, t + 0.07);
-      env(g, t, 0.006, 0.32, 0.09); chain([o, lp, g, out]); o.start(t); o.stop(t + 0.12);
+    bubbleIn(t) {             /* a bubble forming in a cave: a low upward bloop that rings out */
+      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(), wet = ac.createGain();
+      o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1100;
+      o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(470, t + 0.08);
+      env(g, t, 0.008, 0.34, 0.1); wet.gain.value = 0.55;
+      chain([o, lp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.14);
     },
-    bubbleOut(t) {            /* the bubble letting go: the same bloop falling */
-      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(); o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1500;
-      o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(240, t + 0.08);
-      env(g, t, 0.006, 0.22, 0.09); chain([o, lp, g, out]); o.start(t); o.stop(t + 0.12);
+    bubbleOut(t) {            /* the bubble letting go: hollow, like a pop inside an empty tube, echoing away */
+      const o = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
+      o.type = 'triangle'; bp.type = 'bandpass'; bp.Q.value = 7;
+      o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.11);
+      bp.frequency.setValueAtTime(460, t); bp.frequency.exponentialRampToValueAtTime(170, t + 0.11);
+      env(g, t, 0.006, 0.6, 0.12); wet.gain.value = 0.7;
+      chain([o, bp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.16);
     },
     clock(t, tock) {          /* a watch hand stepping: dry metal click with a tiny ring, alternating tick and tock */
       const n = noiseSrc(), bp = ac.createBiquadFilter(), g = ac.createGain();
@@ -962,7 +974,7 @@ window.wyckMotion = function () {
     function step() {
       const move = vel * 0.28; vel *= 0.86;
       travel += Math.abs(move);
-      if (travel > 16) { travel = 0; window.wyckSfx('wind'); }
+      if (travel > 24) { travel = 0; window.wyckSfx('wind'); }
       colAnims().forEach(({ c, a }) => {
         const dur = a.effect.getTiming().duration, half = c.scrollHeight / 2 || 1;
         const k = 2.4 * dur / half;
@@ -1081,6 +1093,7 @@ void main(){
 <script defer="" src="vendor/gsap.min.js"></script>
 <script defer="" src="vendor/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
