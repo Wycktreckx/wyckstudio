@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-siz
 <main class="wrap">
   <div class="intro">
     <h1>Versiones del portfolio</h1>
-    <p>Cada versión está en su propia rama de GitHub y se ve aquí en vivo. Tu sitio público sigue siendo la versión original hasta que fusiones una rama en <code>main</code>.</p>
+    <p>Cada versión está en su propia rama de GitHub y se ve aquí en vivo. La rama <code>main</code> es la que está publicada.</p>
   </div>
   <div class="grid" id="grid"></div>
 </main>
@@ -50,8 +50,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-siz
 {
   const BASE = 'https://raw.githack.com/wycktreckx/wyckstudio/';
   const V = [
-    { name: 'Sitio actual', branch: 'main', live: 'https://wycktreckx.github.io/wyckstudio/', when: 'Publicado', text: 'Lo que ven tus clientes hoy: fondo negro, verde lima, Space Grotesk y tarjetas.' },
-    { name: 'v1', branch: 'rediseno', when: '9 dic', text: 'Fondo claro, tipografía condensada y una línea de tiempo de edición en el hero. Incluye la auditoría inicial: textos en el HTML, idioma automático y foco visible.' },
+    { name: 'Publicado', branch: 'main', live: 'https://wycktreckx.github.io/wyckstudio/', when: 'En vivo', text: 'Lo que ven tus clientes hoy: la v7.' },
+    { name: 'Sitio original', branch: 'original', when: 'Antes del rediseño', text: 'El sitio antes de empezar: fondo negro, verde lima, Space Grotesk y tarjetas.' },
+    { name: 'v1', branch: 'rediseno', when: '9 dic', text: 'Fondo claro, tipografía condensada y una línea de tiempo de edición en el hero. Incluye la auditoría inicial: textos en el HTML, idioma automático y foco visible. Estuvo publicada hasta el 10 de diciembre.' },
     { name: 'v2', branch: 'rediseno-v2', when: '9 dic', text: 'Hecha con taste-skill: hero dividido y animaciones de scroll. La descartaste por genérica y con mucho espacio vacío.' },
     { name: 'v3', branch: 'rediseno-v3', when: '10 dic', text: 'Sala de proyección oscura con el short en 9:16 al centro y una cola que avanza sola. No te convenció.' },
     { name: 'v4', branch: 'respaldo-v4', when: '10 dic', fav: true, text: 'La que más te gustó: intro de timecode, hoja de contactos, banda de cifras fija, trabajo en tres niveles y proceso horizontal. Guardada sin cambios.' },
