@@ -225,6 +225,84 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 </section>
 <div class="preview" id="preview" aria-hidden="true"><img alt="" id="previewImg"><canvas id="previewGL"></canvas></div>
 
+<!-- 3b. Every feed: a phone in 3D turns with the scroll and swipes through three Shorts -->
+<style>
+.feeds{margin-top:160px;position:relative;overflow:hidden}
+.feeds-in{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 64px;align-items:center;padding-top:96px;padding-bottom:64px}
+.feed-list{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid var(--line)}
+.feed-list li{padding:22px 0;border-bottom:1px solid var(--line);opacity:.38;transition:opacity .35s}
+.feed-list li.on{opacity:1}
+.feed-list h3{font-size:22px;font-weight:650;line-height:1.25;display:flex;gap:14px;align-items:baseline}
+.feed-list h3 span{font-size:14px;color:var(--lime);font-variant-numeric:tabular-nums}
+.feed-list p{margin-top:6px;color:var(--muted);font-size:16px;max-width:42ch}
+.feeds:not(.pinned) .feed-list li{opacity:1}
+.stage3d{position:relative;height:min(78svh,720px);display:grid;place-items:center;perspective:1600px}
+.floor{position:absolute;bottom:2%;left:50%;width:60%;height:40px;margin-left:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(198,244,50,.18),transparent);filter:blur(8px)}
+.phone{--w:min(330px,37vh);--h:calc(var(--w) * 2.07);--d:16px;--r:calc(var(--w) * .15);position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-26deg) rotateZ(-2deg);will-change:transform}
+.slice{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(90deg,#3A3B40,#1B1C1F 18%,#2A2B30 50%,#151618 82%,#34353A)}
+.ph-back{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(160deg,#2A2B30,#161719 60%,#202125);transform:translateZ(calc(var(--d) / -2)) rotateY(180deg);backface-visibility:hidden}
+.ph-back .cam{position:absolute;top:5%;left:7%;width:34%;aspect-ratio:1;border-radius:24%;background:#1D1E21;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.ph-back .cam i{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a4a5a,#07080a 60%);box-shadow:0 0 0 3px #2A2B30}
+.ph-back .cam i:nth-child(1){top:8%;left:8%}.ph-back .cam i:nth-child(2){bottom:8%;left:8%}.ph-back .cam i:nth-child(3){top:31%;right:8%}
+.ph-back .logo{position:absolute;left:50%;top:50%;width:18%;transform:translate(-50%,-50%);opacity:.55}
+.ph-front{position:absolute;inset:0;border-radius:var(--r);background:#0A0A0B;padding:calc(var(--w) * .035);transform:translateZ(calc(var(--d) / 2));backface-visibility:hidden;box-shadow:inset 0 0 0 1.5px #3B3C41}
+.display{position:relative;width:100%;height:100%;border-radius:calc(var(--r) * .82);overflow:hidden;background:#000}
+.island{position:absolute;z-index:4;top:2.2%;left:50%;width:30%;height:3.6%;margin-left:-15%;border-radius:99px;background:#000}
+.feedtrack{position:absolute;inset:0;will-change:transform}
+.feedtrack .item{position:absolute;left:0;right:0;height:100%}
+.feedtrack .item:nth-child(2){top:100%}.feedtrack .item:nth-child(3){top:200%}
+.item img,.item video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,transparent 38%,transparent 82%,rgba(0,0,0,.35))}
+.hud{position:absolute;z-index:3;inset:auto 0 0 0;padding:0 7% 7%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;color:#fff;font-size:calc(var(--w) * .043)}
+.hud b{display:block;font-weight:700}
+.hud p{margin-top:4px;line-height:1.3;opacity:.92}
+.hud .side{display:grid;gap:14px;justify-items:center;font-size:calc(var(--w) * .036);font-weight:600}
+.hud .side svg{width:calc(var(--w) * .085);height:calc(var(--w) * .085)}
+.pbar{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+.pbar i{position:absolute;inset:0;background:var(--lime);transform-origin:left;transform:scaleX(.35)}
+.glare{position:absolute;z-index:5;inset:0;border-radius:calc(var(--r) * .82);pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.13) 45%,transparent 60%);background-size:250% 100%;background-position:80% 0;mix-blend-mode:screen}
+.btn-side{position:absolute;right:-2px;width:4px;border-radius:2px;background:#2E2F34;transform:translateZ(0)}
+@media (max-width:900px){
+  .feeds-in{grid-template-columns:1fr;min-height:0;padding-top:0}
+  .stage3d{height:auto;padding:24px 0 40px}
+  .phone{--w:min(250px,62vw)}
+}
+</style>
+<section class="feeds" id="feeds" aria-labelledby="feeds-h">
+  <div class="wrap feeds-in">
+    <div>
+      <h2 class="cap xl" id="feeds-h" data-i="feedsTitle">Cut for the feed</h2>
+      <p class="muted" style="margin-top:20px;font-size:18px;max-width:40ch" data-i="feedsNote">Every Short is built for a thumb that is already scrolling: the first second, the captions and the loop decide if it stays.</p>
+      <ol class="feed-list" id="feedList"><li class="on"><h3><span>01</span>A hook in the first second</h3><p>We open on the payoff or the question, never on a logo or a hello.</p></li><li class=""><h3><span>02</span>Captions that read without sound</h3><p>Most people watch muted; animated captions carry the story on their own.</p></li><li class=""><h3><span>03</span>An ending that loops</h3><p>The last frame flows back into the first, so people watch it twice.</p></li></ol>
+    </div>
+    <div class="stage3d" aria-hidden="true">
+      <div class="floor"></div>
+      <div class="phone" id="phone">
+        <div id="slices"><div class="slice" style="transform:translateZ(calc(var(--d) * -0.500))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * -0.389))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * -0.278))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * -0.167))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * -0.056))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * 0.056))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * 0.167))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * 0.278))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * 0.389))"></div><div class="slice" style="transform:translateZ(calc(var(--d) * 0.500))"></div></div>
+        <div class="ph-back"><div class="cam"><i></i><i></i><i></i></div>
+          <svg class="logo" viewBox="0 0 72 72"><path d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#8E8E97" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><line x1="44" y1="10" x2="44" y2="64" stroke="#8E8E97" stroke-width="4" stroke-linecap="round"></line><circle cx="44" cy="10" r="6" fill="#C6F432"></circle></svg>
+        </div>
+        <div class="ph-front">
+          <div class="display">
+            <div class="island"></div>
+            <div class="feedtrack" id="feedTrack"><div class="item"><img src="https://i.ytimg.com/vi/ZGkUtupPINY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZGkUtupPINY/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy">
+    <div class="hud"><div><b>@yourchannel</b><p>¿Por qué la mosca siempre se escapa?</p></div>
+    <div class="side"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z" fill="#fff"></path></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="#fff"></path></svg></span><span><svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z" fill="#fff"></path></svg></span><span>6.8M</span></div></div>
+    <div class="pbar"><i></i></div></div><div class="item"><img src="https://i.ytimg.com/vi/0OMX_lig4NU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0OMX_lig4NU/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy">
+    <div class="hud"><div><b>@yourchannel</b><p>Las tarántulas hacen sus mascotas a las ranas</p></div>
+    <div class="side"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z" fill="#fff"></path></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="#fff"></path></svg></span><span><svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z" fill="#fff"></path></svg></span><span>5.4M</span></div></div>
+    <div class="pbar"><i></i></div></div><div class="item"><img src="https://i.ytimg.com/vi/WL6Fv1dFNpM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/WL6Fv1dFNpM/hqdefault.jpg'" alt="" width="720" height="1280" loading="lazy">
+    <div class="hud"><div><b>@yourchannel</b><p>No estoy diciendo que nadie lo haga ok??</p></div>
+    <div class="side"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z" fill="#fff"></path></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="#fff"></path></svg></span><span><svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z" fill="#fff"></path></svg></span><span>4.8M</span></div></div>
+    <div class="pbar"><i></i></div></div></div>
+            <div class="glare" id="glare"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 4. Long form: the screen grows as it enters -->
 <style>
 .long{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 56px;align-items:end}
@@ -455,6 +533,8 @@ const T = {
     workTitle:'Selected work', workNote:'Ten Shorts out of 120+, ranked by views. They are in Spanish; the hooks, pacing and motion read in any language.',
     featTags:['Hook in the first second','Animated captions','Sound design'], views:'views', topShort:'Our most-viewed Short in this set',
     indexTitle:'More Shorts', indexViews:'Views', play:'Play',
+    feedsTitle:'Cut for the feed', feedsNote:'Every Short is built for a thumb that is already scrolling: the first second, the captions and the loop decide if it stays.', handle:'@yourchannel',
+    feeds:[{t:'A hook in the first second', p:'We open on the payoff or the question, never on a logo or a hello.'},{t:'Captions that read without sound', p:'Most people watch muted; animated captions carry the story on their own.'},{t:'An ending that loops', p:'The last frame flows back into the first, so people watch it twice.'}],
     longTitle:'Long-form YouTube', longText:'Full episodes cut for watch time: a cold open that earns the click, tight pacing through the middle and sound that carries the story.',
     specs:[['Length','Up to 15 min final cut'],['Delivery','5 to 7 days'],['Includes','Pacing, music, sound design, motion graphics'],['Revisions','2 rounds']],
     playLong:'Play the long-form video',
@@ -501,6 +581,8 @@ const T = {
     workTitle:'Trabajo seleccionado', workNote:'Diez shorts de más de 120, ordenados por vistas.',
     featTags:['Gancho en el primer segundo','Subtítulos animados','Diseño sonoro'], views:'vistas', topShort:'El short más visto de esta selección',
     indexTitle:'Más shorts', indexViews:'Vistas', play:'Reproducir',
+    feedsTitle:'Editados para el feed', feedsNote:'Cada short se arma para un pulgar que ya va scrolleando: el primer segundo, los subtítulos y el loop deciden si se queda.', handle:'@tucanal',
+    feeds:[{t:'Un gancho en el primer segundo', p:'Abrimos con el remate o la pregunta, nunca con un logo o un saludo.'},{t:'Subtítulos que se leen sin sonido', p:'La mayoría ve sin audio; los subtítulos animados cuentan la historia solos.'},{t:'Un final que hace loop', p:'El último cuadro conecta con el primero, para que lo vean dos veces.'}],
     longTitle:'YouTube de formato largo', longText:'Episodios completos editados para el tiempo de visualización: una apertura que justifica el clic, ritmo firme a la mitad y un sonido que sostiene la historia.',
     specs:[['Duración','Hasta 15 min de video final'],['Entrega','5 a 7 días'],['Incluye','Ritmo, música, diseño sonoro, motion graphics'],['Cambios','2 rondas']],
     playLong:'Reproducir el video largo',
@@ -583,6 +665,17 @@ $('rows').innerHTML = SHORTS.slice(3).map((v) => `<li><button type="button" clas
 $('specs').innerHTML = t.specs.map(([x, y]) => `<li><span>${esc(x)}</span><span>${esc(y)}</span></li>`).join('');
 $('reel').innerHTML = t.steps.map((s, i) => `<li class="panel"><span class="n" aria-hidden="true">${i + 1}</span><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><div class="when"><span>${esc(s.w)}</span><span>${i + 1} / ${t.steps.length}</span></div></li>`).join('');
 
+$('feedList').innerHTML = t.feeds.map((f, i) => `<li class="${i === 0 ? 'on' : ''}"><h3><span>0${i + 1}</span>${esc(f.t)}</h3><p>${esc(f.p)}</p></li>`).join('');
+{
+  let sl = ''; const N = 10;
+  for (let i = 0; i < N; i++) sl += `<div class="slice" style="transform:translateZ(calc(var(--d) * ${(i / (N - 1) - 0.5).toFixed(3)}))"></div>`;
+  $('slices').innerHTML = sl;
+  const ico = { heart: '<path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z" fill="#fff"/>', chat: '<path d="M4 5h16v11H9l-5 4z" fill="#fff"/>', share: '<path d="M14 5l7 7-7 7v-4c-5 0-8 1.5-10 5 1-6 4-10 10-11z" fill="#fff"/>' };
+  $('feedTrack').innerHTML = SHORTS.slice(0, 3).map((v) => `<div class="item">${still(v.id, true)}${moving(v)}
+    <div class="hud"><div><b>${esc(t.handle)}</b><p>${esc(v.title)}</p></div>
+    <div class="side"><span><svg viewBox="0 0 24 24">${ico.heart}</svg></span><span><svg viewBox="0 0 24 24">${ico.chat}</svg></span><span><svg viewBox="0 0 24 24">${ico.share}</svg></span><span>${v.views}</span></div></div>
+    <div class="pbar"><i></i></div></div>`).join('');
+}
 const lead = t.plans[2], rest = t.plans.filter((_, i) => i !== 2);
 $('plans').innerHTML = `
   <article class="lead-plan">
@@ -707,6 +800,20 @@ window.wyckMotion = function () {
       if (i < items.length - 1) tl.to(it, { autoAlpha: 0, yPercent: -14, duration: 0.2 }, i + 0.8);
     });
 
+    /* phone: turns in 3D while the section holds, and swipes to the next Short at each third */
+    const feeds = $('feeds'); feeds.classList.add('pinned');
+    const lis = gsap.utils.toArray('#feedList li');
+    const ptl = gsap.timeline({ scrollTrigger: { trigger: feeds, start: 'top top', end: '+=260%', pin: true, scrub: 0.8,
+      onUpdate: (st) => { const k = Math.min(2, Math.floor(st.progress * 3)); lis.forEach((li, i) => li.classList.toggle('on', i === k)); } } });
+    ptl.fromTo('#phone', { rotateY: -34, rotateX: 14, rotateZ: -4, y: 40 }, { rotateY: 22, rotateX: 4, rotateZ: 2, y: 0, ease: 'none', duration: 3 }, 0)
+       .to('#phone', { rotateY: -12, rotateX: 8, rotateZ: -1, ease: 'none', duration: 1 }, 3)
+       .fromTo('#glare', { backgroundPosition: '90% 0' }, { backgroundPosition: '0% 0', ease: 'none', duration: 4 }, 0)
+       .to('#feedTrack', { yPercent: -100, duration: 0.35, ease: 'power3.inOut' }, 1.15)
+       .to('#feedTrack', { yPercent: -200, duration: 0.35, ease: 'power3.inOut' }, 2.4)
+       .fromTo('.feedtrack .item:nth-child(1) .pbar i', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 1.15 }, 0)
+       .fromTo('.feedtrack .item:nth-child(2) .pbar i', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 1.25 }, 1.15)
+       .fromTo('.feedtrack .item:nth-child(3) .pbar i', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 1.6 }, 2.4);
+
     /* process: the reel moves sideways while the section holds */
     const proc = $('process'); proc.classList.add('pinned');
     const reel = $('reel');
@@ -721,7 +828,7 @@ window.wyckMotion = function () {
 
     /* footer wordmark rises */
     gsap.from('.mark', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-    return () => { figs.classList.remove('pinned'); proc.classList.remove('pinned'); };
+    return () => { figs.classList.remove('pinned'); proc.classList.remove('pinned'); feeds.classList.remove('pinned'); };
   });
 
   /* pointer-only details: a cursor label over reels, a preview that follows the index, magnetic buttons */
@@ -841,6 +948,7 @@ void main(){
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.wyckMotion) window.wyckMotion(); });</script>
+
 
 
 
