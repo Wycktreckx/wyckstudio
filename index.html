@@ -70,7 +70,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:40;mix-blend-mode:normal;transiti
 header.solid{background:rgba(20,20,22,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 header.away{transform:translateY(-100%)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;letter-spacing:.08em;font-size:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.01em;font-size:18px}
 .brand svg{width:30px;height:30px}
 nav{display:flex;align-items:center;gap:2px}
 nav .link{padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:500;border-radius:8px}
@@ -94,7 +94,7 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Wyck Studio" translate="no">
       <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#F0EFEA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><line x1="44" y1="10" x2="44" y2="64" stroke="#F0EFEA" stroke-width="4" stroke-linecap="round"></line><circle cx="44" cy="10" r="6" fill="#C6F432"></circle></svg>
-      <span>WYCK STUDIO</span>
+      <span>Wyck Studio</span>
     </a>
     <nav aria-label="Main">
       <a class="link" href="#work" data-i="navWork">Work</a>
@@ -124,14 +124,14 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .tc-line i{flex:1;height:1px;background:var(--line);position:relative}
 .tc-line i::after{content:'';position:absolute;left:0;top:-4px;width:2px;height:9px;background:var(--lime)}
 .sheet{position:relative;height:100svh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
-.col{display:flex;flex-direction:column;gap:14px;animation:rise var(--d,60s) linear infinite}
+.col{display:flex;flex-direction:column;gap:14px;animation:rise var(--d,60s) linear infinite;animation-play-state:paused}
 .col:nth-child(2){--d:44s;animation-direction:reverse;margin-top:-30%}
 .col:nth-child(3){--d:72s;margin-top:-12%}
 @keyframes rise{to{transform:translateY(-50%)}}
 .scrub{position:absolute;left:0;right:0;top:0;height:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .2s}
 .sheet.scrubbing .scrub{opacity:1}
-.scrub::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--lime);box-shadow:0 0 18px rgba(198,244,50,.55)}
-.scrub span{position:absolute;left:10px;top:-30px;background:var(--lime);color:var(--limeink);font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrub::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--lime)}
+.scrub span{position:absolute;left:10px;top:-30px;background:var(--lime);color:var(--limeink);font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .frame{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--panel2);flex:none}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame .vw{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
@@ -146,7 +146,7 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 </style>
 <section class="hero" id="top" aria-labelledby="h1">
   <div class="hero-copy">
-    <h1 class="cap" id="h1"><span class="ln"><span>Edits people</span></span><span class="ln"><span>watch to</span></span><span class="ln"><span>the end.</span></span></h1>
+    <h1 class="cap" id="h1"><span class="ln"><span>Edits people</span></span><span class="ln"><span>watch to</span></span><span class="ln"><span>the end</span></span></h1>
     <div class="hero-sub">
       <p data-i="lead">I edit YouTube Shorts and long-form videos for retention: hooks, pacing, captions, motion graphics and sound.</p>
       <div class="hero-ctas">
@@ -199,18 +199,18 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .feat-b{grid-column:9/13;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-self:start}
 .feat-b .frame{border-radius:12px}
 .feat-b .m{margin-top:12px}
-.feat-b .m b{font-stretch:75%;font-weight:750;font-size:34px;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.feat-b .m b{font-stretch:75%;font-weight:600;font-size:34px;line-height:1;display:block;font-variant-numeric:tabular-nums}
 .feat-b .m span{font-size:14px;color:var(--muted);display:block;margin-top:6px;line-height:1.35}
 @media (max-width:1000px){.feat-a{grid-column:1/8}.feat-meta{grid-column:8/13}.feat-b{grid-column:1/13;grid-template-columns:repeat(2,minmax(0,220px))}}
 @media (max-width:640px){.feat-a,.feat-meta,.feat-b{grid-column:1/13}.feat-b{grid-template-columns:1fr 1fr}}
 /* index list with a following preview */
 .index{margin-top:120px;border-top:1px solid var(--ink)}
 .index-h{display:flex;justify-content:space-between;padding:18px 0;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
-.row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .3s,color .3s}
-.row .t{font-size:clamp(20px,2vw,28px);font-weight:500;line-height:1.25;transition:transform .35s}
-.row .v{font-stretch:75%;font-weight:700;font-size:clamp(24px,2.4vw,36px);font-variant-numeric:tabular-nums}
+.row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:color .2s}
+.row .t{font-size:clamp(20px,2vw,28px);font-weight:500;line-height:1.25;color:#D9D8D3;transition:color .2s}
+.row .v{font-stretch:75%;font-weight:600;font-size:clamp(24px,2.4vw,36px);font-variant-numeric:tabular-nums}
 .row .p{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background-color .25s,border-color .25s}
-.row:hover .t,.row:focus-visible .t{transform:translateX(14px)}
+.row:hover .t,.row:focus-visible .t{color:var(--ink)}
 .row:hover .p,.row:focus-visible .p{background:var(--lime);border-color:var(--lime);color:var(--limeink)}
 .row:focus-visible{outline:none;box-shadow:inset 0 -2px 0 var(--lime)}
 .preview{position:fixed;left:0;top:0;width:210px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .2s,transform .2s;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
@@ -317,7 +317,7 @@ nav .btn{min-height:42px;padding:0 20px;margin-left:8px}
 .other .who{font-size:14px;color:var(--muted);margin-top:4px}
 .other ul{list-style:none;padding:0;font-size:15px;color:var(--muted);display:grid;gap:3px}
 .other .pr{text-align:right}
-.other .pr b{display:block;font-stretch:75%;font-weight:750;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.other .pr b{display:block;font-stretch:75%;font-weight:600;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
 .other .pr small{font-size:13px;color:var(--muted)}
 .other .pr a{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;text-underline-offset:4px}
 .rates-note{margin-top:24px;color:var(--muted);font-size:15px}
@@ -423,7 +423,7 @@ footer{margin-top:160px;border-top:1px solid var(--line);overflow:hidden}
 </style>
 <section class="block wrap contact" id="contact" aria-labelledby="contact-h">
   <div>
-    <h2 class="cap" id="contact-h" data-i="contTitle">Send me your footage.</h2>
+    <h2 class="cap" id="contact-h" data-i="contTitle">Send me your footage</h2>
     <p class="contact-text" data-i="contText">Pick a time for a free call, or send me the details and I will reply within 24 hours with a price and a delivery date.</p>
     <div class="alt">
       <a class="plain" href="https://www.youtube.com/@WyckStudio" target="_blank" rel="noopener" translate="no">youtube.com/@WyckStudio</a>
@@ -479,10 +479,6 @@ dialog#player::backdrop{background:rgba(10,10,12,.92);backdrop-filter:blur(8px)}
 .pl-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pl-close{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .pl-close:hover{border-color:var(--ink)}
-/* custom cursor label over the reels */
-.cursor{position:fixed;left:0;top:0;z-index:50;pointer-events:none;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--lime);color:var(--limeink);display:grid;place-items:center;font-size:14px;font-weight:700;transform:scale(0);transition:transform .25s ease}
-.cursor.on{transform:scale(1)}
-@media (hover:none),(pointer:coarse){.cursor{display:none}}
 </style>
 <dialog id="player" aria-labelledby="pl-title">
   <div class="pl">
@@ -491,7 +487,6 @@ dialog#player::backdrop{background:rgba(10,10,12,.92);backdrop-filter:blur(8px)}
     <div class="pl-box" id="plBox"></div>
   </div>
 </dialog>
-<div class="cursor" id="cursor" aria-hidden="true"><span data-i="cursorPlay">Play</span></div>
 
 <!-- visit counter: GoatCounter, no cookies, no personal data -->
 <script data-goatcounter="https://wyckstudio.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
@@ -516,7 +511,7 @@ const SHORTS = [
 const T = {
   en: {
     skip:'Skip to content', sound:'Sound', soundOn:'Turn sound off', soundOff:'Turn sound on', navWork:'Work', navProcess:'Process', navRates:'Rates', navFaq:'Questions', langBtn:'Español', cta:'Get a quote',
-    h1:['Edits people','watch to','the end.'],
+    h1:['Edits people','watch to','the end'],
     lead:'I edit YouTube Shorts and long-form videos for retention: hooks, pacing, captions, motion graphics and sound.',
     cta1:'Get a quote', cta2:'See the work',
     figsTitle:'Numbers from my edits', figsNote:'Shorts edited by Wyck Studio',
@@ -552,7 +547,7 @@ const T = {
       {q:'Do you edit English-language content?', a:'Yes. I edit in English and Spanish, captions included.'},
       {q:'Can I try one video before a monthly plan?', a:'Yes. Start with one paid Short or long video at the regular rate, then move to the monthly plan if you like the result.'}
     ],
-    contTitle:'Send me your footage.', contText:'Pick a time for a free call, or send me the details and I will reply within 24 hours with a price and a delivery date.',
+    contTitle:'Send me your footage', contText:'Pick a time for a free call, or send me the details and I will reply within 24 hours with a price and a delivery date.',
     tabCall:'Book a call', tabMsg:'Send a message', bookLabel:'Book a call or send a message', calLoading:'Loading available times…', calFail:'The calendar did not load here. Open it in a new tab:', calOpen:'Open the calendar',
     call:'Book a free call', payments:'Payments by bank transfer (Wise) or PayPal.',
     fName:'Name or channel', fEmail:'Email', fType:'Project type', types:['Single Short','YouTube video','10 Shorts pack','Monthly plan','Other'],
@@ -563,7 +558,7 @@ const T = {
   },
   es: {
     skip:'Saltar al contenido', sound:'Sonido', soundOn:'Apagar el sonido', soundOff:'Encender el sonido', navWork:'Trabajos', navProcess:'Proceso', navRates:'Tarifas', navFaq:'Preguntas', langBtn:'English', cta:'Cotizar',
-    h1:['Ediciones','que se ven','hasta el final.'],
+    h1:['Ediciones','que se ven','hasta el final'],
     lead:'Edito shorts y videos largos de YouTube para retener: ganchos, ritmo, subtítulos, motion graphics y sonido.',
     cta1:'Cotiza tu video', cta2:'Ver el trabajo',
     figsTitle:'Cifras de mis ediciones', figsNote:'Shorts editados por Wyck Studio',
@@ -599,7 +594,7 @@ const T = {
       {q:'¿Editas contenido en inglés?', a:'Sí. Edito en inglés y en español, incluidos los subtítulos.'},
       {q:'¿Puedo probar con un video antes del plan mensual?', a:'Sí. Empieza con un short o un video largo pagado a la tarifa normal y, si te gusta el resultado, pasa al plan mensual.'}
     ],
-    contTitle:'Mándame tu material.', contText:'Elige un horario para una llamada gratis, o mándame los detalles y te respondo en menos de 24 horas con un precio y una fecha de entrega.',
+    contTitle:'Mándame tu material', contText:'Elige un horario para una llamada gratis, o mándame los detalles y te respondo en menos de 24 horas con un precio y una fecha de entrega.',
     tabCall:'Agendar llamada', tabMsg:'Mandar mensaje', bookLabel:'Agenda una llamada o manda un mensaje', calLoading:'Cargando horarios disponibles…', calFail:'El calendario no cargó aquí. Ábrelo en una pestaña nueva:', calOpen:'Abrir el calendario',
     call:'Agenda una llamada gratis', payments:'Pagos por transferencia bancaria (Wise) o PayPal.',
     fName:'Nombre o canal', fEmail:'Correo', fType:'Tipo de proyecto', types:['Short individual','Video de YouTube','Pack de 10 shorts','Plan mensual','Otro'],
@@ -761,21 +756,6 @@ const SFX = (() => {
       hp.type = 'highpass'; hp.frequency.value = 1600; g.gain.value = 0.2;
       chain([src, hp, g, out]); src.start(t, i * 0.06, 0.028);
     },
-    bubbleIn(t) {             /* a bubble forming in a cave: a low upward bloop that rings out */
-      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(), wet = ac.createGain();
-      o.type = 'sine'; lp.type = 'lowpass'; lp.frequency.value = 1100 * P;
-      o.frequency.setValueAtTime(170 * P, t); o.frequency.exponentialRampToValueAtTime(470 * P, t + 0.08);
-      env(g, t, 0.008, 0.34, 0.1); wet.gain.value = 0.55;
-      chain([o, lp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.14);
-    },
-    bubbleOut(t) {            /* the bubble letting go: hollow, like a pop inside an empty tube, echoing away */
-      const o = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain(), wet = ac.createGain();
-      o.type = 'triangle'; bp.type = 'bandpass'; bp.Q.value = 7;
-      o.frequency.setValueAtTime(420 * P, t); o.frequency.exponentialRampToValueAtTime(150 * P, t + 0.11);
-      bp.frequency.setValueAtTime(460 * P, t); bp.frequency.exponentialRampToValueAtTime(170 * P, t + 0.11);
-      env(g, t, 0.006, 0.6, 0.12); wet.gain.value = 0.7;
-      chain([o, bp, g, out]); g.connect(wet); wet.connect(cave); o.start(t); o.stop(t + 0.16);
-    },
     clock(t, tock) {          /* a watch hand stepping: dry metal click with a tiny ring, alternating tick and tock */
       const n = noiseSrc(), bp = ac.createBiquadFilter(), g = ac.createGain();
       bp.type = 'bandpass'; bp.frequency.value = (tock ? 3200 : 4200) * P; bp.Q.value = 6;
@@ -910,7 +890,7 @@ window.wyckMotion = function () {
   const intro = document.createElement('div');
   intro.setAttribute('aria-hidden', 'true');
   intro.style.cssText = 'position:fixed;inset:0;z-index:70;background:#0C0C0E;display:grid;place-items:center;pointer-events:none';
-  intro.innerHTML = '<div style="display:grid;justify-items:center;gap:22px"><svg viewBox="0 0 72 72" width="132" height="132" style="overflow:visible"><path id="iW" d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#F0EFEA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line id="iL" x1="44" y1="10" x2="44" y2="64" stroke="#F0EFEA" stroke-width="4" stroke-linecap="round"/><circle id="iD" cx="44" cy="10" r="6" fill="#C6F432"/></svg><div id="iT" style="font:750 15px/1 Archivo,system-ui;letter-spacing:.42em;color:#F0EFEA;padding-left:.42em">WYCK STUDIO</div></div>';
+  intro.innerHTML = '<div style="display:grid;justify-items:center;gap:22px"><svg viewBox="0 0 72 72" width="132" height="132" style="overflow:visible"><path id="iW" d="M10 18 L22 54 L36 26 L50 54 L62 18" fill="none" stroke="#F0EFEA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line id="iL" x1="44" y1="10" x2="44" y2="64" stroke="#F0EFEA" stroke-width="4" stroke-linecap="round"/><circle id="iD" cx="44" cy="10" r="6" fill="#C6F432"/></svg><div id="iT" style="font:600 17px/1 Archivo,system-ui;letter-spacing:.01em;color:#F0EFEA">Wyck Studio</div></div>';
   if (!late) document.body.appendChild(intro);
   const lines = gsap.utils.toArray('.hero h1 .ln > span');
   if (!late) {
@@ -924,7 +904,7 @@ window.wyckMotion = function () {
   gsap.timeline()
     .to(W, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.05)
     .to(L, { strokeDashoffset: 0, duration: 0.35, ease: 'power3.in' }, 0.55)
-    .to('#iD', { scale: 1, duration: 0.45, ease: 'back.out(3)' }, 0.85)
+    .to('#iD', { scale: 1, duration: 0.45, ease: 'power3.out' }, 0.85)
     .to('#iT', { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.8)
     .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'power3.inOut' }, 1.45)
     .add(() => intro.remove())
@@ -966,14 +946,12 @@ window.wyckMotion = function () {
     return () => { figs.classList.remove('pinned'); proc.classList.remove('pinned'); };
   });
 
-  /* pointer-only details: a cursor label over reels, a preview that follows the index, magnetic buttons */
+  /* pointer-only details: a preview that follows the index */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const cur = $('cursor'), cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
     const pv = $('preview'), px = gsap.quickTo(pv, 'x', { duration: 0.5, ease: 'power3' }), py = gsap.quickTo(pv, 'y', { duration: 0.5, ease: 'power3' });
-    window.addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); px(e.clientX + 140); py(e.clientY); });
+    window.addEventListener('pointermove', (e) => { px(e.clientX + 140); py(e.clientY); });
     const lens = makeLens($('previewGL'));
     document.addEventListener('pointerover', (e) => {
-      cur.classList.toggle('on', !!e.target.closest('[data-cursor]'));
       const r = e.target.closest('.row');
       if (r) { if (pv._cur !== r.dataset.thumb) { pv._cur = r.dataset.thumb; pv._tock = !pv._tock; window.wyckSfx('clock', pv._tock); } $('previewImg').src = r.dataset.thumb; pv.classList.add('on'); if (lens) lens.show(r.dataset.thumb); } else { pv.classList.remove('on'); pv._cur = null; }
     });
@@ -1016,15 +994,6 @@ window.wyckMotion = function () {
       if (lastY !== null) vel += e.clientY - lastY;
       lastY = e.clientY;
       if (!raf) raf = requestAnimationFrame(step);
-    });
-    document.querySelectorAll('.feat-a .frame, .feat-b .frame').forEach((f) => {
-      f.addEventListener('pointerenter', () => window.wyckSfx('bubbleIn'));
-      f.addEventListener('pointerleave', () => window.wyckSfx('bubbleOut'));
-    });
-    document.querySelectorAll('.mag').forEach((m) => {
-      const mx = gsap.quickTo(m, 'x', { duration: 0.4, ease: 'power3' }), my = gsap.quickTo(m, 'y', { duration: 0.4, ease: 'power3' });
-      m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.25); my((e.clientY - r.top - r.height / 2) * 0.35); });
-      m.addEventListener('pointerleave', () => { mx(0); my(0); });
     });
   }
   window.addEventListener('load', () => ScrollTrigger.refresh());
