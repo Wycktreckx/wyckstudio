@@ -50,7 +50,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-siz
 {
   const BASE = 'https://raw.githack.com/wycktreckx/wyckstudio/';
   const V = [
-    { name: 'Publicado', branch: 'main', live: 'https://wycktreckx.github.io/wyckstudio/', when: 'En vivo', text: 'Lo que ven tus clientes hoy: la v7.' },
+    { name: 'Publicado', branch: 'main', live: 'https://wycktreckx.github.io/wyckstudio/', when: 'En vivo', text: 'Lo que ven tus clientes hoy: la v8.' },
     { name: 'Sitio original', branch: 'original', when: 'Antes del rediseño', text: 'El sitio antes de empezar: fondo negro, verde lima, Space Grotesk y tarjetas.' },
     { name: 'v1', branch: 'rediseno', when: '9 dic', text: 'Fondo claro, tipografía condensada y una línea de tiempo de edición en el hero. Incluye la auditoría inicial: textos en el HTML, idioma automático y foco visible. Estuvo publicada hasta el 10 de diciembre.' },
     { name: 'v2', branch: 'rediseno-v2', when: '9 dic', text: 'Hecha con taste-skill: hero dividido y animaciones de scroll. La descartaste por genérica y con mucho espacio vacío.' },
@@ -58,7 +58,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-siz
     { name: 'v4', branch: 'respaldo-v4', when: '10 dic', fav: true, text: 'La que más te gustó: intro de timecode, hoja de contactos, banda de cifras fija, trabajo en tres niveles y proceso horizontal. Guardada sin cambios.' },
     { name: 'v5', branch: 'rediseno-v5', when: '10 dic', text: 'La v4 con transiciones WebGL en la lista y efecto de lente en los destacados, sin subtítulos animados; hero sin pausa, SEO, 404 y listo para tus miniaturas y clips.' },
     { name: 'v6', branch: 'rediseno-v6', when: '10 dic', text: 'La v5 con un teléfono 3D que gira con el scroll. Descartada: no te gustó.' },
-    { name: 'v7', branch: 'rediseno-v7', when: '10 dic', text: 'La v5 con el calendario de Calendly dentro de la página: pestañas para agendar una llamada o mandar un mensaje.' }
+    { name: 'v7', branch: 'rediseno-v7', when: '10 dic', text: 'La v5 con el calendario de Calendly dentro de la página: pestañas para agendar una llamada o mandar un mensaje.' },
+    { name: 'v8', branch: 'respaldo-v8', when: '14 dic', text: 'La v7 con diseño sonoro, intro con el logo animado, hero que se recorre con el cursor, textos en primera persona y contador de visitas. Es la publicada hoy, guardada sin cambios.' },
+    { name: 'v9', branch: 'rediseno-v9', when: '14 dic', text: 'La v8 pulida con unslop (Damir Sokolovsky): sin sonido de burbujas en las miniaturas, sin brillo ni cursor lima, columnas del hero quietas hasta que pasas el cursor, pesos más ligeros y títulos sin punto final.' }
   ];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('grid').innerHTML = V.map((v) => {
